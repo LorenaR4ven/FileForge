@@ -1,0 +1,29 @@
+[
+  {
+    "Results": 100,
+    "GroupedRows": 200,
+    "GroupedContainers": 16,
+    "ListContainers": 16,
+    "GroupedLoadMilliseconds": 201.3206,
+    "ListSwitchMilliseconds": 59.5884,
+    "DpiScale": 1.25
+  },
+  {
+    "Results": 1000,
+    "GroupedRows": 1100,
+    "GroupedContainers": 15,
+    "ListContainers": 15,
+    "GroupedLoadMilliseconds": 310.05,
+    "ListSwitchMilliseconds": 22.3852,
+    "DpiScale": 1.25
+  },
+  {
+    "Results": 10000,
+    "GroupedRows": 10100,
+    "GroupedContainers": 15,
+    "ListContainers": 15,
+    "GroupedLoadMilliseconds": 521.5538,
+    "ListSwitchMilliseconds": 84.769,
+    "DpiScale": 1.25
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "Results": 100,
+    "GroupedRows": 200,
+    "GroupedContainers": 12,
+    "ListContainers": 11,
+    "GroupedLoadMilliseconds": 153.2798,
+    "ListSwitchMilliseconds": 6.5364
+  },
+  {
+    "Results": 1000,
+    "GroupedRows": 1100,
+    "GroupedContainers": 12,
+    "ListContainers": 10,
+    "GroupedLoadMilliseconds": 174.8835,
+    "ListSwitchMilliseconds": 7.0206
+  },
+  {
+    "Results": 10000,
+    "GroupedRows": 10100,
+    "GroupedContainers": 12,
+    "ListContainers": 10,
+    "GroupedLoadMilliseconds": 256.5513,
+    "ListSwitchMilliseconds": 10.8292
+  }
+]

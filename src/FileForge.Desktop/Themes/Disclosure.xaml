@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:FileForge.Desktop.Controls">
+  <Style TargetType="c:DisclosureHeader" BasedOn="{StaticResource BaseControl}">
+    <Setter Property="MinHeight" Value="36" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="c:DisclosureHeader">
+      <Border x:Name="Row" Background="{TemplateBinding Background}" CornerRadius="3">
+        <Grid MinHeight="36"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+          <CheckBox x:Name="PART_Selection" Width="32" Height="36" Padding="0" IsThreeState="True" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" IsEnabled="{TemplateBinding SelectionEnabled}" Visibility="Collapsed" ToolTip="Select all items in this group; does not expand it" AutomationProperties.Name="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, StringFormat='Select {0}'}" />
+          <ToggleButton x:Name="PART_Expansion" Grid.Column="1" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Cursor="Hand" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" MinHeight="36" Foreground="{TemplateBinding Foreground}" AutomationProperties.Name="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, StringFormat='Expand or collapse {0}'}" FocusVisualStyle="{StaticResource FocusStyle}">
+            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="Hit" Background="{TemplateBinding Background}" Padding="6,0" CornerRadius="3"><ContentPresenter /></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="Background" Value="{DynamicResource HoverBrush}" /></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Hit" Property="Background" Value="{DynamicResource SelectedBrush}" /></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="26" /></Grid.ColumnDefinitions>
+              <ContentControl x:Name="HeaderIcon" Content="{TemplateBinding Icon}" ContentTemplate="{StaticResource IconTemplate}" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Title}" VerticalAlignment="Center" RecognizesAccessKey="True" Margin="0,0,6,0" />
+              <TextBlock Grid.Column="2" Text="{TemplateBinding Detail}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="7,0,7,0" />
+              <Viewbox Grid.Column="3" Width="16" Height="16" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Path x:Name="Arrow" Data="{StaticResource ChevronIcon}" Stroke="{DynamicResource SecondaryBrush}" StrokeThickness="1.5" StrokeLineJoin="Round" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform Angle="0" CenterX="10" CenterY="10" /></Path.RenderTransform></Path></Canvas></Viewbox>
+            </Grid>
+          </ToggleButton>
+        </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="ShowSelection" Value="True"><Setter TargetName="PART_Selection" Property="Visibility" Value="Visible" /></Trigger>
+        <Trigger Property="Icon" Value="{x:Null}"><Setter TargetName="HeaderIcon" Property="Visibility" Value="Collapsed" /></Trigger>
+        <Trigger Property="IsExpanded" Value="True"><Setter TargetName="Arrow" Property="RenderTransform"><Setter.Value><RotateTransform Angle="180" CenterX="10" CenterY="10" /></Setter.Value></Setter></Trigger>
+        <Trigger Property="IsActive" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource SelectedBrush}" /><Setter Property="Foreground" Value="{DynamicResource AccentBrush}" /></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5" /></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Expander" BasedOn="{StaticResource BaseControl}"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Expander"><StackPanel><c:DisclosureHeader Title="{TemplateBinding Header}" IsExpanded="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" /><ContentPresenter x:Name="Body" ContentSource="Content" Visibility="Collapsed" Margin="0,4,0,5" /></StackPanel><ControlTemplate.Triggers><Trigger Property="IsExpanded" Value="True"><Setter TargetName="Body" Property="Visibility" Value="Visible" /></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="c:DisclosureExpander" BasedOn="{StaticResource BaseControl}"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="c:DisclosureExpander"><StackPanel><c:DisclosureHeader Title="{TemplateBinding Header}" Detail="{TemplateBinding HeaderDetail}" Icon="{TemplateBinding Icon}" ShowSelection="{TemplateBinding ShowSelection}" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" IsExpanded="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" /><ContentPresenter x:Name="Body" ContentSource="Content" Visibility="Collapsed" Margin="0,3,0,5" /></StackPanel><ControlTemplate.Triggers><Trigger Property="IsExpanded" Value="True"><Setter TargetName="Body" Property="Visibility" Value="Visible" /></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+</ResourceDictionary>

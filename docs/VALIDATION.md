@@ -1,6 +1,6 @@
-# Validation — v0.1.0
+# Validation — v0.1.0 baseline
 
-Date: 2026-11-27. No desktop interface or file-operation features are claimed.
+Date: 2026-11-27. This document records the Phase 00/01 baseline; the later Desktop implementation and its separate validation are documented in [DESKTOP_VALIDATION.md](DESKTOP_VALIDATION.md). No file-operation features are claimed.
 
 ## Environment and foundation
 

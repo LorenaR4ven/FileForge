@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Color x:Key="GraphiteColor">#17191C</Color><Color x:Key="SteelColor">#24272B</Color>
+  <Color x:Key="CopperColor">#D59A62</Color><Color x:Key="SilverColor">#F0F0F0</Color>
+  <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource GraphiteColor}" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SteelColor}" />
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource CopperColor}" />
+  <SolidColorBrush x:Key="TextBrush" Color="{StaticResource SilverColor}" />
+  <SolidColorBrush x:Key="SecondaryBrush" Color="#A0A4AA" />
+  <SolidColorBrush x:Key="BorderBrush" Color="#3B3D42" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#83C6A1" />
+  <SolidColorBrush x:Key="ErrorBrush" Color="#E3978D" />
+  <SolidColorBrush x:Key="HoverBrush" Color="#34373B" />
+  <SolidColorBrush x:Key="SelectedBrush" Color="#443629" />
+  <SolidColorBrush x:Key="InputBrush" Color="#1D1F23" />
+  <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
+  <Thickness x:Key="SectionPadding">14</Thickness>
+  <CornerRadius x:Key="ControlRadius">4</CornerRadius>
+  <sys:Double x:Key="BodyFontSize" xmlns:sys="clr-namespace:System;assembly=System.Runtime">13</sys:Double>
+  <sys:Double x:Key="CaptionFontSize" xmlns:sys="clr-namespace:System;assembly=System.Runtime">11</sys:Double>
+  <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#24272B" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#F0F0F0" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#24272B" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#F0F0F0" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#443629" />
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#F0F0F0" />
+</ResourceDictionary>

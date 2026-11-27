@@ -1,6 +1,14 @@
 # Dependencies and licensing
 
-Reviewed on 2026-11-27 before selecting the test package set. FileForge source is MIT-licensed (LICENSE). Core, Infrastructure and the benchmark executable have **no external runtime NuGet dependencies**. .NET 10 LTS/BCL is the platform; SDK 10.0.404 / runtime 10.0.15 was used locally. The SDK is an ignored development tool, not an application component.
+Reviewed on 2026-11-27 before selecting each package set. FileForge source is MIT-licensed (LICENSE). Core, Infrastructure and the benchmark executable have **no external runtime NuGet dependencies**. Desktop adds only the approved MVVM Toolkit below. .NET 10 LTS/BCL is the platform; SDK 10.0.404 / runtime 10.0.15 was used locally. The SDK is an ignored development tool, not an application component.
+
+## Phase 02 runtime dependency
+
+| Package | Version | License | Need / maintenance / compatibility |
+|---|---|---|---|
+| CommunityToolkit.Mvvm | 8.4.0 | MIT | Required by the Phase 02 stack; provides ObservableObject and sync/async commands without a visual framework or DI container. Microsoft/.NET Foundation-maintained, net8.0/netstandard targets usable from net10.0-windows. MIT allows free commercial use with its notice obligations |
+
+The downloaded package's .nuspec license expression was verified as MIT, and the exact graph/hash is locked in Desktop/packages.lock.json. This package has no resolved transitive runtime package dependencies in this project. Source: [official NuGet package and license](https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.0), [Microsoft toolkit documentation](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/). WPF/XAML and native folder/shell APIs are platform components, not additional third-party packages.
 
 ## Direct test dependencies
 
@@ -29,4 +37,6 @@ The complete versions and package hashes are checked into each test project's `p
 
 Registry support is a transitive testing-tool dependency; FileForge does not call Registry APIs. Newtonsoft.Json belongs only to the test platform; application-side benchmark output uses System.Text.Json. No test telemetry extension or Application Insights package belongs to the final dependency graph. Use scripts/Use-DotNet.ps1 to opt out of SDK/test-runner telemetry.
 
-CommunityToolkit.Mvvm, WPF UI libraries, NSIS, BenchmarkDotNet, persistence packages and matching libraries have not been added. Built-in Stopwatch and synthetic fixtures are sufficient for the first measurements.
+No third-party WPF visual framework, NSIS, BenchmarkDotNet, persistence package or matching library has been added. Built-in Stopwatch and synthetic fixtures are sufficient for measurements.
+
+The Phase 02 UX refinement adds no package dependency. Its action geometries and file-category vectors are original application assets covered by the repository's MIT license; no proprietary format/vendor icon pack, thumbnail provider or shell icon extraction component is included.

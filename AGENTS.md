@@ -1,11 +1,11 @@
 # Development rules
 
 - Maintain C# / .NET 10 LTS, nullable reference types and warning-free builds.
-- Read PROJECT.md, ARCHITECTURE.md and ROADMAP.md before changing scope. Stop at Phase 01 unless the user authorizes another phase.
+- Read PROJECT.md, ARCHITECTURE.md and ROADMAP.md before changing scope. Phase 02 is authorized; do not start Phase 03 or create the v0.2.0 tag before the user's required visual approval.
 - Core must not reference Infrastructure, Desktop, WPF or external services. Infrastructure implements Core contracts.
 - The search engine is read-only: enumerate names and metadata only. Never open document contents, execute found files, change permissions, copy, move, rename, delete or overwrite searched entries.
 - No telemetry, integrated AI, mandatory service, subscription, persistent index or administrative runtime requirement.
-- Use BCL APIs first. Before adding packages, record necessity, license, maintenance and commercial-use compatibility in docs/DEPENDENCIES.md. Runtime projects currently have no NuGet dependencies.
+- Use BCL APIs first. Before adding packages, record necessity, license, maintenance and commercial-use compatibility in docs/DEPENDENCIES.md. Core/Infrastructure have no external NuGet dependencies; Desktop uses the approved CommunityToolkit.Mvvm package.
 - Scan each directory at most once per operation, regardless of term count. Do not follow directory reparse points. Preserve cancellation, bounded regex execution and progressive delivery.
 - Preserve input as strings, including leading zeros. Keep term counts separate from unique entry counts. Never call unmatched terms definitively absent after errors or cancellation.
 - Use temporary, reproducible synthetic fixtures. Verify absolute cleanup paths before recursive deletion; never use personal or corporate datasets. Do not require administrator access for tests.
@@ -13,4 +13,6 @@
 - Keep user-facing messages and future UI in English. Documentation may be in Portuguese or English; keep terminology consistent.
 - Update README, roadmap, architecture, changelog and validation notes to match real behavior. Do not mark incomplete or untested work complete.
 - Do not create empty future-phase projects, scaffolding or placeholder implementations.
+- Desktop shell actions (Open, Reveal, Copy path/diagnostics, Properties) require explicit user interaction and belong in Desktop services, never the search engine. Do not add file transfer, rename, delete or file clipboard operations during Phase 02.
+- Keep path validation and filesystem calls off the WPF dispatcher. Bound incremental delivery, retain path-based selection across filters/views, and verify grouped/list container virtualization with synthetic fixtures.
 - Do not commit SDKs, caches, generated datasets, bin/obj, test artifacts or credentials. Do not make commits or publish without a user request.

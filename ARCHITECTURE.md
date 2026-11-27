@@ -11,11 +11,37 @@ FileForge.IntegrationTests         (xUnit)
 
 FileForge.UnitTests --> Core       (xUnit)
 FileForge.Benchmarks --> Infrastructure + Core
+FileForge.Desktop --> Core + Infrastructure + CommunityToolkit.Mvvm
+FileForge.Desktop.Tests --> Desktop (xUnit / Windows)
 ```
 
 Core contains immutable public request/options/result/report records, input validation/normalization, name matchers and IFileSearchEngine. Infrastructure implements directory traversal and handles filesystem failures. IDirectorySource is an internal, minimal test seam, not a public filesystem framework. No DI container, mediator, repository layer or UI dependency is needed.
 
-Future Desktop will reference Core and Infrastructure; it is intentionally absent now. Installer, file operations, Windows integration and persistence directories are also absent until they have real implementations.
+Desktop now references Core and Infrastructure. Installer, file-operation implementation, Explorer context-menu integration and persistence remain absent until their authorized phases.
+
+## Desktop presentation boundary
+
+Desktop targets net10.0-windows/UseWPF and uses CommunityToolkit.Mvvm ObservableObject, RelayCommand and AsyncRelayCommand. MainViewModel owns lifecycle/state, immutable executed-request association and authoritative final engine reports. SearchConfigurationViewModel owns input/options; ExtensionSelectorViewModel owns categorized/custom formats; ResultsViewModel owns shared ResultItemViewModel identities, ordered term groups, projection filters and global selection. Views are split into MainWindow, SearchConfigurationView, ExtensionSelectorView and ResultsView, with narrowly scoped view code for keyboard, folder dialogs and native table selection.
+
+ISourceValidator performs root attribute validation in Task.Run; regex validation reuses Core matching/validation on a worker. No native path validation runs on the UI thread. This does not make blocked native provider calls cancellable.
+
+BufferedSearchRunner wraps the existing IFileSearchEngine without changing it: a bounded channel holds at most 2,048 pending results and applies worker backpressure. The pump delivers at most 512 results per batch, with a 75 ms delay between deliveries, through IUiDispatcher. Only the latest progress snapshot is retained. Final report reconciliation includes any result counted by the engine just before cancellation interrupted callback delivery. MainViewModel prevents concurrent searches; Cancelling persists until the operation acknowledges cancellation.
+
+BatchCollection resets each projection once per batch. GroupedRows is a flat header/result sequence inside a recycling VirtualizingStackPanel. The unique List uses DataGrid row/column virtualization and native numeric/date sort keys. It deliberately avoids nested scroll viewers or expanded per-group item panels that would defeat virtualization. All projections reuse the same per-path item and checkbox state; no projection triggers a filesystem scan. Group selection includes every match for that term, including filtered-out results. Filtered/global selection commands are explicitly labeled.
+
+WPF resources separate semantic palette/type/spacing tokens, control styles and result templates. Native window chrome and PerMonitorV2 are retained. WindowsResultActions is the only shell/clipboard boundary: explicit Open/Reveal/text copy/Properties are user actions outside the read-only search engine. Shell failures are shown without terminating the application. No file transfer, registry editing, persistent history or future-phase integration is introduced.
+
+Desktop tests inject dispatcher, source validator, engine and shell boundaries. A real-engine synthetic integration test and a separate STA WPF smoke/container test complement presentation unit tests. See docs/DESKTOP_VALIDATION.md for exact run provenance, metrics and pending visual approval.
+
+### Phase 02 UX refinement
+
+WorkspaceViewModel keeps sidebar visibility/width, Bulk editor height and About visibility separate from search configuration. DisclosureHeader/DisclosureExpander are small native WPF controls whose templates place expansion and selection in sibling hit targets; neither interaction invokes the other. The same header pattern is used in the virtualized grouped projection and configuration/filter regions.
+
+ResultsViewModel adds contextual filter/action state and row-selection gestures over the existing per-path items. Selection changes notify checkbox/group/summary state without resetting the flat or unique collections. Ctrl toggling and Shift ranges use the current expanded file-row order; shared occurrences still select a single global identity. List retains native Extended selection bridged to that identity. No expansion, selection or local filter invokes the engine.
+
+FileIconCatalog classifies extension/type metadata; FileIconConverter caches frozen DrawingImage vectors by category. There are no shell association queries, thumbnails, per-file filesystem calls or cloud downloads in rendering. Relative Location derives only from SearchResult.RelativePath, with Root for directly contained entries. All shell/copy actions still receive the unchanged SearchResult.AbsolutePath.
+
+Icons.xaml, Disclosure.xaml and ScrollBars.xaml separate reusable vectors, 36-DIP expansion rows, independent selection and dark scrollbar templates from generic controls. No new package or engine source change is required. The full refinement run and non-equivalent timing comparison are documented in docs/UX_REFINEMENT_VALIDATION.md.
 
 ## Search lifecycle
 
