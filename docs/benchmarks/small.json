@@ -1,0 +1,20 @@
+{
+  "Scenario": "small",
+  "Files": 1000,
+  "Terms": 10,
+  "Mode": "ProductCode",
+  "Runtime": ".NET 10.0.15",
+  "OS": "Microsoft Windows 10.0.26200",
+  "Architecture": "X64",
+  "Processors": 16,
+  "GenerationMilliseconds": 248.2238,
+  "SearchMilliseconds": 11.4789,
+  "InspectedElements": 1010,
+  "UniqueFiles": 1000,
+  "FoundTerms": 10,
+  "Errors": 0,
+  "Status": "Completed",
+  "AccuracyPassed": true,
+  "MatchedAssociations": 1000,
+  "PeakWorkingSetBytes": 34320384
+}
