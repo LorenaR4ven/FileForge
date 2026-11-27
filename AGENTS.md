@@ -1,7 +1,7 @@
 # Development rules
 
 - Maintain C# / .NET 10 LTS, nullable reference types and warning-free builds.
-- Read PROJECT.md, ARCHITECTURE.md and ROADMAP.md before changing scope. Phase 02 is authorized; do not start Phase 03 or create the v0.2.0 tag before the user's required visual approval.
+- Read PROJECT.md, ARCHITECTURE.md and ROADMAP.md before changing scope. Phase 02 interface and branding are approved and administratively complete at v0.2.0. Do not start Phase 03 without a separate user request.
 - Core must not reference Infrastructure, Desktop, WPF or external services. Infrastructure implements Core contracts.
 - The search engine is read-only: enumerate names and metadata only. Never open document contents, execute found files, change permissions, copy, move, rename, delete or overwrite searched entries.
 - No telemetry, integrated AI, mandatory service, subscription, persistent index or administrative runtime requirement.

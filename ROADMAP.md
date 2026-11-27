@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 00 | foundation | Environment, solution, development rules and documentation | Complete |
 | 01 | v0.1.0 | Independent, read-only search engine | Complete; disclosed platform validation remains |
-| 02 | v0.2.0 | WPF desktop interface and MVVM | Implemented for review; final visual/environment validation pending |
+| 02 | v0.2.0 | WPF desktop interface and MVVM | Complete; interface/branding approved; technical/environmental validation tracked below |
 | 03 | v0.3.0 | File operations | Not started |
 | 04 | v0.4.0 | Explorer integration | Not started |
 | 05 | v0.5.0 | Productivity | Not started |
@@ -38,7 +38,7 @@ The user reports initial practical approval of search, Bulk grouping and selecti
 - Validate real ACL-denied subtrees, disconnecting SMB/network shares and removable drives. Recoverable failure paths have fault-injection coverage only; this does not establish end-to-end behavior of those providers.
 - Validate extended/long UNC paths, case-sensitive NTFS directories and unusual filesystem providers. Existing integration fixtures used standard Windows temporary paths.
 - Execute the prepared future stress scenario (1,000,000 files / 5,000 terms) before claiming support at that scale. Current 1k/10k/100k measurements are single runs with warm filesystem caches; cold-cache behavior, repeated-run distributions, provider/network throughput and UI latency remain unmeasured.
-- Phase 02 added dispatcher-delivery, ViewModel lifecycle/selection and real-engine presentation tests, plus an STA native window/container smoke test at 100/1k/10k rows. Final interactive follow-up was stopped with the physical Escape key. User visual approval, real multi-monitor/DPI behavior, assistive-technology review and end-to-end shell interactions remain pending; no complete visual-validation claim is made. See docs/DESKTOP_VALIDATION.md for run provenance.
+- Phase 02 added dispatcher-delivery, ViewModel lifecycle/selection and real-engine presentation tests, plus an STA native window/container smoke test at 100/1k/10k rows. Final interactive follow-up was stopped with the physical Escape key. The user subsequently approved the interface and branding. Real multi-monitor/DPI behavior, assistive-technology review and end-to-end shell interactions remain pending; no complete technical-validation claim is made. See docs/DESKTOP_VALIDATION.md for run provenance.
 
 ## Known limits and technical risks carried forward
 
@@ -49,7 +49,7 @@ The user reports initial practical approval of search, Bulk grouping and selecti
 - Uniqueness is based on lexical absolute paths, case-insensitive on Windows, rather than physical file identifiers. Different hardlink paths remain distinct; case-sensitive Windows directories require explicit validation.
 - Reparse replacement races are outside the guarantees of this path-based enumerator; it is not a security sandbox against adversarial changes to the tree.
 - NotFound refers only to the selected, traversable scope. Hidden subtrees, disabled recursion, extension filters and excluded reparse subtrees narrow that scope. After errors or cancellation, zero-match terms are Unresolved and positive counts are lower bounds.
-- Future million-file evaluation, broader provider tests and WPF integration are pending validation, not evidence of a passed production-readiness assessment. Phase 00/01 administrative closure does not remove these requirements or authorize Phase 02.
+- Future million-file evaluation and broader provider tests remain pending. Phase 02 has implemented WPF integration with passing automated tests; full native workflow, DPI and accessibility validation remains incomplete. Phase closure is not evidence of a passed production-readiness assessment.
 
 ## Phase 02 implementation evidence — 2026-11-27
 
@@ -60,20 +60,21 @@ The user reports initial practical approval of search, Bulk grouping and selecti
 - [x] Worker execution, bounded dispatcher batches, progress, cancellation acknowledgement, partial results and diagnostics are implemented. Explicit Windows shell/text-copy actions are isolated from the engine.
 - [x] Original tests remain approved; new presentation and synthetic engine-integration tests passed. A full-suite run included the STA WPF smoke. After the user's Computer Use interruption, final logic/integration tests ran without reopening the smoke window. Exact counts and build provenance are in docs/DESKTOP_VALIDATION.md.
 - [x] Automated grouped/list container virtualization and scrolling were verified at 100, 1,000 and 10,000 synthetic results. Measurements are initial observations, not general responsiveness guarantees.
-- [ ] User approval of the final visual interface. Follow-up Computer Use inspection was interrupted, and it was not resumed through another automation method.
+- [x] User approval of the final interface and supplied branding received on 2026-11-27. Earlier interrupted automated inspection remains a historical limitation, not a pending approval.
 - [ ] Complete intended DPI, keyboard/screen-reader and shell-action environmental validation. Google Drive Desktop/virtualized-provider production prerequisites above remain mandatory.
 
-Phase 02 is implemented and awaits review; it is not visually approved or tagged. The current development source is prepared for GitHub under the user's separate commit/push authorization. This does not imply final visual approval, a v0.2.0 release tag or an installer. Phase 03 has not started and must not start automatically. Later phases require independently tested file-operation safety, Explorer integration, productivity workflows and stable installation/update behavior respectively; details must be agreed when those phases begin.
+Phase 02 is complete with the user's approval of the interface and branding. Administrative closure uses commit `feat: complete desktop interface and branding` and local annotated tag `v0.2.0`; this closure includes no remote push or installer. The active Git worktree is Documents/Projetos Lorena/FileForge, outside OneDrive; the old OneDrive path is not the active repository. Technical/environmental acceptance remains limited by the explicit pending items above and below. Phase 03 has not started and must not start automatically. Later phases require independently tested file-operation safety, Explorer integration, productivity workflows and stable installation/update behavior respectively; details must be agreed when those phases begin.
 
-## Phase 02 UX refinement — current review status
+## Phase 02 UX refinement — closure and technical follow-up
 
 - [x] Compact header/About/location, sidebar collapse/width preservation, Bulk height adjustment, contextual advanced options and Search/Cancel replacement region implemented.
 - [x] Shared full-row expansion pattern with separate checkbox, category counts, compact extensions, icon toolbar/selection menu and collapsible active-state filters implemented without new dependencies.
 - [x] Grouped row/Ctrl/Shift and checkbox selection share the existing path identity; relative locations and cached category/format vectors preserve absolute action targets and avoid render-time filesystem/provider queries.
 - [x] Release build: 7 projects, 0 warnings/errors. Full suite including WPF smoke: 141 passed, 0 failed, 1 unchanged symlink skip. The previous final-build smoke exclusion has been superseded by this complete refinement run.
 - [x] Native smoke verified independent expansion/selection, tri-state counters, sidebar width/input preservation, editor resizing, filter/view selection preservation and bounded realized containers at 100/1k/10k results. Actual DPI scale: 1.25.
-- [ ] Interactive visual inspection of all ten requested refined states, row/checkbox/keyboard gestures and final user approval. Computer Use was stopped again by physical Escape before the refined-state inspection and was not resumed.
+- [x] Interface and branding approved by the user for Phase 02 closure. Supplied SVG geometry/colors/proportions, ten ICO resolutions, shared header/About resources and native executable/window icons have recorded integration checks in src/FileForge.Desktop/Assets/Branding/README.md.
+- [ ] Execute/document the complete ten-state end-to-end interaction matrix and physical row/checkbox/keyboard gestures. Earlier Computer Use inspection was interrupted; visual approval does not imply these checks were executed.
 - [ ] Assess the higher measured load/switch times with repeatable same-DPI/layout comparisons. Current observations are documented, not hidden; no claim of performance equivalence or improvement is made.
 - [ ] Wider DPI/monitor, accessibility, real shell interaction and virtualized/cloud-provider production matrix remain pending.
 
-See docs/UX_REFINEMENT_VALIDATION.md and its raw JSON. The user subsequently authorized a preview-source commit and push. The v0.2.0 release tag still requires visual approval; Phase 03 remains not started.
+Latest existing post-branding validation: Release build, 7 projects, 0 warnings/errors; 141 passed, 0 failed, 1 symlink-privilege skip. No build or tests were rerun for administrative closure; existing recorded evidence was reviewed. See docs/UX_REFINEMENT_VALIDATION.md, its raw JSON and src/FileForge.Desktop/Assets/Branding/README.md. Controlled performance acceptance and the production provider matrix remain open; they must not be reported as passed. Phase 03 remains not started and requires a separate request.

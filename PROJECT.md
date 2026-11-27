@@ -1,6 +1,6 @@
 # FileForge
 
-Current implementation: **v0.2.0**, Phase 02 (desktop interface), awaiting the user's final visual approval. Phase 00/01 baseline remains available at local tag v0.1.0, commit f2ad8a0.
+Current implementation: **v0.2.0**, Phase 02 (desktop interface and branding), complete with the user's visual approval. Outstanding technical/environmental validation is tracked in ROADMAP.md; completion does not certify production readiness. Phase 00/01 baseline remains available at local tag v0.1.0, commit f2ad8a0.
 
 FileForge will be a Windows desktop application for locating, checking, organizing and transferring large batches of files, with future Explorer integration. It replaces one-off PowerShell search scripts without depending on Windows Search indexing.
 

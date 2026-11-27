@@ -1,6 +1,6 @@
 # Desktop design — Phase 02 UX refinement
 
-The approved direction for v0.2.0 is industrial, restrained and professional: graphite/steel surfaces, copper accents, silver text and Windows 11 conventions. The running implementation remains subject to the user's final visual review.
+The approved direction for v0.2.0 is industrial, restrained and professional: graphite/steel surfaces, copper accents, silver text and Windows 11 conventions. The user approved the implemented interface and supplied branding for Phase 02 closure on 2026-11-27. This approval is separate from the technical/environmental validation below.
 
 | Token | Value |
 |---|---|
@@ -36,4 +36,8 @@ File names have visual priority, comfortable 36-DIP minimum rows and truncation/
 
 Keyboard: Enter in Single, Ctrl+Enter in Bulk, regular Enter/newline in Bulk, Ctrl+A only within the results work area (text editing keeps its native shortcuts), Space to toggle a focused grouped file, native Ctrl/Shift table selection, keyboard focus indicators and accessible control names/tooltips. Shell actions are explicit and never triggered by enumeration.
 
-The refinement's complete suite passed, including expanded native WPF interaction/container tests at 100, 1,000 and 10,000 synthetic results, 900×620 resize and the actual 125% DPI environment. Compared with the previous baseline, measured load/switch times increased; the old run did not record DPI and the new layout realizes more rows. No performance equivalence or improvement is claimed. Follow-up Computer Use was again stopped by the physical Escape key before the refined states could be interactively inspected; no further Computer Use actions were taken. User visual approval, the ten-state interactive matrix, broader DPI/assistive-technology review and assessment of the higher timings remain pending. See docs/UX_REFINEMENT_VALIDATION.md.
+The refinement's complete suite passed, including expanded native WPF interaction/container tests at 100, 1,000 and 10,000 synthetic results, 900×620 resize and the actual 125% DPI environment. Compared with the previous baseline, measured load/switch times increased; the old run did not record DPI and the new layout realizes more rows. No performance equivalence or improvement is claimed. Follow-up Computer Use was again stopped by the physical Escape key before the refined states could be interactively inspected; no further Computer Use actions were taken. The user subsequently approved the interface and branding. The complete ten-state end-to-end interaction matrix, broader DPI/assistive-technology review and controlled assessment of the higher timings remain pending; visual approval does not count as execution of these checks. See docs/UX_REFINEMENT_VALIDATION.md.
+
+## Supplied FileForge identity
+
+The header, About and Windows application/window/taskbar icons now use the user-supplied SVG, centralized under src/FileForge.Desktop/Assets/Branding. Its original #FA6002 orange, black fill and path proportions are retained; they do not replace any graphite/copper UI token. The original SVG is preserved exactly; derived vector/icon resources reframe artwork that lies outside the source page viewBox. The header remains 20x20 DIPs and About places the same 20x20 mark beside its existing title. No other UI style or behavior was changed. See that folder's README for source fidelity and ICO resolutions.

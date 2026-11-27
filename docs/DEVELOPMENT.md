@@ -53,4 +53,4 @@ Measured results and limits: [engine benchmarks](BENCHMARKS.md), [desktop valida
 
 ## Source publication
 
-The user separately authorized publishing the current development source to GitHub after the UX refinement. Source publication does not imply final visual approval, a v0.2.0 release tag, an installer or authorization to start Phase 03. The v0.1.0 baseline history is retained.
+The user separately authorized publishing the development source to GitHub after the UX refinement. The user subsequently approved the interface and branding and requested Phase 02 closure with a local v0.2.0 tag. That closure adds no remote push or installer and does not authorize Phase 03. The v0.1.0 baseline history is retained. Outstanding technical/environmental validation is tracked in ROADMAP.md.

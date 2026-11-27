@@ -31,7 +31,7 @@ BatchCollection resets each projection once per batch. GroupedRows is a flat hea
 
 WPF resources separate semantic palette/type/spacing tokens, control styles and result templates. Native window chrome and PerMonitorV2 are retained. WindowsResultActions is the only shell/clipboard boundary: explicit Open/Reveal/text copy/Properties are user actions outside the read-only search engine. Shell failures are shown without terminating the application. No file transfer, registry editing, persistent history or future-phase integration is introduced.
 
-Desktop tests inject dispatcher, source validator, engine and shell boundaries. A real-engine synthetic integration test and a separate STA WPF smoke/container test complement presentation unit tests. See docs/DESKTOP_VALIDATION.md for exact run provenance, metrics and pending visual approval.
+Desktop tests inject dispatcher, source validator, engine and shell boundaries. A real-engine synthetic integration test and a separate STA WPF smoke/container test complement presentation unit tests. See docs/DESKTOP_VALIDATION.md for historical run provenance and metrics. The user has approved the interface and branding; outstanding technical validation remains tracked in ROADMAP.md.
 
 ### Phase 02 UX refinement
 
@@ -70,3 +70,7 @@ Completed means the selected scope finished without errors. CompletedWithErrors 
 Current comparisons are O(inspected eligible entries × unique terms), with hashing for duplicate input/path elimination. Memory is O(inputs + matched associations + results + errors + pending directories); results remain in the final report even when also delivered progressively. These are intentional v0.1.0 tradeoffs. Million-entry operations with many matches may consume substantial memory. Benchmark before introducing Aho-Corasick or parallel traversal.
 
 See docs/MATCHING.md for naming rules and docs/VALIDATION.md for tested and pending environments. Directory trees can change between attribute checks and traversal; this is a name-based enumerator, not a filesystem snapshot or a security sandbox against adversarial junction replacement.
+
+## Branding resource boundary
+
+Assets/Branding in Desktop centralizes the original SVG, reframed SVG, frozen WPF DrawingImage and multi-resolution ICO. The UI uses the compiled vector resource; the executable and native Window.Icon use the ICO. No SVG runtime library, provider query, new package or search-engine change is introduced. Derived resources retain original geometry/fills and only normalize the export's off-page artwork framing.

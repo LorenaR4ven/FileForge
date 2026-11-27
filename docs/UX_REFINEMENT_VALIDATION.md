@@ -1,6 +1,6 @@
 # Phase 02 UX refinement — implementation and validation
 
-Date: 2026-11-27. Version remains 0.2.0 for review. SDK 10.0.404 / runtime 10.0.15, Windows x64 build 26200. This is the pre-publication validation record. A subsequent user request separately authorizes committing/publishing the preview source; visual approval, a v0.2.0 release tag and Phase 03 remain outside that authorization.
+Date: 2026-11-27. Version: 0.2.0. SDK 10.0.404 / runtime 10.0.15, Windows x64 build 26200. This records refinement validation before source publication. The user subsequently approved the interface and branding and requested Phase 02 closure with local tag v0.2.0. Approval does not imply execution of pending technical checks. No build/tests were rerun for administrative closure; Phase 03 remains not started.
 
 ## Scope and completed changes
 
@@ -58,15 +58,15 @@ The ~15-second Desktop test duration includes added UI-control/automation checks
 
 The previous app window was observed and closed normally to release its executable; it contained the user's already completed real search. No real dataset was reused for automated testing, no personal/corporate document contents were opened and no new real-drive search was initiated.
 
-After the passing full suite, the refined application was launched for inspection. The first follow-up Computer Use window-discovery call reported **physical Escape pressed by the user**. No further Computer Use calls or substitute input automation were performed. The refined application remains available for manual review.
+After the passing full suite, the refined application was launched for inspection. The first follow-up Computer Use window-discovery call reported **physical Escape pressed by the user**. No further Computer Use calls or substitute input automation were performed. That interruption remains part of the validation provenance; the user subsequently approved the interface and branding.
 
-Consequently, interactive visual inspection of the ten requested refined states is **pending**, not passed: fresh startup; Single; Bulk; expanded extensions; grouped results; List; advanced filters; collapsed sidebar; running search; errors/missing terms. The automated smoke structurally exercised several of these configurations, but no substitute claim of visual approval is made. Mouse row/checkbox hit behavior, actual Ctrl/Shift/keyboard focus, native picker/context menu and complete searching/error workflows still need end-to-end review.
+The complete recorded ten-state end-to-end interaction matrix remains **pending**, not passed by automation: fresh startup; Single; Bulk; expanded extensions; grouped results; List; advanced filters; collapsed sidebar; running search; errors/missing terms. The automated smoke structurally exercised several of these configurations, and the user subsequently provided visual approval separately; this is not execution evidence for the complete matrix. Mouse row/checkbox hit behavior, actual Ctrl/Shift/keyboard focus, native picker/context menu and complete searching/error workflows still need end-to-end review.
 
 The user explicitly reported initial practical approval of the search engine, Bulk grouping and selection, including a real search on a Google Drive Desktop unit. This is recorded as user-reported initial practical validation only. It does not prove compatibility with all streamed/mirrored files, online-only placeholders, provider-triggered hydration, offline transitions, permissions or reparse configurations. The production prerequisites in ROADMAP.md remain mandatory.
 
 ## Remaining limits and handoff
 
-- User visual approval and all ten interactive states remain pending because Computer Use was stopped. No v0.2.0 release tag should precede that approval. A later explicit source-publication request separately authorizes the preview commit/push.
+- User visual approval of the interface and branding has been received; local v0.2.0 closure is authorized. The complete ten-state end-to-end interaction matrix remains pending after the interrupted automated inspection. Approval does not claim these checks passed.
 - Investigate/repeat the higher measured times under controlled equivalent conditions; absence of a relevant responsiveness regression is not yet established.
 - Actual 125% DPI was exercised by the native smoke; additional DPI values, per-monitor transitions, accessibility tooling and physical keyboard interaction remain unvalidated. No system display setting was changed.
 - The engine still retains results/associations/errors in memory and performs O(entries × terms) matching. UI projections also retain data; bounded visual containers do not remove all projection/selection/layout cost.

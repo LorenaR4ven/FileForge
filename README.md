@@ -2,7 +2,7 @@
 
 A Windows desktop app for finding and reviewing files and folders in bulk, without relying on Windows Search indexing.
 
-**Status:** v0.2.0 development preview. The desktop interface is under review; this is not a production release.
+**Status:** v0.2.0 — Phase 02 complete; desktop interface and branding approved. Production/environmental validation remains pending; see the roadmap.
 
 ## Features
 
@@ -46,7 +46,7 @@ The full test suite includes a short-lived WPF window and uses synthetic dataset
 
 See the [development guide](docs/DEVELOPMENT.md), [roadmap](ROADMAP.md), [architecture](ARCHITECTURE.md) and [latest validation report](docs/UX_REFINEMENT_VALIDATION.md).
 
-Cloud and virtualized folders, including Google Drive Desktop and OneDrive, require provider-specific validation. Directory reparse points are not traversed. Final visual approval and performance follow-up remain pending.
+Cloud and virtualized folders, including Google Drive Desktop and OneDrive, require provider-specific validation. Directory reparse points are not traversed. Controlled performance follow-up, broader DPI/accessibility and end-to-end shell validation remain pending. Phase 03 has not started.
 
 ## License
 

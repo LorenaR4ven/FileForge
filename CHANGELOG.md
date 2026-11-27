@@ -1,10 +1,22 @@
 # Changelog
 
-## 0.2.0 — implementation awaiting visual approval — 2026-11-27
+## 0.2.0 — Phase 02 complete — 2026-11-27
+
+### Administrative closure
+
+- Recorded the user's approval of the desktop interface and supplied branding; closed Phase 02 with commit `feat: complete desktop interface and branding` and local tag `v0.2.0`.
+- Confirmed the active repository is in Documents/Projetos Lorena/FileForge, outside OneDrive. This closure does not publish remotely or start Phase 03.
+- Preserved outstanding provider, accessibility, end-to-end interaction and performance validation in ROADMAP.md. Existing post-branding evidence: Release build, 7 projects, 0 warnings/errors; 141 tests passed, 0 failed, 1 symlink-privilege skip. No rebuild or test rerun was performed for this documentation-only closure.
+
+### Supplied branding
+
+- Replaced the original placeholder brand mark with the supplied SVG in the header and About, preserving its paths, colors and proportions.
+- Centralized original/derived identity resources in Desktop/Assets/Branding and generated a ten-resolution transparent ICO for executable, window and taskbar icons. Only derived framing corrects off-page source artwork; the original SVG remains byte-identical.
+- Preserved all other UI styling and functionality; added no dependency.
 
 ### Source publication
 
-- Added a concise public README and a portable development guide; publication of the current preview source is separately authorized by the user. Visual approval and the v0.2.0 tag remain pending.
+- Added a concise public README and a portable development guide; publication of the current preview source is separately authorized by the user. The subsequent administrative closure records visual approval and the local v0.2.0 tag separately.
 
 ### UX refinement
 
@@ -14,7 +26,7 @@
 - Added grouped whole-row Ctrl/Shift selection on the existing shared path identities, relative locations and cached format-specific application vectors without document/provider IO.
 - Added dark scrollbar, input, menu and focus styling. Core/Infrastructure behavior and dependencies are unchanged.
 - Release build and complete test suite passed: 141 approved, 0 failed, 1 symlink test skipped. Native WPF smoke covered interaction/virtualization at 100/1k/10k and actual 125% DPI. Timings were higher than the earlier baseline; no equivalence/improvement is claimed.
-- Follow-up Computer Use was stopped by physical Escape again; refined-state interactive inspection and final user approval remain pending. Initial real Google Drive Desktop use is recorded as user-reported practical evidence only. No commit, v0.2.0 tag, remote publication or Phase 03 work.
+- Follow-up Computer Use was stopped by physical Escape again; the complete refined-state interactive matrix was not executed during that inspection. The user subsequently approved the interface and branding. Initial real Google Drive Desktop use is recorded as user-reported practical evidence only. No commit, tag or remote publication occurred during that refinement validation; source publication and administrative closure are recorded separately. Phase 03 remains not started.
 
 - Added the English WPF/XAML desktop with CommunityToolkit.Mvvm, graphite/steel/copper resource dictionaries, native chrome, resizable sidebar and PerMonitorV2 manifest.
 - Integrated the existing search API without changing Core/Infrastructure search behavior. Added separate Single/Bulk inputs, all match modes, source selection/worker validation and advanced options.
@@ -23,7 +35,7 @@
 - Added bounded incremental dispatcher batches, progress, cancellation acknowledgement, partial-result reconciliation and readable/copyable diagnostics.
 - Added explicit Open/Reveal/Copy path/Properties actions in Desktop services; no transfer/rename/delete, real file clipboard operations or future-phase features.
 - Added ViewModel, synthetic real-engine and native STA WPF/container tests. Automated smoke ran at 100/1k/10k results; final interactive follow-up was stopped by the user's physical Escape key. Exact validation provenance and limits are in docs/DESKTOP_VALIDATION.md.
-- Added a local launch script. No v0.2.0 tag, implementation commit or remote publication; visual approval and production provider validation remain pending.
+- Added a local launch script. At the initial desktop-validation stage, no tag, implementation commit or remote publication was created. Subsequent approval/closure is recorded above; production provider validation remains pending.
 
 ## 0.1.0 — 2026-11-27
 

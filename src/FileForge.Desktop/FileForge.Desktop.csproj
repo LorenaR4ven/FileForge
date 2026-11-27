@@ -4,8 +4,10 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/Branding/FileForge.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/Branding/FileForge.ico" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <ProjectReference Include="../FileForge.Core/FileForge.Core.csproj" />
     <ProjectReference Include="../FileForge.Infrastructure/FileForge.Infrastructure.csproj" />

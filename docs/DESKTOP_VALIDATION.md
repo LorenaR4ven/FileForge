@@ -1,6 +1,6 @@
 # Desktop validation — v0.2.0 implementation
 
-Date: 2026-11-27. Windows x64 build 26200; SDK 10.0.404 / runtime 10.0.15. Implementation is available for the user's visual review. This document distinguishes implementation, automated window checks and human visual approval.
+Date: 2026-11-27. Windows x64 build 26200; SDK 10.0.404 / runtime 10.0.15. This is the historical initial desktop-validation record. The user subsequently approved the interface and branding for Phase 02 closure; technical/environmental pending items are tracked in ROADMAP.md. This document distinguishes implementation, automated window checks and human visual approval.
 
 **Historical initial Phase 02 record:** the UX refinement now has a later complete-suite run (including WPF smoke) and a separate timing/interaction report in [UX_REFINEMENT_VALIDATION.md](UX_REFINEMENT_VALIDATION.md). Its passing full run supersedes the earlier final-build smoke exclusion below; previous observations are retained for provenance/comparison.
 
@@ -20,7 +20,7 @@ No administrator privilege, heavy visual framework, file transfer implementation
 
 The final code contains **45 Desktop tests**, including one WPF smoke case. One additional nonnumeric-regex-timeout test was added after the 44-case presentation repeat. The final nonvisual run includes that new test and excludes the WPF smoke; it is not claimed as a full final-build suite. The smoke passed on the immediately preceding UI revision, before the final timeout-text binding/validation and failed-operation unresolved-counter refinements. Across these records, 122 distinct cases have passing evidence and the symlink case remains skipped, but these were not all rerun together on the final build.
 
-The one ignored engine test is unchanged: Windows denied directory symbolic-link creation. Real junction cycle handling remains approved. TRX artifacts: artifacts/phase02-tests and artifacts/phase02-final-tests (ignored by Git). All recorded test command exit codes were 0. A full final-build UI-smoke rerun remains available after the user permits further window inspection; do not describe it as already performed.
+The one ignored engine test is unchanged: Windows denied directory symbolic-link creation. Real junction cycle handling remains approved. TRX artifacts: artifacts/phase02-tests and artifacts/phase02-final-tests (ignored by Git). All recorded test command exit codes were 0. At this initial stage, the final-build UI-smoke rerun was not performed. The later complete-suite refinement and post-branding runs supersede that limitation, without changing these historical counts.
 
 Presentation tests cover parameter/regex/timeout validation, independent Single/Bulk input and defaults, multi/custom extension normalization, category partial/clear behavior, chips, folder-only preservation, view switching, per-path identity across multiple terms, local extension/name/term/outcome/type filters, visible/global/hidden selection, collapse/expand, new-search reset, executed-request association, final states/report totals, real buffered progress, concurrency prevention, cancellation acknowledgement, partial/final reconciliation, recoverable warnings, fatal failures and explicit shell-action failure reporting. A real FileSearchEngine test uses only a temporary synthetic file tree with guarded cleanup.
 
@@ -46,16 +46,16 @@ The follow-up Computer Use call reported that the user stopped it with the **phy
 
 ## Pending validation and operational limits
 
-- User approval of final appearance, complete Single/Bulk interactive workflows, extension picker, context menu/native folder picker, Ctrl/Shift/keyboard focus and screen-reader usability. Shell boundaries have fake-service tests; actual associated-app opening, Explorer selection, Properties and clipboard behavior need end-to-end review.
-- Final-build full-suite/UI smoke rerun after the interruption, and actual DPI/multiple-monitor scaling and smaller-display ergonomics. PerMonitorV2 and structural resize tests are preparation, not proof on all display configurations.
+- Final appearance is now approved by the user. Technical pending: complete Single/Bulk interactive workflows, extension picker, context menu/native folder picker, Ctrl/Shift/keyboard focus and screen-reader usability. Shell boundaries have fake-service tests; actual associated-app opening, Explorer selection, Properties and clipboard behavior need end-to-end review.
+- The initial final-build full-suite/UI smoke gap was superseded by later refinement/post-branding runs (141 passed, 0 failed, 1 skipped), including native smoke at 125% DPI. Broader DPI/multiple-monitor scaling and smaller-display ergonomics remain pending; passing at one DPI is not proof on all displays.
 - Google Drive Desktop streaming/mirroring, OneDrive Files On-Demand and virtualized/provider directories require real validation before production use. Reparse directories are not traversed; provider hydration/completeness has not been proven. The full environmental matrix remains in ROADMAP.md.
 - Native blocked filesystem calls remain non-interruptible; a cancellation request stays Cancelling until acknowledged. Current regex comparison may run until its configured finite timeout.
 - Engine and UI retain results/associations in memory. Flat grouping avoids thousands of simultaneous controls but does not remove O(entries × terms) engine comparisons or in-memory projection costs.
 - Error diagnostics expose local paths only within the application or explicit textual copy; no automatic transmission occurs. Result opening can invoke an associated application only after an explicit user command.
-- No v0.2.0 tag or new implementation commit was created. No remote publication or Phase 03 work was performed.
+- No tag, implementation commit or remote publication was created during this initial validation. Later source publication and approved Phase 02 closure/local v0.2.0 tag are recorded in CHANGELOG.md. Phase 03 remains not started.
 
 ## Reproduce
 
 From the repository root: dot-source scripts/Use-DotNet.ps1, restore with locked mode, then build Release and run `dotnet test FileForge.sln -c Release --no-build --no-restore -m:1`. This unfiltered command includes the visible native WPF smoke. For logic-only checks, append `--filter 'FullyQualifiedName!~WpfSmokeTests'`. To save fresh smoke metrics, set FILEFORGE_UI_METRICS to an explicit local JSON output path before the run.
 
-Start the interactive application with `./scripts/Start-FileForge.ps1`; add -Build after edits. Use only synthetic datasets for review, and approve the final appearance before creating v0.2.0 or starting another phase.
+Start the interactive application with `./scripts/Start-FileForge.ps1`; add -Build after edits. Use only synthetic datasets for technical follow-up. Visual approval has been received; Phase 03 requires a separate user request.
