@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 — Phase 03 approved — 2026-11-30
+
+- Recorded the user''s explicit practical/visual approval and local v0.3.0 closure. Pending environmental validations remain open; no remote push is included.
+
+- Added interface-independent transfer planning/execution in existing Core/Infrastructure projects; existing search source/behavior and approved branding remain unchanged.
+- Added real Windows file clipboard references, result-scoped Ctrl+C and on-demand Copy to folder, preserving Copy path and text editing.
+- Added four organizations/conflict policies, canonical path deduplication, overlap/multi-term disclosure, safe-path/reparse/identity checks, virtualized preview, stale-plan invalidation and explicit replacement/Ask decisions.
+- Added sequential streamed copies with destination-owned temporaries, revalidation, flush/last-write-time preservation, non-overwriting publication or confirmed File.Replace, concurrency rejection, progress/cancellation and filterable reports. Sources are never moved/deleted; completed destinations have no rollback.
+- Added synthetic hash/integrity/cancellation/failure/scale tests and expanded native WPF smoke. The final 2026-11-30 Release build passed with seven projects and zero warnings/errors; the complete suite passed 203 cases with zero failures and one existing symlink skip (all 141 baseline cases retained plus 62 added). Canonical-alias hardening is covered by a passing regression. An earlier progress-binding smoke failure was corrected; exact evidence and final results are in docs/PHASE03_VALIDATION.md.
+- Verified real FileForge Ctrl+C → Explorer Ctrl+V and the transfer-window preview/copy/report using synthetic files and matching hashes. Provider/production and final practical/visual acceptance remain pending.
+- No new dependency, original-file move/delete, persistent history, CSV export, definitive v0.3.0 tag, remote publication or Phase 04 work.
+
 ## 0.2.0 — Phase 02 complete — 2026-11-27
 
 ### Administrative closure

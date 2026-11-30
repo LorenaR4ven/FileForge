@@ -1,0 +1,86 @@
+{
+  "Version": "0.3.0 preview",
+  "FinalRunDate": "2026-11-30",
+  "PreviousRunDate": "2026-11-27",
+  "Platform": "Windows x64; .NET SDK 10.0.404/runtime 10.0.15; local NTFS",
+  "Workload": "39-byte synthetic text files; fresh destination; Single folder/Skip; one sequential stream pair; exclusive temporaries and Flush(true)",
+  "TimingScope": "Service planning or execution only; fixture generation, post-copy SHA-256 verification and cleanup excluded",
+  "Limitations": "One observation per scale/date; no cold-cache, workload-isolation or statistical guarantee; no Explorer/provider performance equivalence claim",
+  "FinalScales": [
+    {
+      "Files": 100,
+      "Bytes": 3900,
+      "PlanningMilliseconds": 64.1424,
+      "CopyMilliseconds": 424.7661,
+      "HashVerified": 100,
+      "Failures": 0,
+      "Status": "Completed",
+      "ParallelCopies": 1
+    },
+    {
+      "Files": 1000,
+      "Bytes": 39000,
+      "PlanningMilliseconds": 780.51,
+      "CopyMilliseconds": 5933.2291,
+      "HashVerified": 1000,
+      "Failures": 0,
+      "Status": "Completed",
+      "ParallelCopies": 1
+    },
+    {
+      "Files": 10000,
+      "Bytes": 390000,
+      "PlanningMilliseconds": 6864.7818,
+      "CopyMilliseconds": 49511.4584,
+      "HashVerified": 10000,
+      "Failures": 0,
+      "Status": "Completed",
+      "ParallelCopies": 1
+    }
+  ],
+  "PreviousScales": [
+    {
+      "Files": 100,
+      "Bytes": 3900,
+      "PlanningMilliseconds": 73.8277,
+      "CopyMilliseconds": 943.5508,
+      "HashVerified": 100,
+      "Failures": 0,
+      "Status": 0,
+      "ParallelCopies": 1
+    },
+    {
+      "Files": 1000,
+      "Bytes": 39000,
+      "PlanningMilliseconds": 752.8364,
+      "CopyMilliseconds": 10588.4887,
+      "HashVerified": 1000,
+      "Failures": 0,
+      "Status": 0,
+      "ParallelCopies": 1
+    },
+    {
+      "Files": 10000,
+      "Bytes": 390000,
+      "PlanningMilliseconds": 7956.1097,
+      "CopyMilliseconds": 116662.9977,
+      "HashVerified": 10000,
+      "Failures": 0,
+      "Status": 0,
+      "ParallelCopies": 1
+    }
+  ],
+  "FinalNativeUi": {
+    "RealFilesCopied": 100,
+    "DispatcherHeartbeats": 30,
+    "PreviewRows": 10000,
+    "RealizedPreviewRows": 7,
+    "DpiScale": 1.25
+  },
+  "FinalSuite": {
+    "Passed": 203,
+    "Failed": 0,
+    "Skipped": 1,
+    "Total": 204
+  }
+}

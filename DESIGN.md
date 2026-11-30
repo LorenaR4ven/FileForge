@@ -41,3 +41,9 @@ The refinement's complete suite passed, including expanded native WPF interactio
 ## Supplied FileForge identity
 
 The header, About and Windows application/window/taskbar icons now use the user-supplied SVG, centralized under src/FileForge.Desktop/Assets/Branding. Its original #FA6002 orange, black fill and path proportions are retained; they do not replace any graphite/copper UI token. The original SVG is preserved exactly; derived vector/icon resources reframe artwork that lies outside the source page viewBox. The header remains 20x20 DIPs and About places the same 20x20 mark beside its existing title. No other UI style or behavior was changed. See that folder's README for source fidelity and ICO resolutions.
+
+## Phase 03 transfer surfaces
+
+The approved main layout and branding are retained. Only two 36-DIP vector actions are added to the result toolbar/context menu: Copy files and Copy to folder; both require selection. Ctrl+C applies inside the results workspace, with the existing text-editing guard. Clipboard feedback uses the existing message area.
+
+Copy to folder opens an owner-centered graphite/copper window (1020×740, minimum 820×600), with selection/hidden-selection summary, all-versus-visible scope, editable destination/native picker, organization and conflict choices, and Preview operation. The same virtualized table presents preview actions or final outcomes and filters. Configuration remains visible and editable until execution; edits invalidate the plan. Progress/current file and Cancel are transient. Open destination/Copy report/Close appear with the final report. A compact themed conflict window has explicit decisions and apply-to-remaining. New windows reuse the existing ICO and dark native caption. The user approved the Phase 03 interface and copy workflows on 2026-11-30. Environmental/accessibility validation remains separately tracked.

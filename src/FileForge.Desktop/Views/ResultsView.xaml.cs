@@ -26,6 +26,8 @@ public partial class ResultsView : UserControl
         if (Keyboard.FocusedElement is TextBoxBase || Ancestor<TextBoxBase>(Keyboard.FocusedElement as DependencyObject) is not null) return;
         if (e.Key == Key.A && Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
         { Model?.SelectVisibleCommand.Execute(null); e.Handled = true; }
+        else if (e.Key == Key.C && Keyboard.Modifiers == ModifierKeys.Control && Model?.CopyFilesCommand.CanExecute(null) == true)
+        { Model.CopyFilesCommand.Execute(null); e.Handled = true; }
         else if (e.Key == Key.Space && Model?.IsGrouped == true && GroupedList.SelectedItem is ResultItemViewModel item)
         { Model.ToggleRow(item); e.Handled = true; }
         else if (e.Key == Key.Enter && (Model?.IsGrouped == true ? GroupedList.SelectedItem : ResultsGrid.SelectedItem) is ResultItemViewModel open)

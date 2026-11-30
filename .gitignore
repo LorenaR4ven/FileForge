@@ -37,3 +37,6 @@ coverage/
 *.etl
 *.nupkg
 *.snupkg
+
+# Filesystem-provider staging cache; never application source.
+.tmp.driveupload/

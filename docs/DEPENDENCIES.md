@@ -40,3 +40,7 @@ Registry support is a transitive testing-tool dependency; FileForge does not cal
 No third-party WPF visual framework, NSIS, BenchmarkDotNet, persistence package or matching library has been added. Built-in Stopwatch and synthetic fixtures are sufficient for measurements.
 
 The Phase 02 UX refinement adds no package dependency. Its action geometries and file-category vectors are original application assets covered by the repository's MIT license; no proprietary format/vendor icon pack, thumbnail provider or shell icon extraction component is included.
+
+## Phase 03
+
+Copy planning/execution, clipboard formats, file streams, Windows file-identity checks and native conflict/folder windows use existing .NET 10/WPF/Windows APIs. No external dependency was added; the existing MIT CommunityToolkit.Mvvm remains the only Desktop runtime NuGet dependency. Existing dependency licenses and lockfiles are unchanged.

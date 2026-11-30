@@ -8,6 +8,7 @@ namespace FileForge.Desktop;
 public partial class MainWindow : Window
 {
     private bool closeWhenFinished;
+    private readonly FileForge.Infrastructure.Transfers.FileTransferService transfers = new();
     public MainWindow()
     {
         InitializeComponent();
@@ -19,9 +20,18 @@ public partial class MainWindow : Window
         };
         DataContextChanged += (_, e) =>
         {
-            if (e.OldValue is MainViewModel old) { old.Finished -= OnFinished; old.Workspace.PropertyChanged -= WorkspaceChanged; }
-            if (e.NewValue is MainViewModel next) { next.Finished += OnFinished; next.Workspace.PropertyChanged += WorkspaceChanged; ApplySidebarLayout(next); }
+            if (e.OldValue is MainViewModel old) { old.Finished -= OnFinished; old.Workspace.PropertyChanged -= WorkspaceChanged; old.Results.CopyToFolderRequested -= OpenTransfer; }
+            if (e.NewValue is MainViewModel next) { next.Finished += OnFinished; next.Workspace.PropertyChanged += WorkspaceChanged; next.Results.CopyToFolderRequested += OpenTransfer; ApplySidebarLayout(next); }
         };
+    }
+    private void OpenTransfer()
+    {
+        if (DataContext is not MainViewModel { IsBusy: false, ExecutedRequest: not null } main) return;
+        var dialog = new Views.TransferWindow { Owner = this };
+        var terms = main.Report?.Terms.Select(x => x.Term) ?? FileForge.Core.Validation.TermInput.Prepare(main.ExecutedRequest.Terms, main.ExecutedRequest.Options).Where(x => x.Status == FileForge.Core.Models.InputStatus.Valid).Select(x => x.Value);
+        using var model = new TransferViewModel(transfers, transfers, main.Results, main.ExecutedRequest.SourcePath, terms,
+            new Services.WindowsResultActions(), dialog.ConfirmReplace, dialog.ResolveAsync);
+        dialog.DataContext = model; dialog.ShowDialog();
     }
     private void WorkspaceChanged(object? sender, PropertyChangedEventArgs e)
     {

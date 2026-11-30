@@ -67,11 +67,33 @@ public sealed class ResultsViewModel : ObservableObject
     public RelayCommand<ResultItemViewModel> RevealCommand { get; }
     public RelayCommand<ResultItemViewModel> CopyPathCommand { get; }
     public RelayCommand<ResultItemViewModel> PropertiesCommand { get; }
+    private bool operationsEnabled = true;
+    public bool OperationsEnabled { get => operationsEnabled; set { if (SetProperty(ref operationsEnabled, value)) NotifyCopyCommands(); } }
+    public AsyncRelayCommand CopyFilesCommand { get; }
+    public RelayCommand CopyToFolderCommand { get; }
+    public event Action? CopyToFolderRequested;
+    public event Action<string>? ActionSucceeded;
+    public IReadOnlyList<SearchResult> SelectedResults(bool visibleOnly = false) =>
+        (visibleOnly ? VisibleResults : byPath.Values.AsEnumerable()).Where(x => x.IsSelected).Select(x => x.Result).ToArray();
+    private void NotifyCopyCommands() { CopyFilesCommand.NotifyCanExecuteChanged(); CopyToFolderCommand.NotifyCanExecuteChanged(); }
     public event Action<string>? ActionFailed;
     public event Action? SelectionChanged;
 
-    public ResultsViewModel(IResultActions actions)
+    public ResultsViewModel(IResultActions actions, IFileClipboard? clipboard = null)
     {
+        clipboard ??= new WindowsFileClipboard();
+        CopyFilesCommand = new(async () =>
+        {
+            try
+            {
+                var paths = await clipboard.ValidateAsync(SelectedResults().Select(x => x.AbsolutePath));
+                clipboard.SetFiles(paths);
+                ActionSucceeded?.Invoke($"{paths.Count:N0} item(s) copied to Windows clipboard. Paste in Explorer to copy; Explorer results are not FileForge transfers.");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or InvalidOperationException or System.Runtime.InteropServices.ExternalException)
+            { ActionFailed?.Invoke("Could not copy files to clipboard: " + ex.Message); }
+        }, () => HasSelection && OperationsEnabled);
+        CopyToFolderCommand = new(() => CopyToFolderRequested?.Invoke(), () => HasSelection && OperationsEnabled);
         SelectVisibleCommand = new(() => SetSelection(VisibleResults, true), () => VisibleResults.Count > 0);
         SelectAllCommand = new(() => SetSelection(byPath.Values, true), () => byPath.Count > 0);
         ClearSelectionCommand = new(() => SetSelection(byPath.Values, false), () => HasSelection);
@@ -269,6 +291,6 @@ public sealed class ResultsViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedFiles)); OnPropertyChanged(nameof(SelectedFolders));
         OnPropertyChanged(nameof(HiddenSelected)); OnPropertyChanged(nameof(SelectionSummary));
         OnPropertyChanged(nameof(HasSelection)); ClearSelectionCommand.NotifyCanExecuteChanged();
-        SelectionChanged?.Invoke();
+        NotifyCopyCommands(); SelectionChanged?.Invoke();
     }
 }

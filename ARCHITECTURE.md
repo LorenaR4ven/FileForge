@@ -17,7 +17,7 @@ FileForge.Desktop.Tests --> Desktop (xUnit / Windows)
 
 Core contains immutable public request/options/result/report records, input validation/normalization, name matchers and IFileSearchEngine. Infrastructure implements directory traversal and handles filesystem failures. IDirectorySource is an internal, minimal test seam, not a public filesystem framework. No DI container, mediator, repository layer or UI dependency is needed.
 
-Desktop now references Core and Infrastructure. Installer, file-operation implementation, Explorer context-menu integration and persistence remain absent until their authorized phases.
+Desktop now references Core and Infrastructure. Phase 03 adds separate transfer contracts/services to existing Core/Infrastructure projects. Installer, move/delete operations, Explorer context-menu integration and persistence remain excluded.
 
 ## Desktop presentation boundary
 
@@ -29,7 +29,7 @@ BufferedSearchRunner wraps the existing IFileSearchEngine without changing it: a
 
 BatchCollection resets each projection once per batch. GroupedRows is a flat header/result sequence inside a recycling VirtualizingStackPanel. The unique List uses DataGrid row/column virtualization and native numeric/date sort keys. It deliberately avoids nested scroll viewers or expanded per-group item panels that would defeat virtualization. All projections reuse the same per-path item and checkbox state; no projection triggers a filesystem scan. Group selection includes every match for that term, including filtered-out results. Filtered/global selection commands are explicitly labeled.
 
-WPF resources separate semantic palette/type/spacing tokens, control styles and result templates. Native window chrome and PerMonitorV2 are retained. WindowsResultActions is the only shell/clipboard boundary: explicit Open/Reveal/text copy/Properties are user actions outside the read-only search engine. Shell failures are shown without terminating the application. No file transfer, registry editing, persistent history or future-phase integration is introduced.
+WPF resources separate semantic palette/type/spacing tokens, control styles and result templates. Native window chrome and PerMonitorV2 are retained. WindowsResultActions is the only shell/clipboard boundary: explicit Open/Reveal/text copy/Properties are user actions outside the read-only search engine. Shell failures are shown without terminating the application. Phase 02 introduced no file transfer. Phase 03 adds copying through separate services/window; registry editing, persistent history and future-phase integration remain excluded.
 
 Desktop tests inject dispatcher, source validator, engine and shell boundaries. A real-engine synthetic integration test and a separate STA WPF smoke/container test complement presentation unit tests. See docs/DESKTOP_VALIDATION.md for historical run provenance and metrics. The user has approved the interface and branding; outstanding technical validation remains tracked in ROADMAP.md.
 
@@ -57,7 +57,7 @@ Icons.xaml, Disclosure.xaml and ScrollBars.xaml separate reusable vectors, 36-DI
 
 CancellationToken is checked between directories, entries and batches of 32 comparisons. Pre-cancellation returns a Cancelled report, rather than a cancelled Task. An OS enumeration call already blocked on a disconnected network cannot be interrupted by a managed token; cancellation takes effect when control returns. No aggressive parallel IO.
 
-onResult runs synchronously on the worker thread and provides natural backpressure. It must be fast; marshal to the UI explicitly in a future desktop adapter. IProgress implementations choose their own scheduling; Progress<T> captures its construction context, and queued handlers may execute after SearchAsync completes. Observer exceptions propagate to the caller and are not filesystem errors.
+onResult runs synchronously on the worker thread and provides natural backpressure. It must be fast; marshal to the UI through the existing bounded Desktop adapter. IProgress implementations choose their own scheduling; Progress<T> captures its construction context, and queued handlers may execute after SearchAsync completes. Observer exceptions propagate to the caller and are not filesystem errors.
 
 ## Errors and report semantics
 
@@ -74,3 +74,13 @@ See docs/MATCHING.md for naming rules and docs/VALIDATION.md for tested and pend
 ## Branding resource boundary
 
 Assets/Branding in Desktop centralizes the original SVG, reframed SVG, frozen WPF DrawingImage and multi-resolution ICO. The UI uses the compiled vector resource; the executable and native Window.Icon use the ICO. No SVG runtime library, provider query, new package or search-engine change is introduced. Derived resources retain original geometry/fills and only normalize the export's off-page artwork framing.
+
+## Phase 03 copy boundary
+
+Core/Transfers defines immutable request/plan/item/progress/report models, ITransferPlanner, ITransferExecutor and an asynchronous ConflictResolver. Infrastructure/Transfers/FileTransferService implements both contracts without WPF. Its side-effect-free planner snapshots selection and original term order, expands selected directories iteratively, rejects reparse/offline/recall entries and unsafe paths, reserves conflict names and records overlaps/inaccessible entries. Issued plans have read-only row collections, service-instance provenance and one-use execution tickets.
+
+Execution runs off the UI thread with one sequential file stream pair, 128 KiB buffers and a same-directory CreateNew temporary. It flushes data, verifies source size/mtime, preserves file last-write time and only then publishes by non-overwriting File.Move or confirmed File.Replace. Replacement has no delete-first fallback. Target ancestors/conflicts are rechecked before streaming and publication. A process semaphore and named Windows-session semaphore reject competing FileForge transfers; they do not coordinate external tools or other Windows sessions.
+
+TransferViewModel invalidates preview on destination, organization, policy, scope or selection changes; a revision check discards previews completed after edits. The modal TransferWindow reuses palette, branding, controls and virtualization; it has no permanent main-window panel. ConflictWindow returns explicit Skip/Keep both/Replace/Cancel decisions with optional apply-to-remaining. Report rows distinguish skipped, failed and not processed. WindowsFileClipboard validates metadata off-dispatcher and publishes CF_HDROP plus Preferred DropEffect=Copy on the STA thread. The existing result selection identity and Copy path action are retained; text controls keep Ctrl+C.
+
+The search engine's matching/traversal source is unchanged. See docs/TRANSFERS.md for limits and docs/PHASE03_VALIDATION.md for measured evidence. These are checked path-based operations, not a filesystem transaction/security sandbox; provider-specific atomicity is not claimed.

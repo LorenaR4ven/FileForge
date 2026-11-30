@@ -34,7 +34,7 @@ public sealed class MainViewModel : ObservableObject
         private set
         {
             if (!SetProperty(ref isBusy, value)) return;
-            OnPropertyChanged(nameof(IsIdle)); SearchCommand.NotifyCanExecuteChanged(); CancelCommand.NotifyCanExecuteChanged();
+            Results.OperationsEnabled = !value; OnPropertyChanged(nameof(IsIdle)); SearchCommand.NotifyCanExecuteChanged(); CancelCommand.NotifyCanExecuteChanged();
         }
     }
     public bool IsIdle => !IsBusy;
@@ -76,6 +76,7 @@ public sealed class MainViewModel : ObservableObject
         runner = new(engine, dispatcher); this.validator = validator;
         Results = new(actions);
         Results.ActionFailed += error => Message = error;
+        Results.ActionSucceeded += info => Message = info;
         Configuration.Changed += () =>
         {
             if (ExecutedRequest is not null && !IsBusy) ConfigurationChanged = true;

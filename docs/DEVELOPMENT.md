@@ -54,3 +54,7 @@ Measured results and limits: [engine benchmarks](BENCHMARKS.md), [desktop valida
 ## Source publication
 
 The user separately authorized publishing the development source to GitHub after the UX refinement. The user subsequently approved the interface and branding and requested Phase 02 closure with a local v0.2.0 tag. That closure adds no remote push or installer and does not authorize Phase 03. The v0.1.0 baseline history is retained. Outstanding technical/environmental validation is tracked in ROADMAP.md.
+
+## Phase 03 review
+
+Version 0.3.0 preview adds copying; see [transfer behavior](TRANSFERS.md) and [Phase 03 validation](PHASE03_VALIDATION.md). The complete suite includes synthetic disk scales of 100/1,000/10,000 files and native transfer-window tests. Set FILEFORGE_TRANSFER_METRICS to an ignored local JSON prefix and FILEFORGE_TRANSFER_UI_METRICS to a local JSON path to record a new run. The user must approve practical/visual review before a definitive v0.3.0 tag; no remote push or Phase 04 is authorized.

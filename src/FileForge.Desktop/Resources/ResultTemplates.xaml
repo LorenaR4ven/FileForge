@@ -4,6 +4,9 @@
     <MenuItem Header="_Open" Command="{Binding PlacementTarget.Tag.OpenCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
     <MenuItem Header="Open file _location" Command="{Binding PlacementTarget.Tag.RevealCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
     <MenuItem Header="Copy _path" Command="{Binding PlacementTarget.Tag.CopyPathCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+    <Separator />
+    <MenuItem Header="Copy _files" InputGestureText="Ctrl+C" Command="{Binding PlacementTarget.Tag.CopyFilesCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+    <MenuItem Header="Copy to _folder" Command="{Binding PlacementTarget.Tag.CopyToFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
     <Separator /><MenuItem Header="P_roperties" Command="{Binding PlacementTarget.Tag.PropertiesCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
   </ContextMenu>
   <DataTemplate x:Key="EntryGlyph"><Image Width="19" Height="19" Margin="0,0,7,0" Source="{Binding IconKind, Converter={StaticResource FileIconConverter}}" ToolTip="{Binding TypeText}" /></DataTemplate>

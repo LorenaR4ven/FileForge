@@ -5,7 +5,7 @@
 | 00 | foundation | Environment, solution, development rules and documentation | Complete |
 | 01 | v0.1.0 | Independent, read-only search engine | Complete; disclosed platform validation remains |
 | 02 | v0.2.0 | WPF desktop interface and MVVM | Complete; interface/branding approved; technical/environmental validation tracked below |
-| 03 | v0.3.0 | File operations | Not started |
+| 03 | v0.3.0 | Copy operations | Complete; user practical/visual approval received; provider validation pending |
 | 04 | v0.4.0 | Explorer integration | Not started |
 | 05 | v0.5.0 | Productivity | Not started |
 | 06 | v1.0.0 | Stable release, packaging and release validation | Not started |
@@ -63,7 +63,7 @@ The user reports initial practical approval of search, Bulk grouping and selecti
 - [x] User approval of the final interface and supplied branding received on 2026-11-27. Earlier interrupted automated inspection remains a historical limitation, not a pending approval.
 - [ ] Complete intended DPI, keyboard/screen-reader and shell-action environmental validation. Google Drive Desktop/virtualized-provider production prerequisites above remain mandatory.
 
-Phase 02 is complete with the user's approval of the interface and branding. Administrative closure uses commit `feat: complete desktop interface and branding` and local annotated tag `v0.2.0`; this closure includes no remote push or installer. The active Git worktree is Documents/Projetos Lorena/FileForge, outside OneDrive; the old OneDrive path is not the active repository. Technical/environmental acceptance remains limited by the explicit pending items above and below. Phase 03 has not started and must not start automatically. Later phases require independently tested file-operation safety, Explorer integration, productivity workflows and stable installation/update behavior respectively; details must be agreed when those phases begin.
+Phase 02 is complete with the user's approval of the interface and branding. Administrative closure uses commit `feat: complete desktop interface and branding` and local annotated tag `v0.2.0`; this closure includes no remote push or installer. The active Git worktree is Documents/Projetos Lorena/FileForge, outside OneDrive; the old OneDrive path is not the active repository. Technical/environmental acceptance remains limited by the explicit pending items above and below. At the Phase 02 closure, Phase 03 had not started. The user subsequently authorized Phase 03 copy operations; its current review status is recorded below. Phase 04 must not start automatically. Later phases require independently tested file-operation safety, Explorer integration, productivity workflows and stable installation/update behavior respectively; details must be agreed when those phases begin.
 
 ## Phase 02 UX refinement — closure and technical follow-up
 
@@ -77,4 +77,25 @@ Phase 02 is complete with the user's approval of the interface and branding. Adm
 - [ ] Assess the higher measured load/switch times with repeatable same-DPI/layout comparisons. Current observations are documented, not hidden; no claim of performance equivalence or improvement is made.
 - [ ] Wider DPI/monitor, accessibility, real shell interaction and virtualized/cloud-provider production matrix remain pending.
 
-Latest existing post-branding validation: Release build, 7 projects, 0 warnings/errors; 141 passed, 0 failed, 1 symlink-privilege skip. No build or tests were rerun for administrative closure; existing recorded evidence was reviewed. See docs/UX_REFINEMENT_VALIDATION.md, its raw JSON and src/FileForge.Desktop/Assets/Branding/README.md. Controlled performance acceptance and the production provider matrix remain open; they must not be reported as passed. Phase 03 remains not started and requires a separate request.
+Latest existing post-branding validation: Release build, 7 projects, 0 warnings/errors; 141 passed, 0 failed, 1 symlink-privilege skip. No build or tests were rerun for administrative closure; existing recorded evidence was reviewed. See docs/UX_REFINEMENT_VALIDATION.md, its raw JSON and src/FileForge.Desktop/Assets/Branding/README.md. Controlled performance acceptance and the production provider matrix remain open; they must not be reported as passed. Phase 03 was subsequently authorized separately; see its current implementation and validation status below.
+
+## Phase 03 — copy operations, pending acceptance
+
+Authorized by the supplied Phase 03 specification after the approved v0.2.0 baseline. Source version is 0.3.0 preview. Implementation is available for practical/visual review, not a definitive tagged production release.
+
+- [x] Separate Core transfer contracts/models and Infrastructure planning/execution; search matching/traversal source unchanged.
+- [x] Windows Copy files / CF_HDROP / Ctrl+C and preserved Copy path/text editing, shared Grouped/List selection and explicit clipboard feedback.
+- [x] On-demand themed transfer window, hidden-selection warning/scope choice, four organizations, four conflict policies, virtualized/filterable preview/report and stale-plan rejection.
+- [x] Files/directories/empty directories, original search-root structure, first matching term/order/leading zeros, duplicate/overlap disclosure and no directory-reparse traversal.
+- [x] Sequential asynchronous copy, exclusive destination temporaries, source/target revalidation, conservative concurrency blocking, progress/cancellation and retained partial results; no source mutation, delete-first replacement or rollback.
+- [x] Final full-suite evidence (2026-11-30): seven Release projects, zero warnings/errors; 203 passed, zero failed, one unchanged symlink skip. All 141 baseline cases retained plus 62 added. Canonical-alias deduplication regression and complete native smoke passed. Exact provenance is in docs/PHASE03_VALIDATION.md.
+- [x] Real 100/1,000/10,000 small-file transfers with every output hash checked; 64 MiB copy, cancelled 16 MiB copies, local sharing failures and real junction/hard-link cases. Native WPF responsiveness/10,000-row preview virtualization tested.
+- [x] Real Ctrl+C → Explorer Ctrl+V test (two synthetic files, hashes equal); real preview/confirmed transfer/report through the main window (two files, zero failures).
+- [x] User practical/visual approval of the new transfer surfaces and workflows received on 2026-11-30; local v0.3.0 commit/tag authorized. This is not evidence of unexecuted environmental tests.
+- [ ] Validate **Google Drive Desktop transfer compatibility and virtualized directories before production use**, separately from search: streaming/mirroring, placeholders, online/offline transitions, hydration and completeness. OneDrive/provider matrix remains mandatory. Current transfer service intentionally rejects reparse/offline/recall-marked entries.
+- [ ] Real ACL, disk-full/quota, disconnected UNC/SMB/removable destinations, long/UNC paths, case-sensitive NTFS, provider replacement/power-loss behavior, broader accessibility/DPI and complete interactive conflict matrix.
+- [ ] Assess in-memory plan/report limits and small-file throughput under representative workload. The 10,000-file observed execution took about 116.7 seconds on 2026-11-27 and 49.5 seconds in the final 2026-11-30 run; neither is a general responsiveness/throughput guarantee or a controlled improvement claim. Plan creation took about 6.9 seconds in the final run. Raw summaries are retained in docs/benchmarks/phase03-transfer.json.
+
+Source data and last-write time checks are not a filesystem snapshot. Destination ACL/owner, attributes, alternate streams, directory timestamps and other backup metadata are not explicitly cloned. Blocked native calls can delay cancellation; unknown crash leftovers are not automatically removed. Existing destination files remain until a completed temporary is ready; no provider-wide atomicity claim is made. Created directories and completed copies/replacements remain after cancellation. All inherited environmental/performance limitations above remain open unless specific passing evidence supersedes them.
+
+See docs/TRANSFERS.md and docs/PHASE03_VALIDATION.md. Subsequent administrative closure records the user approval, commit and local tag v0.3.0. No push was authorized. Phase 04 proceeds only under the separately supplied specification.

@@ -84,6 +84,7 @@ public sealed class WpfSmokeTests
                             ListContainers = listContainers, GroupedLoadMilliseconds = groupedMs, ListSwitchMilliseconds = listMs,
                             DpiScale = VisualTreeHelper.GetDpi(window).DpiScaleX });
                     }
+                    await VerifyTransferWindow();
                     window.Width = 900; window.Height = 620; window.UpdateLayout();
                     await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                     Assert.True(window.ActualWidth >= window.MinWidth);
@@ -151,7 +152,7 @@ public sealed class WpfSmokeTests
 
         main.Workspace.IsAboutOpen = true;
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-        Assert.StartsWith("FileForge 0.2.0", main.VersionText, StringComparison.Ordinal);
+        Assert.StartsWith("FileForge 0.3.0", main.VersionText, StringComparison.Ordinal);
         main.Workspace.IsAboutOpen = false;
 
         var request = new SearchRequest(Data.Root, ["044", "Product", "missing"], new());
@@ -180,6 +181,54 @@ public sealed class WpfSmokeTests
         main.Results.IsGrouped = true;
     }
 
+    private static async Task VerifyTransferWindow()
+    {
+        var root=Path.Combine(Path.GetTempPath(),"FileForge-native-copy-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root); var source=Path.Combine(root,"source"); Directory.CreateDirectory(source);
+        Views.TransferWindow? window=null;
+        try
+        {
+            var files=Enumerable.Range(0,100).Select(i=>
+            {
+                var path=Path.Combine(source,$"001 - {i:D3}.txt"); File.WriteAllText(path,$"Synthetic native copy {i}"); var info=new FileInfo(path);
+                return new SearchResult(info.Name,path,info.Name,".txt",EntryType.File,info.Length,new DateTimeOffset(info.LastWriteTimeUtc),["001"]);
+            }).ToArray();
+            var selection=new ResultsViewModel(new TestActions()); var request=new SearchRequest(source,["001"],new()); selection.Begin(request,true); selection.Complete(Data.Report(request,files)); selection.SelectAllCommand.Execute(null);
+            var service=new FileForge.Infrastructure.Transfers.FileTransferService();
+            window=new Views.TransferWindow();
+            using var model=new TransferViewModel(service,service,selection,source,["001"],new TestActions(),_=>true,(c,t)=>Task.FromResult(new FileForge.Core.Transfers.ConflictDecision(FileForge.Core.Transfers.ConflictChoice.Skip)));
+            window.DataContext=model; window.Show(); await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            model.Destination=Path.Combine(root,"destination"); await model.PreviewAsync();
+            Assert.NotNull(model.Plan); Assert.False(Directory.Exists(model.Destination)); Assert.True(model.ExecuteCommand.CanExecute(null));
+            var heartbeats=0; var timer=new DispatcherTimer { Interval=TimeSpan.FromMilliseconds(10) }; timer.Tick+=(_,_)=>heartbeats++; timer.Start();
+            try { await model.ExecuteAsync(); } finally { timer.Stop(); }
+            Assert.Equal(100,model.Report!.FilesCopied); Assert.Equal(0,model.Report.Failures); Assert.True(heartbeats>0,"UI dispatcher did not tick during transfer.");
+            Assert.True(model.HasReport); Assert.Equal(100,selection.SelectedFiles);
+            window.Close(); window=null;
+            // Structural preview scale: synthetic rows only, with no extra disk operations.
+            window=new Views.TransferWindow(); var preview=new SmokeTransferPreview();
+            using var scaled=new TransferViewModel(preview,service,selection,source,["001"],new TestActions(),_=>true,(c,t)=>Task.FromResult(new FileForge.Core.Transfers.ConflictDecision(FileForge.Core.Transfers.ConflictChoice.Skip)));
+            window.DataContext=scaled; scaled.Destination=Path.Combine(root,"preview-only"); window.Show(); await scaled.PreviewAsync(); window.UpdateLayout(); await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var grid=Descendants<DataGrid>(window).Single(); Assert.Equal(10000,grid.Items.Count); var containers=Descendants<DataGridRow>(grid).Count(); Assert.InRange(containers,1,99);
+            grid.ScrollIntoView(grid.Items[^1]); window.UpdateLayout(); await Dispatcher.Yield(DispatcherPriority.ApplicationIdle); Assert.NotNull(grid.ItemContainerGenerator.ContainerFromIndex(9999));
+            Assert.False(Directory.Exists(scaled.Destination));
+            var output=Environment.GetEnvironmentVariable("FILEFORGE_TRANSFER_UI_METRICS");
+            if(!string.IsNullOrWhiteSpace(output)) File.WriteAllText(output,JsonSerializer.Serialize(new { RealFilesCopied=100, DispatcherHeartbeats=heartbeats, PreviewRows=10000, RealizedPreviewRows=containers,DpiScale=VisualTreeHelper.GetDpi(window).DpiScaleX },new JsonSerializerOptions { WriteIndented=true }));
+        }
+        finally
+        {
+            window?.Close(); Assert.Equal(Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath())),Path.GetDirectoryName(Path.GetFullPath(root)));
+            Assert.StartsWith("FileForge-native-copy-",Path.GetFileName(root),StringComparison.Ordinal); Directory.Delete(root,true);
+        }
+    }
+    private sealed class SmokeTransferPreview : FileForge.Core.Transfers.ITransferPlanner
+    {
+        public Task<FileForge.Core.Transfers.TransferPlan> PlanAsync(FileForge.Core.Transfers.TransferRequest request,CancellationToken cancellationToken=default)
+        {
+            var rows=Enumerable.Range(0,10000).Select(i=>new FileForge.Core.Transfers.TransferItem(i,Path.Combine(request.SourceRoot,$"synthetic-{i}.txt"),Path.Combine(request.Destination,$"synthetic-{i}.txt"),EntryType.File,10,DateTime.UnixEpoch,FileForge.Core.Transfers.PlannedAction.ReadyToCopy,"Structural virtualization fixture only","001"));
+            return Task.FromResult(new FileForge.Core.Transfers.TransferPlan(request.SourceRoot,request.Destination,request.Organization,request.ConflictPolicy,rows,[],true));
+        }
+    }
     private static void ToggleExpansion(DisclosureHeader header)
     {
         header.ApplyTemplate();
