@@ -35,12 +35,24 @@ The complete versions and package hashes are checked into each test project's `p
 | Microsoft.Win32.Registry | 5.0.0 | MIT |
 | Newtonsoft.Json | 13.0.3 | MIT |
 
-Registry support is a transitive testing-tool dependency; FileForge does not call Registry APIs. Newtonsoft.Json belongs only to the test platform; application-side benchmark output uses System.Text.Json. No test telemetry extension or Application Insights package belongs to the final dependency graph. Use scripts/Use-DotNet.ps1 to opt out of SDK/test-runner telemetry.
+Registry support was initially a transitive testing-tool dependency. Phase 04 setup now calls the .NET BCL Microsoft.Win32.Registry APIs only through its restricted HKCU deployment backend; normal desktop startup/search/copy does not register integration. Newtonsoft.Json belongs only to the test platform; application-side benchmark output uses System.Text.Json. No test telemetry extension or Application Insights package belongs to the final dependency graph. Use scripts/Use-DotNet.ps1 to opt out of SDK/test-runner telemetry.
 
-No third-party WPF visual framework, NSIS, BenchmarkDotNet, persistence package or matching library has been added. Built-in Stopwatch and synthetic fixtures are sufficient for measurements.
+No third-party WPF visual framework, BenchmarkDotNet, persistence package or matching library has been added. Phase 04 uses NSIS only as an isolated build tool and installer technology, as recorded below. Built-in Stopwatch and synthetic fixtures are sufficient for measurements.
 
 The Phase 02 UX refinement adds no package dependency. Its action geometries and file-category vectors are original application assets covered by the repository's MIT license; no proprietary format/vendor icon pack, thumbnail provider or shell icon extraction component is included.
 
 ## Phase 03
 
 Copy planning/execution, clipboard formats, file streams, Windows file-identity checks and native conflict/folder windows use existing .NET 10/WPF/Windows APIs. No external dependency was added; the existing MIT CommunityToolkit.Mvvm remains the only Desktop runtime NuGet dependency. Existing dependency licenses and lockfiles are unchanged.
+
+## Phase 04 distribution/build dependencies
+
+No new managed application runtime NuGet dependency was added. Microsoft.Win32.Registry is a .NET BCL API used only by explicit setup. The self-contained Windows x64 payload bundles Microsoft.NETCore.App.Runtime.win-x64 and Microsoft.WindowsDesktop.App.Runtime.win-x64 10.0.15, under the MIT/platform redistribution notices shipped in portable/licenses. The existing CommunityToolkit.Mvvm 8.4.0 MIT notice is also included.
+
+NSIS 3.13 is a development-only portable compiler, pinned to the official archive SHA-256 BA63DFFC4410EE89193E1CB5A41989991BD77C61068DA17E3156D136B7B0B3D8. Its core/standard plug-ins and the selected zlib compression use zlib/libpng licensing, permitting commercial use; NSIS-COPYING.txt accompanies the generated artifacts. LZMA/bzip2 compression is not selected. Sources: [official release](https://nsis.sourceforge.io/Download), [official licensing](https://nsis.sourceforge.io/License), [per-user execution level](https://nsis.sourceforge.io/Docs/Chapter4.html#4.8.1.37).
+
+The SDK restores Microsoft.NET.ILLink.Tasks 10.0.15 (MIT, verified in its downloaded .nuspec) for setup-helper single-file bundling/analysis. It is build tooling, not a desktop runtime package; WPF trimming remains disabled. Packaging-specific lockfiles/intermediates are isolated in ignored artifacts. The branded BMP export uses built-in Windows PowerShell/WPF, not an added image library. No proprietary installer service, paid component, telemetry or runtime update service is introduced.
+
+## Phase 04 beta correction
+
+No new NuGet/runtime dependency was added. Negative matching uses existing BCL Regex with finite timeouts; thumbnails use Windows WIC/WPF, Shell image cache and native metadata APIs already supplied by Windows/.NET. No PSD/AI/INDD reader, image package or paid service is bundled. Existing CommunityToolkit.Mvvm 8.4.0 (MIT), runtime redistribution notices and NSIS licensing remain unchanged. Benchmark-only CopyFileEx and bounded Parallel controls use existing platform APIs.

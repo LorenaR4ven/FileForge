@@ -47,3 +47,23 @@ The header, About and Windows application/window/taskbar icons now use the user-
 The approved main layout and branding are retained. Only two 36-DIP vector actions are added to the result toolbar/context menu: Copy files and Copy to folder; both require selection. Ctrl+C applies inside the results workspace, with the existing text-editing guard. Clipboard feedback uses the existing message area.
 
 Copy to folder opens an owner-centered graphite/copper window (1020×740, minimum 820×600), with selection/hidden-selection summary, all-versus-visible scope, editable destination/native picker, organization and conflict choices, and Preview operation. The same virtualized table presents preview actions or final outcomes and filters. Configuration remains visible and editable until execution; edits invalidate the plan. Progress/current file and Cancel are transient. Open destination/Copy report/Close appear with the final report. A compact themed conflict window has explicit decisions and apply-to-remaining. New windows reuse the existing ICO and dark native caption. The user approved the Phase 03 interface and copy workflows on 2026-11-30. Environmental/accessibility validation remains separately tracked.
+
+## Phase 04 integration/distribution
+
+The main UI is preserved; only version 0.4.0 and focus/prefill behavior change. Existing Search Location, search input and message area handle --source/validation. No automatic query, extra permanent integration panel or redesigned result/transfer control is added.
+
+The NSIS wizard has five simple English pages with the official ICO and uniformly exported vector logo. Per-user Explorer and Start Menu options default on; desktop shortcut defaults off. Existing installed options are retained on upgrades. The app/transfer windows keep graphite/copper styling unchanged. Actual wizard/menu/shortcut acceptance in the user's installed environment is pending.
+
+## Phase 04 beta refinement — 0.4.0-preview.2
+
+Approved graphite/copper, official SVG/ICO, existing Grouped/List, sidebar and toolbar are retained. Include/Exclude is a contextual switch over the existing categorized extension/chip editor, with a textual summary of both sets. Negative name chips and optional complete-parenthesis exclusion live in collapsible options; advanced patterns have a Text/Wildcard/Regex selector. The result panel is height-bounded and scrollable so results retain priority. The compact main Name contains remains and combines with advanced predicates.
+
+A Show thumbnails toolbar toggle uses inherited WPF state without rebuilding the result projections. Realized rows use 64x64 contain framing; no crop/gallery. Local physical volumes decode on a worker at reduced size; virtualized/unknown/removable/network storage uses only existing Shell thumbnail cache, otherwise format icons. Two workers, cancellation/generation checks and an LRU limit prevent loading every match. Names, size/location and shared selection remain visible.
+
+Quick Copy starts the existing destination window with original names/Skip and compact preparation, omitting the detailed row projection. Unchecking selects Copy & Organize with the existing detailed preview/policies. Both require a prepared service-issued plan and explicit Copy files. With active filters, visible selected is initially checked; all selected is an explicit choice. Clipboard has a separate explicit include-hidden option and remove-hidden-selection action. Success feedback uses the existing Success brush, errors retain Error.
+
+## Extension filter clarification — 2026-12-01
+
+The preview.2 Edit excluded extensions checkbox and mutable-role editor are replaced by fixed **Search these formats** / **Ignore these formats** sections in search configuration and visual result filters. Both show their own selected chips outside the collapsible categories. Only one category editor is expanded at once, retaining the compact layout. Header counts use compact numeric/All/None indicators so role titles remain readable in a narrow sidebar. Clear buttons share the chip row and describe their own scope.
+
+Overlaps are highlighted textually in an Error-brush border, with an explicit **Stop ignoring these formats** action that removes only overlapping exclusions and retains unrelated ones (e.g. PSD). The effective summary states All formats, All except…, Will search…, or No file formats will match. Exclusion precedence and original report/selection semantics are unchanged. A duplicate legacy result-extension checklist was removed from the view. No palette, branding, result layout or matching-mode changes are included.

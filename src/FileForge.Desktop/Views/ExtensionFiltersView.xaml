@@ -1,0 +1,12 @@
+<UserControl x:Class="FileForge.Desktop.Views.ExtensionFiltersView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:FileForge.Desktop.Views">
+  <StackPanel>
+    <local:ExtensionSelectorView x:Name="IncludeSelector" DataContext="{Binding Include}"/>
+    <local:ExtensionSelectorView x:Name="ExcludeSelector" DataContext="{Binding Exclude}" Margin="0,3,0,0"/>
+    <Border x:Name="ConflictNotice" BorderBrush="{DynamicResource ErrorBrush}" BorderThickness="1" CornerRadius="3" Padding="8" Margin="0,5,0,4" Visibility="{Binding HasConflicts,Converter={StaticResource BoolVisibility}}">
+      <StackPanel><TextBlock Text="{Binding ConflictMessage}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" AutomationProperties.Name="Extension filter conflict"/>
+        <Button x:Name="ResolveConflictButton" Content="Stop ignoring these formats" Command="{Binding AllowIncludedFormatsCommand}" Margin="0,7,0,0" HorizontalAlignment="Left" ToolTip="Remove only the overlapping formats from Ignore. Other exclusions stay selected."/>
+      </StackPanel>
+    </Border>
+    <TextBlock Text="{Binding EffectiveSummary}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,4,0,3" AutomationProperties.Name="Effective extension filter"/>
+  </StackPanel>
+</UserControl>

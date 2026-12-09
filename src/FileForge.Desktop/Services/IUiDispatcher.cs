@@ -26,7 +26,7 @@ public sealed class SourceValidator : ISourceValidator
         {
             var attributes = File.GetAttributes(Path.GetFullPath(path));
             if (!attributes.HasFlag(FileAttributes.Directory)) return "Search location must be a folder.";
-            if (attributes.HasFlag(FileAttributes.ReparsePoint)) return "This folder is a reparse point. Choose its physical target; virtualized provider compatibility requires validation.";
+            FileForge.Infrastructure.IO.ProviderEntries.RequireSafe(Path.GetFullPath(path),attributes,true);
             return null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using FileForge.Infrastructure.IO;
 using System.Security;
 using System.Text.RegularExpressions;
 using FileForge.Core.Contracts;
@@ -24,7 +25,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
         var snapshot = request with
         {
             Terms = request.Terms.ToArray(),
-            Options = request.Options with { Extensions = request.Options.Extensions?.ToArray()! }
+            Options = request.Options with { Extensions = request.Options.Extensions?.ToArray()!, ExcludedExtensions=request.Options.ExcludedExtensions?.ToArray()!, NameExcludes=request.Options.NameExcludes?.ToArray()!, ExcludePatterns=request.Options.ExcludePatterns?.ToArray()! }
         };
         // Do not pass the token to Task.Run: even pre-cancellation must return a diagnostic report.
         return Task.Run(() => Search(snapshot, progress, onResult, cancellationToken), CancellationToken.None);
@@ -43,7 +44,10 @@ public sealed class FileSearchEngine : IFileSearchEngine
             .ToDictionary(x => x.Value, _ => 0, StringComparer.Ordinal);
         var disabled = new HashSet<string>(StringComparer.Ordinal);
         var paths = new HashSet<string>(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
-        long inspected = 0;
+        long inspected = 0; var filteredCount=0;
+        var exclusions=new List<SearchExclusion>();
+        var filteredTerms=new Dictionary<string,int>(StringComparer.Ordinal);
+        NameFilter? nameFilter=null;
         var status = SearchStatus.Completed;
         var lastProgress = TimeSpan.Zero;
 
@@ -66,7 +70,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
             {
                 > 1 => TermStatus.MultipleMatches,
                 1 => TermStatus.SingleMatch,
-                _ => finalStatus == SearchStatus.Completed ? TermStatus.NotFound : TermStatus.Unresolved
+                _ => finalStatus != SearchStatus.Completed ? TermStatus.Unresolved : filteredTerms.ContainsKey(x.Key) ? TermStatus.FilteredOut : TermStatus.NotFound
             })).ToArray();
             var summary = new SearchSummary(inputs.Length, counts.Count,
                 inputs.Count(x => x.Status == InputStatus.Duplicate), inputs.Count(x => x.Status == InputStatus.Empty),
@@ -75,7 +79,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
                 terms.Count(x => x.MatchCount > 1), results.Count(x => x.Type == EntryType.File),
                 results.Count(x => x.Type == EntryType.Directory), inspected, errors.Count, watch.Elapsed, finalStatus);
             Notify(true);
-            return new(summary, Array.AsReadOnly(inputs), Array.AsReadOnly(terms), results.AsReadOnly(), errors.AsReadOnly());
+            return new(summary, Array.AsReadOnly(inputs), Array.AsReadOnly(terms), results.AsReadOnly(), errors.AsReadOnly()) { Exclusions=exclusions.AsReadOnly(), FilteredOutCount=filteredCount, FilteredTerms=filteredTerms.Select(x=>new TermOutcome(x.Key,x.Value,TermStatus.FilteredOut)).ToArray() };
         }
 
         var validation = TermInput.ValidateOptions(options);
@@ -89,7 +93,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
                 {
                     matchers.Add(new(inputs[i].Value, options));
                 }
-                catch (ArgumentException ex)
+                catch (Exception ex) when(ex is ArgumentException or RegexMatchTimeoutException)
                 {
                     inputs[i] = inputs[i] with { Status = InputStatus.Invalid };
                     counts.Remove(inputs[i].Value);
@@ -97,6 +101,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
                 }
             }
         }
+        if(validation is null) nameFilter=new NameFilter(options);
         if (counts.Count == 0 && errors.Count == 0)
             errors.Add(new(request.SourcePath, "NoTerms", "At least one nonempty search term is required."));
         if (errors.Count > 0) return Finish(SearchStatus.InvalidRequest);
@@ -109,8 +114,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
             root = Path.GetFullPath(request.SourcePath);
             var attributes = source.GetRootAttributes(root);
             if (!attributes.HasFlag(FileAttributes.Directory)) throw new ArgumentException("Source must be a directory.");
-            if (attributes.HasFlag(FileAttributes.ReparsePoint))
-                throw new ArgumentException("A reparse-point source cannot be traversed. Select its physical target explicitly.");
+            ProviderEntries.RequireSafe(root,attributes,true);
         }
         catch (Exception ex) when (IsFileSystemFailure(ex) || ex is ArgumentException or NotSupportedException)
         {
@@ -118,8 +122,6 @@ public sealed class FileSearchEngine : IFileSearchEngine
             return Finish(SearchStatus.InvalidRequest);
         }
 
-        var extensions = new HashSet<string>(options.Extensions.Select(x => "." + x.Trim().TrimStart('.')),
-            StringComparer.OrdinalIgnoreCase);
         var pending = new Stack<string>();
         pending.Push(root);
         Notify(true);
@@ -132,7 +134,7 @@ public sealed class FileSearchEngine : IFileSearchEngine
                 try { iterator = source.Enumerate(directory).GetEnumerator(); }
                 catch (Exception ex) when (IsFileSystemFailure(ex))
                 {
-                    errors.Add(new(directory, "EnumerationFailed", ex.Message));
+                    errors.Add(new(directory, ex is UnauthorizedAccessException ? "AccessDenied" : "EnumerationFailed", ex.Message));
                     Notify();
                     continue;
                 }
@@ -168,11 +170,18 @@ public sealed class FileSearchEngine : IFileSearchEngine
                         if (!options.IncludeHidden && attributes.HasFlag(FileAttributes.Hidden)) { Notify(); continue; }
                         var isDirectory = attributes.HasFlag(FileAttributes.Directory);
                         var isReparse = attributes.HasFlag(FileAttributes.ReparsePoint);
-                        if (isDirectory && options.Recursive && !isReparse) pending.Push(entry.FullName);
+                        var traversable=!isReparse;
+                        if(isReparse)
+                        {
+                            try { traversable=ProviderEntries.Inspect(entry.FullName,attributes) is EntryAvailability.Local or EntryAvailability.OnDemand or EntryAvailability.CloudDirectory; }
+                            catch(Exception ex) when(IsFileSystemFailure(ex)) { errors.Add(new(entry.FullName,"Unavailable",ex.Message)); }
+                            if(isDirectory&&!traversable)errors.Add(new(entry.FullName,"Skipped","Unsafe or unknown directory reparse point was not traversed."));
+                        }
+                        if (isDirectory && options.Recursive && traversable) pending.Push(entry.FullName);
                         var type = isDirectory ? EntryType.Directory : EntryType.File;
                         var selected = isDirectory ? options.ResultTypes.HasFlag(ResultTypes.Directories)
                             : options.ResultTypes.HasFlag(ResultTypes.Files);
-                        if (!selected || (!isDirectory && extensions.Count > 0 && !extensions.Contains(entry.Extension)))
+                        if (!selected)
                         { Notify(); continue; }
 
                         var name = TextNormalizer.Normalize(entry.Name, options.NormalizeAccents);
@@ -192,6 +201,15 @@ public sealed class FileSearchEngine : IFileSearchEngine
                                 disabled.Add(matcher.Term);
                                 errors.Add(new(entry.FullName, "RegexTimeout", ex.Message, matcher.Term));
                             }
+                        }
+                        string? exclusion;
+                        try { exclusion=nameFilter!.ExclusionReason(entry.Name,entry.Extension,type); }
+                        catch(RegexMatchTimeoutException ex) { errors.Add(new(entry.FullName,"NegativeRegexTimeout",ex.Message));return Finish(SearchStatus.CompletedWithErrors); }
+                        if(exclusion is not null && matched.Count>0)
+                        {
+                            exclusions.Add(new(entry.FullName,exclusion,matched.AsReadOnly()));
+                            filteredCount++;foreach(var term in matched)filteredTerms[term]=filteredTerms.GetValueOrDefault(term)+1;
+                            Notify();continue;
                         }
                         if (matched.Count > 0 && paths.Add(entry.FullName))
                         {

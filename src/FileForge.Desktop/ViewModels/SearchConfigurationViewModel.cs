@@ -16,7 +16,13 @@ public sealed class SearchConfigurationViewModel : ObservableObject
     private bool recursive = true, caseSensitive, ignoreAccents = true, includeHidden, exactIncludesExtension;
     private string regexTimeoutText = "100";
     public event Action? Changed;
-    public ExtensionSelectorViewModel Extensions { get; } = new();
+    public ExtensionFiltersViewModel ExtensionFilters { get; } = new();
+    public ExtensionSelectorViewModel Extensions => ExtensionFilters.Include;
+    public ExtensionSelectorViewModel ExcludedExtensions => ExtensionFilters.Exclude;
+    public NameFiltersViewModel NameFilters { get; } = new();
+    private bool extractCode;
+    public bool ExtractProductCodePrefix {get=>extractCode;set {if(SetProperty(ref extractCode,value))NotifyChanged();}}
+    public bool ShowProductCodeOption=>MatchMode==MatchMode.ProductCode;
     public string SourcePath { get => sourcePath; set { if (SetProperty(ref sourcePath, value)) NotifyChanged(); } }
     public string SingleText { get => singleText; set { if (SetProperty(ref singleText, value)) NotifyChanged(); } }
     public string BulkText { get => bulkText; set { if (SetProperty(ref bulkText, value)) NotifyChanged(); } }
@@ -91,13 +97,14 @@ public sealed class SearchConfigurationViewModel : ObservableObject
         new Choice<ResultTypes>(ResultTypes.Files, "Files only"), new(ResultTypes.Directories, "Folders only"), new(ResultTypes.Both, "Files and folders")
     };
     public string MatchDescription => MatchModes.First(x => x.Value == MatchMode).Description;
-    public SearchConfigurationViewModel() => Extensions.Changed += NotifyChanged;
+    public SearchConfigurationViewModel() { ExtensionFilters.Changed+=NotifyChanged;NameFilters.Changed+=NotifyChanged; }
     public IReadOnlyList<string?> GetTerms() => IsBulk ? TermInput.Split(BulkText) : new string?[] { SingleText };
     public SearchOptions GetOptions() => new()
     {
         Mode = MatchMode, ResultTypes = Target, Recursive = Recursive, CaseSensitive = CaseSensitive,
         NormalizeAccents = IgnoreAccents, IncludeHidden = IncludeHidden, ExactIncludesExtension = ExactIncludesExtension,
-        Extensions = Extensions.GetExtensions(),
+        Extensions = Extensions.GetExtensions(), ExcludedExtensions=ExcludedExtensions.GetExtensions(),
+        ExtractProductCodePrefix=ExtractProductCodePrefix, NameContains=NameFilters.NameContains,NameExcludes=NameFilters.Negatives,ExcludeParentheses=NameFilters.ExcludeParentheses,ExcludePatterns=NameFilters.Patterns,ExcludePatternMode=NameFilters.PatternMode,
         RegexTimeout = MatchMode != MatchMode.Regex ? TimeSpan.FromMilliseconds(100)
             : double.IsFinite(RegexTimeoutMilliseconds) && RegexTimeoutMilliseconds is > 0 and <= 10000
                 ? TimeSpan.FromMilliseconds(RegexTimeoutMilliseconds) : TimeSpan.Zero
@@ -115,12 +122,13 @@ public sealed class SearchConfigurationViewModel : ObservableObject
         if (inputs.Length == 0) return "Enter at least one nonempty search term.";
         foreach (var input in inputs)
             try { _ = new NameMatcher(input.Value, request.Options); }
-            catch (ArgumentException ex) { return $"Invalid pattern '{input.Value}': {ex.Message}"; }
+            catch (Exception ex) when(ex is ArgumentException or System.Text.RegularExpressions.RegexMatchTimeoutException) { return $"Invalid pattern '{input.Value}': {ex.Message}"; }
         return null;
     }
     private void NotifyChanged()
     {
         OnPropertyChanged(nameof(InputSummary)); OnPropertyChanged(nameof(MatchDescription));
+        OnPropertyChanged(nameof(ShowProductCodeOption));
         OnPropertyChanged(nameof(ShowRegexOptions)); OnPropertyChanged(nameof(ShowExactOption));
         Changed?.Invoke();
     }

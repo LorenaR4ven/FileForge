@@ -6,7 +6,7 @@ public enum ResultTypes { Files = 1, Directories = 2, Both = Files | Directories
 public enum EntryType { File, Directory }
 public enum SearchStatus { Completed, CompletedWithErrors, Cancelled, InvalidRequest }
 public enum InputStatus { Valid, Empty, Duplicate, Invalid }
-public enum TermStatus { SingleMatch, MultipleMatches, NotFound, Unresolved }
+public enum TermStatus { SingleMatch, MultipleMatches, NotFound, Unresolved, FilteredOut }
 
 public sealed record SearchOptions
 {
@@ -18,6 +18,13 @@ public sealed record SearchOptions
     public bool IncludeHidden { get; init; }
     public bool ExactIncludesExtension { get; init; }
     public IReadOnlyList<string> Extensions { get; init; } = Array.Empty<string>();
+    public bool ExtractProductCodePrefix { get; init; }
+    public IReadOnlyList<string> ExcludedExtensions { get; init; } = Array.Empty<string>();
+    public string NameContains { get; init; } = "";
+    public IReadOnlyList<string> NameExcludes { get; init; } = Array.Empty<string>();
+    public bool ExcludeParentheses { get; init; }
+    public IReadOnlyList<string> ExcludePatterns { get; init; } = Array.Empty<string>();
+    public MatchMode ExcludePatternMode { get; init; } = MatchMode.Contains;
     public TimeSpan RegexTimeout { get; init; } = TimeSpan.FromMilliseconds(100);
     public TimeSpan ProgressInterval { get; init; } = TimeSpan.FromMilliseconds(100);
 }

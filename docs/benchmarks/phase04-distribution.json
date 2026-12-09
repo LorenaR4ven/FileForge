@@ -1,0 +1,50 @@
+{
+  "Version": "0.4.0 preview",
+  "Date": "2026-11-30",
+  "BaselineTag": "v0.3.0",
+  "BaselineCommit": "0a1cbd7",
+  "Build": {
+    "Projects": 8,
+    "Warnings": 0,
+    "Errors": 0
+  },
+  "Tests": {
+    "Passed": 245,
+    "Failed": 0,
+    "Skipped": 1,
+    "Total": 246,
+    "BaselinePassedPreserved": 203,
+    "Added": 42
+  },
+  "Installer": {
+    "RelativePath": "artifacts/distribution/v0.4.0-preview/win-x64/FileForge-0.4.0-preview-win-x64-setup.exe",
+    "Bytes": 127385084,
+    "Sha256": "25D10286D3B807A7C609543A230E5309F74DDE0DD2D90750212AB419DC1A8DEE",
+    "Compiler": "NSIS 3.13",
+    "Compression": "zlib",
+    "RequestExecutionLevel": "user/asInvoker",
+    "Signed": false
+  },
+  "Portable": {
+    "RelativeZip": "artifacts/distribution/v0.4.0-preview/win-x64/FileForge-0.4.0-preview-win-x64-portable.zip",
+    "ZipBytes": 65484919,
+    "ZipSha256": "169F5787FA818116D07721425397D0EDA37EAF054D8611784FE9848F71A812CC",
+    "UncompressedBytes": 147153593,
+    "Files": 410,
+    "PayloadHashesVerified": 409,
+    "Runtime": "Microsoft.NETCore.App + Microsoft.WindowsDesktop.App 10.0.15",
+    "SingleFile": false,
+    "Trimmed": false,
+    "LocalRuntimeVerified": true,
+    "SourcePreserved": true,
+    "ProbeExitCode": 0
+  },
+  "Practical": {
+    "RealProductInstallation": false,
+    "RealRegistryWrites": false,
+    "ExplorerInvocations": false,
+    "RegistryTests": "In-memory only",
+    "ShortcutProbe": "Temporary-only NSIS fixture; exit 0",
+    "Pending": "Explicit real-profile or isolated Windows installation/upgrade/uninstall and Explorer acceptance; unsigned policy/clean machine; inherited provider/ACL/network/cloud/DPI matrices"
+  }
+}

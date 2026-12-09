@@ -14,7 +14,7 @@
       "fileforge.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "FileForge.Core": "[0.2.0, )"
+          "FileForge.Core": "[1.0.0, )"
         }
       }
     }

@@ -17,7 +17,7 @@ FileForge.Desktop.Tests --> Desktop (xUnit / Windows)
 
 Core contains immutable public request/options/result/report records, input validation/normalization, name matchers and IFileSearchEngine. Infrastructure implements directory traversal and handles filesystem failures. IDirectorySource is an internal, minimal test seam, not a public filesystem framework. No DI container, mediator, repository layer or UI dependency is needed.
 
-Desktop now references Core and Infrastructure. Phase 03 adds separate transfer contracts/services to existing Core/Infrastructure projects. Installer, move/delete operations, Explorer context-menu integration and persistence remain excluded.
+Desktop now references Core and Infrastructure. Phase 03 adds separate transfer contracts/services to existing Core/Infrastructure projects. Phase 04 adds per-user installation and classic Explorer commands. Move/delete operations, in-process shell extensions and persistence remain excluded.
 
 ## Desktop presentation boundary
 
@@ -29,7 +29,7 @@ BufferedSearchRunner wraps the existing IFileSearchEngine without changing it: a
 
 BatchCollection resets each projection once per batch. GroupedRows is a flat header/result sequence inside a recycling VirtualizingStackPanel. The unique List uses DataGrid row/column virtualization and native numeric/date sort keys. It deliberately avoids nested scroll viewers or expanded per-group item panels that would defeat virtualization. All projections reuse the same per-path item and checkbox state; no projection triggers a filesystem scan. Group selection includes every match for that term, including filtered-out results. Filtered/global selection commands are explicitly labeled.
 
-WPF resources separate semantic palette/type/spacing tokens, control styles and result templates. Native window chrome and PerMonitorV2 are retained. WindowsResultActions is the only shell/clipboard boundary: explicit Open/Reveal/text copy/Properties are user actions outside the read-only search engine. Shell failures are shown without terminating the application. Phase 02 introduced no file transfer. Phase 03 adds copying through separate services/window; registry editing, persistent history and future-phase integration remain excluded.
+WPF resources separate semantic palette/type/spacing tokens, control styles and result templates. Native window chrome and PerMonitorV2 are retained. WindowsResultActions is the only shell/clipboard boundary: explicit Open/Reveal/text copy/Properties are user actions outside the read-only search engine. Shell failures are shown without terminating the application. Phase 02 introduced no file transfer. Phase 03 adds copying through separate services/window; machine-wide Registry editing, persistent history and future-phase integration remain excluded.
 
 Desktop tests inject dispatcher, source validator, engine and shell boundaries. A real-engine synthetic integration test and a separate STA WPF smoke/container test complement presentation unit tests. See docs/DESKTOP_VALIDATION.md for historical run provenance and metrics. The user has approved the interface and branding; outstanding technical validation remains tracked in ROADMAP.md.
 
@@ -84,3 +84,33 @@ Execution runs off the UI thread with one sequential file stream pair, 128 KiB b
 TransferViewModel invalidates preview on destination, organization, policy, scope or selection changes; a revision check discards previews completed after edits. The modal TransferWindow reuses palette, branding, controls and virtualization; it has no permanent main-window panel. ConflictWindow returns explicit Skip/Keep both/Replace/Cancel decisions with optional apply-to-remaining. Report rows distinguish skipped, failed and not processed. WindowsFileClipboard validates metadata off-dispatcher and publishes CF_HDROP plus Preferred DropEffect=Copy on the STA thread. The existing result selection identity and Copy path action are retained; text controls keep Ctrl+C.
 
 The search engine's matching/traversal source is unchanged. See docs/TRANSFERS.md for limits and docs/PHASE03_VALIDATION.md for measured evidence. These are checked path-based operations, not a filesystem transaction/security sandbox; provider-specific atomicity is not claimed.
+
+## Phase 04 startup and deployment boundary
+
+StartupArguments is a strict Desktop parser for no arguments or one --source folder. MainViewModel prefills existing configuration and validates metadata off-dispatcher; MainWindow focuses the existing input. No startup scan, shell evaluation, single-instance IPC or permanent new UI component is introduced. Delayed validation cannot replace a message from a user-initiated search.
+
+Infrastructure/Deployment adds manifest/version/ownership models, InstallationManager, an IInstallationRegistry boundary and a process probe. Installation records only payload SHA-256 files, exact own shortcut locations and created directories. Dedicated-root/reparse/repository checks run before writes; unknown/modified collisions block overwrite. Updates back up owned files, publish through exclusive temporaries, remove only proven obsolete resources and attempt file/Registry rollback on failure. Uninstall hashes each recorded resource and removes only matching files plus empty owned directories; unknown or modified files remain. This is best-effort rollback, not an atomic install across filesystems/Registry.
+
+UserInstallationRegistry is testable through IUserRegistryStore. Its Windows store permits only three exclusive HKCU keys in Registry64 view. Identity/location/known-subtree checks prevent shared/foreign key deletion. Context commands quote the installed EXE and %1/%V with a dot suffix for drive-root safety. No COM extension enters Explorer.
+
+FileForge.SetupHost is the real console installer helper, embedded self-contained in the NSIS installer/uninstaller and requesting asInvoker. It runs only explicit setup commands, coordinates setup instances in the current Windows session and returns distinct failure/running-app codes. Normal Desktop startup never calls this backend. NSIS owns the per-user wizard, temporary payload/shortcut templates and uninstaller generation; InstallationManager owns protected deployment and records. Build scripts publish the untrimmed self-contained WPF app, licenses, portable ZIP, pinned compiler and installer. See docs/INSTALLATION.md and docs/PHASE04_VALIDATION.md.
+
+## Beta correction delta
+
+NameFilter in Core is the shared pure predicate for pre-search and visual exclusions. SearchOptions snapshots all caller-owned filter arrays. Reports retain SearchExclusion paths/reasons/term associations separately from errors; zero results attributable to predicates use FilteredOut, while incomplete scans remain Unresolved. Strict matching is preserved; the explicit prefix option compiles a bounded code matcher once.
+
+Infrastructure.IO.ProviderEntries reads reparse tags using metadata-only FindFirstFileW and distinguishes recognized cloud tags from name-surrogate and unknown tags. Search may enumerate recognized cloud directories without opening contents. Transfers allow normal explicit reads of offline/recall sources; destinations remain checked. Provider exceptions produce explicit diagnostics. Path checks are still name-based and do not constitute an adversarial filesystem snapshot.
+
+ThumbnailService belongs only to Desktop. It verifies physical-volume identity (QueryDosDevice, not DriveType alone), attributes and ancestors before local content decoding. Google Drive here reports Fixed/FAT32, so that report alone is insufficient. Other storage uses IShellItemImageFactory with INCACHEONLY | THUMBNAILONLY; unknown/missing thumbnails fall back. Cache holds up to 512 frozen images <=64x64, converted to 32bpp (8 MiB decoded pixels plus object overhead); two decoders, cancellation and inherited UI state preserve recycling.
+
+The sequential transfer engine retains durable Flush(true), conflict rechecks and exclusive temporary publication; pooled buffering, global 100ms progress and boundary ancestry validation avoid redundant work. LastPlanningTimings/LastExecutionTimings are in-memory diagnostics, not telemetry. Quick Copy omits detailed presentation rows but retains the complete safety plan. Native CopyFileEx and limited parallel controls do not replace the engine without equivalent integrity/cancellation evidence.
+
+The per-user background verb omits MultiSelectModel. The real Registry backend now removes only the recognized obsolete Single value when replacing the validated owned node; unexpected obsolete values fail closed. Preview label 0.4.0-preview.2 maps to numeric update/file version 0.4.0.2, allowing upgrade from installed 0.4.0.
+
+## Extension editor clarification — preview.3
+
+ExtensionFiltersViewModel composes the existing include/exclude ExtensionSelectorViewModels, coordinates editor expansion without changing query state, derives conflicts/effective formats and exposes explicit overlap resolution. ExtensionFiltersView is shared by search options and post-search filtering. SearchConfigurationViewModel and ResultsViewModel retain their existing include/exclude selector accessors and Core option snapshots; only Desktop presentation/composition changes. No new dependency or Core/Infrastructure behavior change is introduced. This supersedes the preview.2 checkbox-driven shared editor.
+
+## Stable release boundary — 1.0.0
+
+The 2026-12-09 user decision removes Phase 05 from scope and accepts the existing application/Phase 06 for stable publication. Runtime behavior is the approved preview.3 implementation; release work changes only version/documentation and the NSIS numeric PE-version input (four components). Existing installation version comparison accepts 1.0.0 as newer than 0.4.0.3. Source is committed to Git; generated Windows x64 installer/portable packages, checksum and NSIS license are distributed through GitHub Releases. Environmental limitations remain explicitly documented and are not new architecture scope.

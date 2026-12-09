@@ -27,6 +27,7 @@ public sealed partial class FileTransferService
                 if (!sessionAcquired) throw new InvalidOperationException("Another FileForge instance is copying. Wait for its report.");
             }
             if (Interlocked.Exchange(ref ticket.Consumed, 1) != 0) throw new InvalidOperationException("Plan already executed. Generate a fresh preview.");
+            var timings=new TransferTimings();long firstCopyTicks=0;
             var clock = Stopwatch.StartNew(); var results = new List<TransferItemResult>();
             var created = new HashSet<string>(TransferPaths.Comparer);
             var reserved = plan.Items.Select(x => x.Destination).ToHashSet(TransferPaths.Comparer);
@@ -35,6 +36,10 @@ public sealed partial class FileTransferService
             ConflictDecision? remainingDecision = null;
             var estimatedBytes = plan.EstimatedBytes;
             long written = 0; var success = 0; var failures = 0; var skips = 0; var cancelled = false;
+            var lastProgress=TimeSpan.FromMilliseconds(-100);
+            var buffer=System.Buffers.ArrayPool<byte>.Shared.Rent(131072);
+            try
+            {
             foreach (var item in plan.Items)
             {
                 if (token.IsCancellationRequested || cancelled) { cancelled = true; results.Add(new(item, item.Destination, TransferOutcome.NotProcessed, 0, "Cancelled before this item; completed copies are retained.")); continue; }
@@ -49,10 +54,9 @@ public sealed partial class FileTransferService
                         continue;
                     }
                     if (blockedDirectories.Any(x => TransferPaths.Inside(target, x))) throw new IOException("A parent directory was unavailable; its subtree cannot be copied.");
-                    CheckSource(item);
-                    CheckTarget(target);
                     if (item.Type == EntryType.Directory)
                     {
+                        ValidateSource(item);CheckTarget(target);
                         if (TransferPaths.Attributes(target) is { } attr && !attr.HasFlag(FileAttributes.Directory)) throw new IOException("File/directory conflict: directories are never replaced or deleted.");
                         var existed = Directory.Exists(target); EnsureDirectory(target);
                         results.Add(new(item, target, existed ? TransferOutcome.DirectoryUsed : TransferOutcome.DirectoryCreated, 0, item.Message));
@@ -62,35 +66,40 @@ public sealed partial class FileTransferService
                     if (resolution.Cancel) throw new OperationCanceledException(token);
                     if (resolution.Skip) { skips++; results.Add(new(item, target, TransferOutcome.Skipped, 0, resolution.Message)); continue; }
                     target = resolution.Target;
+                    ValidateSource(item);
                     EnsureDirectory(Path.GetDirectoryName(target)!);
-                    CheckTarget(target); CheckSource(item); token.ThrowIfCancellationRequested();
+                    CheckTarget(target);token.ThrowIfCancellationRequested();
+                    if(firstCopyTicks==0){firstCopyTicks=timings.Start();timings.End("Delay to first copy",firstCopyTicks-(long)(clock.Elapsed.TotalSeconds*Stopwatch.Frequency));}
                     temporary = Path.Combine(Path.GetDirectoryName(target)!, ".fileforge-" + Guid.NewGuid().ToString("N") + ".tmp");
                     // CreateNew plus an exclusive handle owns exactly this temporary file.
                     await using (var output = CreateTemporary(temporary))
                     await using (var input = new FileStream(item.Source, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan))
                     {
-                        var buffer = new byte[131072]; var lastUpdate = TimeSpan.FromMilliseconds(-100);
+
                         while (true)
                         {
-                            var read = await input.ReadAsync(buffer.AsMemory(), token).ConfigureAwait(false);
+                            var readStart=timings.Start();
+                            var read = await input.ReadAsync(buffer.AsMemory(), token).ConfigureAwait(false);timings.End("Read",readStart);
                             if (read == 0) break;
-                            await output.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);
+                            var writeStart=timings.Start();
+                            await output.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);timings.End("Write",writeStart);
                             itemBytes += read; written += read;
-                            if (clock.Elapsed - lastUpdate >= TimeSpan.FromMilliseconds(100)) { Publish(item.Source, itemBytes, item.Size); lastUpdate = clock.Elapsed; }
+                            Publish(item.Source, itemBytes, item.Size);
                         }
+                        var flushStart=timings.Start();
                         await output.FlushAsync(token).ConfigureAwait(false);
-                        output.Flush(true);
-                        CheckSource(item);
+                        output.Flush(true);timings.End("Flush including durable flush",flushStart);
                         if (item.Size != itemBytes) throw new IOException("Source length changed during copy; definitive destination was not modified.");
                     }
+                    var finalStart=timings.Start();
                     File.SetLastWriteTimeUtc(temporary, item.LastWriteUtc!.Value);
-                    token.ThrowIfCancellationRequested(); CheckTarget(target);
+                    token.ThrowIfCancellationRequested();
                     // Recheck after streaming: a conflict may have appeared while the temporary was written.
                     var final = await ResolveTarget(item, target, true, resolution.ReplaceStamp);
                     if (final.Cancel) throw new OperationCanceledException(token);
                     if (final.Skip) { skips++; results.Add(new(item, target, TransferOutcome.Skipped, itemBytes, final.Message)); continue; }
                     target = final.Target;
-                    token.ThrowIfCancellationRequested(); CheckTarget(target); CheckSource(item);
+                    token.ThrowIfCancellationRequested(); CheckTarget(target); ValidateSource(item);
                     if (File.Exists(target) && TransferPaths.SamePhysicalFile(item.Source, target)) throw new IOException("Source/destination identify the same file.");
                     var replaced = final.ReplaceStamp is not null;
                     if (replaced)
@@ -100,6 +109,7 @@ public sealed partial class FileTransferService
                         File.Replace(temporary, target, null);
                     }
                     else File.Move(temporary, target, false);
+                    timings.End("Temporary finalization and conflict recheck",finalStart);
                     temporary = null; success++;
                     expectedDestinations[target] = TransferPaths.Stamp(target);
                     var renamed = !TransferPaths.Same(target, item.Destination) || item.Action == PlannedAction.Rename;
@@ -135,19 +145,29 @@ public sealed partial class FileTransferService
                     Publish(item.Source, itemBytes, item.Size);
                 }
             }
+            Publish("",0,null,true);
+            } finally { System.Buffers.ArrayPool<byte>.Shared.Return(buffer); }
             var status = cancelled ? TransferStatus.Cancelled : failures == results.Count && failures > 0 ? TransferStatus.Failed
                 : results.Any(x => x.Outcome is TransferOutcome.Failed or TransferOutcome.Skipped or TransferOutcome.NotProcessed) ? TransferStatus.CompletedWithWarnings : TransferStatus.Completed;
-            return new(plan.Destination, status, results.AsReadOnly(), written, clock.Elapsed, created.Count);
+            var reportStart=timings.Start();
+            var report=new TransferReport(plan.Destination,status,results.AsReadOnly(),written,clock.Elapsed,created.Count);timings.End("Report construction",reportStart);LastExecutionTimings=timings.Snapshot();return report;
 
-            void Publish(string current, long bytes, long? size) => progress?.Report(new(results.Count, plan.Items.Count, current, bytes, size,
-                written, estimatedBytes, success, failures, skips, clock.Elapsed));
+            void Publish(string current,long bytes,long? size,bool force=false)
+            {
+                if(progress is null||!force&&clock.Elapsed-lastProgress<TimeSpan.FromMilliseconds(100))return;
+                var progressStart=timings.Start();lastProgress=clock.Elapsed;progress.Report(new(results.Count,plan.Items.Count,current,bytes,size,written,estimatedBytes,success,failures,skips,clock.Elapsed));timings.End("Progress observer",progressStart);
+            }
+            void ValidateSource(TransferItem item){using var stage=timings.Measure("Source validation metadata");CheckSource(item);}
             void CheckTarget(string path)
             {
+                using var stage=timings.Measure("Target validation metadata");
                 if (!TransferPaths.Inside(TransferPaths.Full(path), plan.Destination)) throw new IOException("Target escapes the authorized destination.");
                 TransferPaths.CheckAncestors(path, true);
             }
             void EnsureDirectory(string path)
             {
+                // Existing parents are fully revalidated by CheckTarget immediately before the exclusive temporary is created.
+                if(Directory.Exists(path))return;
                 CheckTarget(path);
                 var absent = new Stack<string>(); string? current = path;
                 while (current is not null && !Directory.Exists(current))
@@ -166,7 +186,6 @@ public sealed partial class FileTransferService
             }
             async Task<Resolution> ResolveTarget(TransferItem item, string desired, bool afterCopy, FileStamp? alreadyAuthorized = null)
             {
-                CheckTarget(desired);
                 var attr = TransferPaths.Attributes(desired);
                 if (attr is null) return new(desired, false, false, null, "");
                 if (attr.Value.HasFlag(FileAttributes.Directory)) return new(desired, true, false, null, "File/directory conflict; directory retained.");
@@ -201,7 +220,7 @@ public sealed partial class FileTransferService
     private static void CheckSource(TransferItem item)
     {
         TransferPaths.CheckAncestors(item.Source, false);
-        var attributes = File.GetAttributes(item.Source); TransferPaths.SafeAttributes(attributes);
+        var attributes = File.GetAttributes(item.Source); FileForge.Infrastructure.IO.ProviderEntries.RequireSafe(item.Source,attributes,true);
         if (attributes.HasFlag(FileAttributes.Directory) != (item.Type == EntryType.Directory)) throw new IOException("Source type changed after preview.");
         if (item.Type == EntryType.Directory && Directory.GetLastWriteTimeUtc(item.Source) != item.LastWriteUtc) throw new IOException("Directory changed after preview. Generate a fresh preview.");
         if (item.Type == EntryType.File && TransferPaths.Stamp(item.Source) != new FileStamp(item.Size!.Value, item.LastWriteUtc!.Value))

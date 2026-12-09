@@ -40,6 +40,13 @@ public sealed class ExtensionCategoryViewModel : ObservableObject
 public sealed class ExtensionSelectorViewModel : ObservableObject
 {
     private readonly Dictionary<string, ExtensionOptionViewModel> options = new(StringComparer.OrdinalIgnoreCase);
+    private readonly bool exclusion;
+    private bool isExpanded;
+    public bool IsExpanded { get=>isExpanded; set=>SetProperty(ref isExpanded,value); }
+    public string Heading=>exclusion?"Ignore these formats":"Search these formats";
+    public string Hint=>exclusion?"Checked formats are excluded from the search.":"Leave empty to search all file formats.";
+    public string ClearLabel=>exclusion?"Clear ignored formats":"Clear inclusion choices (all formats except ignored)";
+    public string HeaderSummary=>HasSelection?Selected.Count.ToString():(exclusion?"None":"All");
     private bool updating;
     private string customText = "";
     private string error = "";
@@ -47,14 +54,15 @@ public sealed class ExtensionSelectorViewModel : ObservableObject
     public BatchCollection<ExtensionOptionViewModel> Selected { get; } = new();
     public string CustomText { get => customText; set => SetProperty(ref customText, value); }
     public string Error { get => error; private set => SetProperty(ref error, value); }
-    public string Summary => Selected.Count == 0 ? "All file extensions" : $"{Selected.Count} selected";
+    public string Summary => Selected.Count == 0 ? (exclusion?"None ignored":"All file extensions") : $"{Selected.Count} {(exclusion?"ignored":"selected")}";
     public bool HasSelection => Selected.Count > 0;
     public RelayCommand AddCustomCommand { get; }
     public RelayCommand ClearCommand { get; }
     public event Action? Changed;
 
-    public ExtensionSelectorViewModel()
+    public ExtensionSelectorViewModel(bool exclusion=false)
     {
+        this.exclusion=exclusion;
         var definitions = new (string Name, string Values)[]
         {
             ("Images", "png jpg jpeg webp tiff tif bmp gif"), ("Design", "ai psd indd idml cdr svg eps"),
@@ -80,6 +88,13 @@ public sealed class ExtensionSelectorViewModel : ObservableObject
     }
 
     public string[] GetExtensions() => Selected.Select(x => x.Extension).ToArray();
+    public void RemoveExtensions(IEnumerable<string> extensions)
+    {
+        updating=true;
+        foreach(var extension in extensions)
+            if(options.TryGetValue(extension,out var option))option.IsSelected=false;
+        updating=false;Refresh();
+    }
     private ExtensionOptionViewModel AddOption(ExtensionCategoryViewModel category, string value)
     {
         var option = new ExtensionOptionViewModel(value);
@@ -117,6 +132,7 @@ public sealed class ExtensionSelectorViewModel : ObservableObject
     {
         Selected.ReplaceWith(options.Values.Where(x => x.IsSelected));
         foreach (var category in Categories) category.NotifySelection();
+        OnPropertyChanged(nameof(HeaderSummary));
         OnPropertyChanged(nameof(Summary));
         OnPropertyChanged(nameof(HasSelection));
         Changed?.Invoke();

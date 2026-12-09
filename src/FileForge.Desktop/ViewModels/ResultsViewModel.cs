@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FileForge.Core.Models;
+using FileForge.Core.Matching;
 using FileForge.Core.Validation;
 using FileForge.Desktop.Models;
 using FileForge.Desktop.Services;
@@ -14,6 +15,17 @@ public sealed class ResultsViewModel : ObservableObject
     private readonly Dictionary<string, TermOutcome> outcomes = new(StringComparer.Ordinal);
     private bool batchSelection, projecting, grouped;
     private bool filterPanelOpen;
+    private int searchExcluded;
+    private SearchOptions executedOptions=new();
+    private string filterError="";private bool showThumbnails,includeHiddenClipboard;
+    public string FilterError {get=>filterError;private set {if(SetProperty(ref filterError,value))NotifyCopyCommands();}}
+    public NameFiltersViewModel NameFilters {get;}=new();
+    public ExtensionFiltersViewModel ExtensionFilters {get;}=new();
+    public ExtensionSelectorViewModel IncludedExtensions=>ExtensionFilters.Include;
+    public ExtensionSelectorViewModel ExcludedExtensions=>ExtensionFilters.Exclude;
+    public bool ShowThumbnails {get=>showThumbnails;set=>SetProperty(ref showThumbnails,value);}
+    public bool IncludeHiddenClipboard {get=>includeHiddenClipboard;set=>SetProperty(ref includeHiddenClipboard,value);}
+    public RelayCommand RemoveHiddenSelectionCommand {get;}
     private string? selectionAnchor;
     private int selectedFiles, selectedFolders, hiddenSelected;
     private string filterName = "", filterTerm = "";
@@ -34,7 +46,7 @@ public sealed class ResultsViewModel : ObservableObject
     public OutcomeFilter OutcomeFilter { get => outcomeFilter; set { if (SetProperty(ref outcomeFilter, value)) ApplyFilters(); } }
     public EntryFilter EntryFilter { get => entryFilter; set { if (SetProperty(ref entryFilter, value)) ApplyFilters(); } }
     public bool IsFilterPanelOpen { get => filterPanelOpen; set => SetProperty(ref filterPanelOpen, value); }
-    public bool HasAdvancedFilters => FilterTerm.Length > 0 || OutcomeFilter != Models.OutcomeFilter.All || EntryFilter != Models.EntryFilter.All || FilterExtensions.Any(x => x.IsSelected);
+    public bool HasAdvancedFilters => NameFilters.HasFilters || IncludedExtensions.HasSelection || ExcludedExtensions.HasSelection ||  FilterTerm.Length > 0 || OutcomeFilter != Models.OutcomeFilter.All || EntryFilter != Models.EntryFilter.All || FilterExtensions.Any(x => x.IsSelected);
     public bool HasFilters => FilterName.Length > 0 || HasAdvancedFilters;
     public string AdvancedFilterSummary => HasAdvancedFilters ? "Active" : "";
     public int SelectedFiles => selectedFiles;
@@ -46,14 +58,14 @@ public sealed class ResultsViewModel : ObservableObject
         (SelectedFiles > 0 && SelectedFolders > 0 ? " + " : "") +
         (SelectedFolders > 0 ? $"{SelectedFolders:N0} {(SelectedFolders == 1 ? "folder" : "folders")}" : "") +
         " selected" + (HiddenSelected > 0 ? $" · {HiddenSelected:N0} hidden by filters" : "");
-    public string VisibilitySummary => $"{VisibleResults.Count:N0} of {byPath.Count:N0} unique results visible";
+    public string VisibilitySummary => $"{VisibleResults.Count:N0} of {byPath.Count:N0} unique results visible · {byPath.Count-VisibleResults.Count:N0} filtered out"+(searchExcluded>0?$" · {searchExcluded:N0} excluded by search options":"");
     public bool HasUnmatched => UnmatchedGroups.Count > 0;
     public bool ShowUnmatched => IsList && HasUnmatched;
     public bool HasRows => GroupedRows.Count > 0 || VisibleResults.Count > 0;
     public IReadOnlyList<Choice<OutcomeFilter>> OutcomeFilters { get; } = new[]
     {
         new Choice<OutcomeFilter>(Models.OutcomeFilter.All, "All outcomes"), new(Models.OutcomeFilter.Found, "Found"),
-        new(Models.OutcomeFilter.Missing, "Missing"), new(Models.OutcomeFilter.MultipleMatches, "Multiple matches"), new(Models.OutcomeFilter.Unresolved, "Unresolved")
+        new(Models.OutcomeFilter.Missing, "Missing"), new(Models.OutcomeFilter.MultipleMatches, "Multiple matches"), new(Models.OutcomeFilter.Unresolved, "Unresolved"), new(Models.OutcomeFilter.FilteredOut,"Filtered out")
     };
     public IReadOnlyList<Choice<EntryFilter>> EntryFilters { get; } = new[]
     { new Choice<EntryFilter>(Models.EntryFilter.All, "Files and folders"), new(Models.EntryFilter.Files, "Files only"), new(Models.EntryFilter.Folders, "Folders only") };
@@ -81,19 +93,21 @@ public sealed class ResultsViewModel : ObservableObject
 
     public ResultsViewModel(IResultActions actions, IFileClipboard? clipboard = null)
     {
+        NameFilters.Changed+=ApplyFilters;ExtensionFilters.Changed+=ApplyFilters;
+        RemoveHiddenSelectionCommand=new(()=>SetSelection(byPath.Values.Where(x=>!visiblePaths.Contains(x.AbsolutePath)),false));
         clipboard ??= new WindowsFileClipboard();
         CopyFilesCommand = new(async () =>
         {
             try
             {
-                var paths = await clipboard.ValidateAsync(SelectedResults().Select(x => x.AbsolutePath));
+                var paths = await clipboard.ValidateAsync(SelectedResults(HasFilters&&!IncludeHiddenClipboard).Select(x => x.AbsolutePath));
                 clipboard.SetFiles(paths);
                 ActionSucceeded?.Invoke($"{paths.Count:N0} item(s) copied to Windows clipboard. Paste in Explorer to copy; Explorer results are not FileForge transfers.");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or InvalidOperationException or System.Runtime.InteropServices.ExternalException)
             { ActionFailed?.Invoke("Could not copy files to clipboard: " + ex.Message); }
-        }, () => HasSelection && OperationsEnabled);
-        CopyToFolderCommand = new(() => CopyToFolderRequested?.Invoke(), () => HasSelection && OperationsEnabled);
+        }, () => HasSelection && OperationsEnabled && FilterError.Length==0);
+        CopyToFolderCommand = new(() => CopyToFolderRequested?.Invoke(), () => HasSelection && OperationsEnabled && FilterError.Length==0);
         SelectVisibleCommand = new(() => SetSelection(VisibleResults, true), () => VisibleResults.Count > 0);
         SelectAllCommand = new(() => SetSelection(byPath.Values, true), () => byPath.Count > 0);
         ClearSelectionCommand = new(() => SetSelection(byPath.Values, false), () => HasSelection);
@@ -116,6 +130,7 @@ public sealed class ResultsViewModel : ObservableObject
         projecting = true;
         try
         {
+            searchExcluded=0;executedOptions=request.Options;NameFilters.Clear();IncludedExtensions.ClearCommand.Execute(null);ExcludedExtensions.ClearCommand.Execute(null);IncludeHiddenClipboard=false;
             byPath.Clear(); byTerm.Clear(); outcomes.Clear(); FilterExtensions.Clear();
             selectionAnchor = null;
             filterName = filterTerm = ""; outcomeFilter = Models.OutcomeFilter.All; entryFilter = Models.EntryFilter.All;
@@ -144,7 +159,7 @@ public sealed class ResultsViewModel : ObservableObject
     public void Complete(SearchReport report)
     {
         // Reconcile a result added by the engine just before cancellation interrupted delivery.
-        AddBatch(report.Results);
+        searchExcluded=report.FilteredOutCount;AddBatch(report.Results);
         foreach (var outcome in report.Terms) outcomes[outcome.Term] = outcome;
         foreach (var invalid in report.Inputs.Where(x => x.Status == InputStatus.Invalid)) byTerm.Remove(invalid.Value);
         ApplyFilters();
@@ -166,6 +181,10 @@ public sealed class ResultsViewModel : ObservableObject
         projecting = true;
         try
         {
+            NameFilter filter;
+            try { filter=new NameFilter(NameFilters.Apply(executedOptions with{Extensions=IncludedExtensions.GetExtensions(),ExcludedExtensions=ExcludedExtensions.GetExtensions(),NameContains=FilterName,NameExcludes=Array.Empty<string>(),ExcludePatterns=Array.Empty<string>(),ExcludeParentheses=false}) with{NameContains=NameFilters.NameContains});FilterError=""; }
+            catch(ArgumentException ex){FilterError="Invalid filter: "+ex.Message;return;}
+            var compact=string.IsNullOrWhiteSpace(FilterName)?null:new NameMatcher(FilterName,executedOptions with{Mode=MatchMode.Contains});
             var extensions = FilterExtensions.Where(x => x.IsSelected).Select(x => x.Extension).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var eligible = new HashSet<string>(StringComparer.Ordinal);
             foreach (var group in byTerm.Values)
@@ -177,12 +196,13 @@ public sealed class ResultsViewModel : ObservableObject
                     Models.OutcomeFilter.Found => group.Items.Count == 0,
                     Models.OutcomeFilter.Missing => state != TermStatus.NotFound,
                     Models.OutcomeFilter.MultipleMatches => group.Items.Count < 2,
+                    Models.OutcomeFilter.FilteredOut => state!=TermStatus.FilteredOut,
                     Models.OutcomeFilter.Unresolved => state != TermStatus.Unresolved,
                     _ => false
                 }) continue;
                 eligible.Add(group.Term);
             }
-            var visible = byPath.Values.Where(x => x.Name.Contains(FilterName, StringComparison.OrdinalIgnoreCase)
+            var visible = byPath.Values.Where(x => filter.Allows(x.Name,x.Extension,x.Type) && (compact is null||compact.IsMatch(x.Name,x.Type))
                 && (EntryFilter == Models.EntryFilter.All || (EntryFilter == Models.EntryFilter.Files) == (x.Type == EntryType.File))
                 && (x.Type == EntryType.Directory || extensions.Count == 0 || extensions.Contains(x.Extension))
                 && x.Result.MatchedTerms.Any(eligible.Contains)).ToArray();
@@ -195,7 +215,11 @@ public sealed class ResultsViewModel : ObservableObject
             OnPropertyChanged(nameof(HasUnmatched)); OnPropertyChanged(nameof(ShowUnmatched)); OnPropertyChanged(nameof(HasRows)); OnPropertyChanged(nameof(VisibilitySummary));
             OnPropertyChanged(nameof(HasAdvancedFilters)); OnPropertyChanged(nameof(HasFilters)); OnPropertyChanged(nameof(AdvancedFilterSummary));
         }
-        finally { projecting = false; }
+        catch(System.Text.RegularExpressions.RegexMatchTimeoutException ex){FilterError="Filter timed out: "+ex.Message;}
+        finally
+        {
+            projecting=false;OnPropertyChanged(nameof(HasFilters));OnPropertyChanged(nameof(HasAdvancedFilters));OnPropertyChanged(nameof(AdvancedFilterSummary));ClearFiltersCommand.NotifyCanExecuteChanged();
+        }
         NotifySelection();
         SelectVisibleCommand.NotifyCanExecuteChanged(); SelectAllCommand.NotifyCanExecuteChanged();
         ClearFiltersCommand.NotifyCanExecuteChanged(); ExpandAllCommand.NotifyCanExecuteChanged(); CollapseAllCommand.NotifyCanExecuteChanged();
@@ -224,6 +248,7 @@ public sealed class ResultsViewModel : ObservableObject
     private void ClearFilters()
     {
         projecting = true;
+        NameFilters.Clear();IncludedExtensions.ClearCommand.Execute(null);ExcludedExtensions.ClearCommand.Execute(null);IncludeHiddenClipboard=false;
         FilterName = FilterTerm = ""; OutcomeFilter = Models.OutcomeFilter.All; EntryFilter = Models.EntryFilter.All;
         foreach (var extension in FilterExtensions) extension.IsSelected = false;
         projecting = false;

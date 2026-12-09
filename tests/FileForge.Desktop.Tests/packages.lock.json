@@ -128,14 +128,14 @@
         "type": "Project",
         "dependencies": {
           "CommunityToolkit.Mvvm": "[8.4.0, )",
-          "FileForge.Core": "[0.2.0, )",
-          "FileForge.Infrastructure": "[0.2.0, )"
+          "FileForge.Core": "[1.0.0, )",
+          "FileForge.Infrastructure": "[1.0.0, )"
         }
       },
       "fileforge.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "FileForge.Core": "[0.2.0, )"
+          "FileForge.Core": "[1.0.0, )"
         }
       }
     }

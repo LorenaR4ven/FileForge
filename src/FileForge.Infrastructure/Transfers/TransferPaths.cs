@@ -40,11 +40,6 @@ internal static class TransferPaths
         catch (FileNotFoundException) { return null; }
         catch (DirectoryNotFoundException) { return null; }
     }
-    internal static void SafeAttributes(FileAttributes value)
-    {
-        const FileAttributes unsupported = FileAttributes.ReparsePoint | FileAttributes.Offline | (FileAttributes)0x40000 | (FileAttributes)0x400000;
-        if ((value & unsupported) != 0) throw new IOException("Reparse, offline or recall-on-access entries are not supported for copying; validate the provider separately.");
-    }
     internal static void CheckAncestors(string path, bool allowMissing)
     {
         string? current = path;
@@ -52,7 +47,7 @@ internal static class TransferPaths
         {
             var attributes = Attributes(current);
             if (attributes is null) { if (!allowMissing) throw new FileNotFoundException("Source no longer exists.", current); }
-            else { SafeAttributes(attributes.Value); if (!Same(path, current) && !attributes.Value.HasFlag(FileAttributes.Directory)) throw new IOException("A path ancestor is a file."); }
+            else { FileForge.Infrastructure.IO.ProviderEntries.RequireSafe(current,attributes.Value,!allowMissing); if (!Same(path, current) && !attributes.Value.HasFlag(FileAttributes.Directory)) throw new IOException("A path ancestor is a file."); }
             current = Path.GetDirectoryName(current);
         }
     }

@@ -10,9 +10,11 @@
     <ComboBox ItemsSource="{Binding MatchModes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding MatchMode, Mode=TwoWay}" AutomationProperties.Name="Match mode" ToolTip="{Binding MatchDescription}"><ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"><Setter Property="ToolTip" Value="{Binding Description}" /></Style></ComboBox.ItemContainerStyle></ComboBox>
     <TextBlock Text="Search target" Style="{StaticResource SectionLabel}" />
     <ComboBox ItemsSource="{Binding Targets}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Target, Mode=TwoWay}" AutomationProperties.Name="Search target" />
-    <local:ExtensionSelectorView DataContext="{Binding Extensions}" Margin="0,8,0,0" IsEnabled="{Binding DataContext.CanFilterExtensions, RelativeSource={RelativeSource AncestorType=UserControl}}" ToolTip="Extensions apply only to files. Folder-only searches preserve but ignore these choices." ToolTipService.ShowOnDisabled="True" />
-    <c:DisclosureExpander x:Name="AdvancedOptions" Header="Advanced options" Icon="{StaticResource SettingsIcon}" Margin="0,7,0,0" ToolTip="Directory symlinks and reparse points are not traversed. Provider compatibility requires real validation.">
+    <CheckBox Content="Use code prefix from product descriptions" IsChecked="{Binding ExtractProductCodePrefix}" Visibility="{Binding ShowProductCodeOption,Converter={StaticResource BoolVisibility}}" ToolTip="Explicitly extract digits and an optional letter before a dash; keeps leading zeros. Strict Product code remains the default." />
+    <local:ExtensionFiltersView DataContext="{Binding ExtensionFilters}" Margin="0,8,0,0" IsEnabled="{Binding DataContext.CanFilterExtensions, RelativeSource={RelativeSource AncestorType=UserControl}}" ToolTip="Extension filters apply to files only. Folder-only searches preserve these choices." ToolTipService.ShowOnDisabled="True" />
+    <c:DisclosureExpander x:Name="AdvancedOptions" Header="Advanced options" Icon="{StaticResource SettingsIcon}" Margin="0,7,0,0" ToolTip="Symlinks/junctions and unknown redirects are skipped; recognized cloud directories use metadata enumeration. Real provider validation remains required.">
       <StackPanel>
+        <local:NameFiltersView DataContext="{Binding NameFilters}"/>
         <CheckBox Content="Include subfolders" IsChecked="{Binding Recursive}" />
         <CheckBox Content="Case sensitive" IsChecked="{Binding CaseSensitive}" />
         <CheckBox Content="Ignore accents" IsChecked="{Binding IgnoreAccents}" />

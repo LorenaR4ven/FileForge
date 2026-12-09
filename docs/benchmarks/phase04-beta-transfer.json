@@ -1,0 +1,1777 @@
+{
+  "Method": "Windows local warm cache; 3 interleaved runs per implementation, reversed order on iteration 1. Same source/destination within each paired run; SHA-256 on every engine output. Baseline loads the prior published Infrastructure DLL with unchanged transfer contracts shared from current Core.",
+  "Final": [
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 563.0758,
+      "TransferMs": 7696.3573,
+      "MiBPerSecond": 0.015860790727582254,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 476.0671,
+      "TransferMs": 5759.4896,
+      "MiBPerSecond": 0.0211946406674647,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 2.9175,
+        "Metadata stamps": 20.704899999999995,
+        "Conflict resolution": 27.429500000000008,
+        "Entry metadata and conflicts": 408.95570000000015,
+        "Plan total": 471.9549
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 620.4506000000002,
+        "Target validation metadata": 530.3880000000001,
+        "Delay to first copy": 3.0275,
+        "Read": 76.28759999999994,
+        "Write": 6.299199999999995,
+        "Flush including durable flush": 2270.186299999999,
+        "Temporary finalization and conflict recheck": 2434.7696,
+        "Report construction": 0.0778
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 539.0124,
+      "TransferMs": 5518.0166,
+      "MiBPerSecond": 0.02212213578697824,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 1.0483,
+        "Metadata stamps": 24.831400000000002,
+        "Conflict resolution": 32.53720000000001,
+        "Entry metadata and conflicts": 479.29769999999985,
+        "Plan total": 538.8151
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 603.8532999999995,
+        "Target validation metadata": 522.9949999999997,
+        "Delay to first copy": 1.2321,
+        "Read": 68.14760000000005,
+        "Write": 5.524099999999996,
+        "Flush including durable flush": 2184.6189000000013,
+        "Temporary finalization and conflict recheck": 2329.8936999999996,
+        "Report construction": 0.0014
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 624.0124,
+      "TransferMs": 7431.7819,
+      "MiBPerSecond": 0.016425443338158242,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 625.4591,
+      "TransferMs": 7781.379,
+      "MiBPerSecond": 0.01568749093187724,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 493.5527,
+      "TransferMs": 6104.4708,
+      "MiBPerSecond": 0.019996870572302518,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 2.6049,
+        "Metadata stamps": 23.002500000000015,
+        "Conflict resolution": 28.19809999999999,
+        "Entry metadata and conflicts": 436.0031000000002,
+        "Plan total": 493.4024
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 711.9951000000003,
+        "Target validation metadata": 592.8959000000001,
+        "Delay to first copy": 0.793,
+        "Read": 91.58680000000003,
+        "Write": 6.235599999999991,
+        "Flush including durable flush": 2272.8920000000007,
+        "Temporary finalization and conflict recheck": 2617.8765999999982,
+        "Report construction": 0.0017
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 500,
+      "Milliseconds": 380.6295
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 500,
+      "Milliseconds": 410.4069,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 500,
+      "Milliseconds": 261.0098,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.9732,
+      "TransferMs": 286.735,
+      "MiBPerSecond": 446.4052173609779,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 5.7335,
+      "TransferMs": 303.9537,
+      "MiBPerSecond": 421.11676877103315,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0348,
+        "Metadata stamps": 0.0806,
+        "Conflict resolution": 0.0996,
+        "Entry metadata and conflicts": 4.3723,
+        "Plan total": 5.6704
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 2.3601,
+        "Target validation metadata": 1.1936,
+        "Delay to first copy": 1.0094,
+        "Read": 51.246599999999944,
+        "Write": 68.72089999999994,
+        "Flush including durable flush": 167.2504,
+        "Temporary finalization and conflict recheck": 12.0942,
+        "Report construction": 0.0017
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.125,
+      "TransferMs": 291.0289,
+      "MiBPerSecond": 439.8188633499972,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0163,
+        "Metadata stamps": 0.0514,
+        "Conflict resolution": 0.0816,
+        "Entry metadata and conflicts": 1.2474,
+        "Plan total": 2.0855
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 3.8552999999999997,
+        "Target validation metadata": 1.9722,
+        "Delay to first copy": 0.78,
+        "Read": 49.730799999999945,
+        "Write": 66.60980000000004,
+        "Flush including durable flush": 155.7253,
+        "Temporary finalization and conflict recheck": 14.0802,
+        "Report construction": 0.0027
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 4.1562,
+      "TransferMs": 297.5104,
+      "MiBPerSecond": 430.23706062040185,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 5.3744,
+      "TransferMs": 315.4629,
+      "MiBPerSecond": 405.75294273906695,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.5844,
+      "TransferMs": 271.8715,
+      "MiBPerSecond": 470.81065871192817,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0122,
+        "Metadata stamps": 0.06269999999999999,
+        "Conflict resolution": 0.0811,
+        "Entry metadata and conflicts": 1.4348999999999998,
+        "Plan total": 2.5318
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 2.3726,
+        "Target validation metadata": 2.2140000000000004,
+        "Delay to first copy": 0.8264,
+        "Read": 42.97599999999999,
+        "Write": 55.52109999999999,
+        "Flush including durable flush": 160.125,
+        "Temporary finalization and conflict recheck": 8.8896,
+        "Report construction": 0.003
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 2,
+      "Milliseconds": 49.5966
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 2,
+      "Milliseconds": 45.1156,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 2,
+      "Milliseconds": 28.5454,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 33.6506,
+      "TransferMs": 361.4024,
+      "MiBPerSecond": 27.669987803069375,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 29.6301,
+      "TransferMs": 281.5406,
+      "MiBPerSecond": 35.518855895029,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.1919,
+        "Metadata stamps": 1.2343,
+        "Conflict resolution": 1.4049,
+        "Entry metadata and conflicts": 25.663999999999998,
+        "Plan total": 29.5882
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 40.9153,
+        "Target validation metadata": 32.592800000000004,
+        "Delay to first copy": 0.8493,
+        "Read": 7.701499999999993,
+        "Write": 14.996899999999998,
+        "Flush including durable flush": 83.18220000000001,
+        "Temporary finalization and conflict recheck": 128.35309999999998,
+        "Report construction": 0.0021
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 31.1144,
+      "TransferMs": 252.8956,
+      "MiBPerSecond": 39.54200863913805,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.1038,
+        "Metadata stamps": 1.0729,
+        "Conflict resolution": 1.4639999999999997,
+        "Entry metadata and conflicts": 26.131100000000004,
+        "Plan total": 31.0451
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 29.887600000000003,
+        "Target validation metadata": 25.3137,
+        "Delay to first copy": 0.7574,
+        "Read": 6.022499999999998,
+        "Write": 11.735800000000003,
+        "Flush including durable flush": 78.39110000000001,
+        "Temporary finalization and conflict recheck": 108.5632,
+        "Report construction": 0.0026
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 31.9405,
+      "TransferMs": 300.4047,
+      "MiBPerSecond": 33.28842724497986,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 29.9085,
+      "TransferMs": 289.1055,
+      "MiBPerSecond": 34.58944918031653,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 23.0526,
+      "TransferMs": 221.9831,
+      "MiBPerSecond": 45.04847441088983,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0757,
+        "Metadata stamps": 0.8805000000000001,
+        "Conflict resolution": 1.1239000000000001,
+        "Entry metadata and conflicts": 19.95,
+        "Plan total": 22.9919
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 21.2381,
+        "Target validation metadata": 16.2585,
+        "Delay to first copy": 2.7711,
+        "Read": 5.849300000000001,
+        "Write": 11.382299999999999,
+        "Flush including durable flush": 69.5787,
+        "Temporary finalization and conflict recheck": 99.51100000000002,
+        "Report construction": 0.0048
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 20,
+      "Milliseconds": 20.378
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 20,
+      "Milliseconds": 21.8442,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 20,
+      "Milliseconds": 10.5947,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 12.037,
+      "TransferMs": 279.547,
+      "MiBPerSecond": 228.94182373625898,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 8.4946,
+      "TransferMs": 249.5233,
+      "MiBPerSecond": 256.48907336509257,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0267,
+        "Metadata stamps": 0.33020000000000005,
+        "Conflict resolution": 0.4581,
+        "Entry metadata and conflicts": 6.802099999999999,
+        "Plan total": 8.4594
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 11.9845,
+        "Target validation metadata": 9.668299999999999,
+        "Delay to first copy": 0.8542,
+        "Read": 25.32559999999997,
+        "Write": 36.427100000000046,
+        "Flush including durable flush": 121.46010000000001,
+        "Temporary finalization and conflict recheck": 49.866800000000005,
+        "Report construction": 0.0021
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 8.5971,
+      "TransferMs": 314.3455,
+      "MiBPerSecond": 203.59763381374952,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0269,
+        "Metadata stamps": 0.33499999999999996,
+        "Conflict resolution": 0.45829999999999993,
+        "Entry metadata and conflicts": 6.586300000000001,
+        "Plan total": 8.5584
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 9.609,
+        "Target validation metadata": 9.895700000000001,
+        "Delay to first copy": 0.6971,
+        "Read": 26.310900000000007,
+        "Write": 36.300899999999984,
+        "Flush including durable flush": 200.0072,
+        "Temporary finalization and conflict recheck": 38.3445,
+        "Report construction": 0.0018
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 9.586,
+      "TransferMs": 252.137,
+      "MiBPerSecond": 253.8302589465251,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 10.8627,
+      "TransferMs": 363.1096,
+      "MiBPerSecond": 176.25532346156643,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 6.9531,
+      "TransferMs": 211.574,
+      "MiBPerSecond": 302.4946354466995,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0217,
+        "Metadata stamps": 0.2403,
+        "Conflict resolution": 0.3325,
+        "Entry metadata and conflicts": 5.465400000000001,
+        "Plan total": 6.9181
+      },
+      "ExecutionStages": {
+        "Source validation metadata": 8.314,
+        "Target validation metadata": 6.446699999999999,
+        "Delay to first copy": 0.7239,
+        "Read": 26.34489999999999,
+        "Write": 37.343799999999995,
+        "Flush including durable flush": 92.0466,
+        "Temporary finalization and conflict recheck": 41.588100000000004,
+        "Report construction": 0.0025
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 8,
+      "Milliseconds": 25.6974
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 8,
+      "Milliseconds": 29.1545,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 8,
+      "Milliseconds": 19.1069,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "Directory planning only; no execution",
+      "Entries": 501,
+      "PlanningStages": {
+        "Selection normalization": 0.0039,
+        "Metadata stamps": 16.257700000000003,
+        "Conflict resolution": 23.032200000000007,
+        "Entry metadata and conflicts": 337.4149000000002,
+        "Directory enumeration": 1.0647999999999964,
+        "Directory expansion inclusive": 360.1629,
+        "Plan total": 361.6048
+      }
+    }
+  ],
+  "Summary": [
+    {
+      "Dataset": "small",
+      "Files": 500,
+      "Bytes": 128000,
+      "BeforePlanMs": 624.0124,
+      "AfterPlanMs": 493.5527,
+      "BeforeCopyMs": 7696.3573,
+      "AfterCopyMs": 5759.4896,
+      "BeforeMiBs": 0.015860790727582254,
+      "AfterMiBs": 0.0211946406674647
+    },
+    {
+      "Dataset": "large",
+      "Files": 2,
+      "Bytes": 134217728,
+      "BeforePlanMs": 4.1562,
+      "AfterPlanMs": 2.5844,
+      "BeforeCopyMs": 297.5104,
+      "AfterCopyMs": 291.0289,
+      "BeforeMiBs": 430.23706062040185,
+      "AfterMiBs": 439.8188633499972
+    },
+    {
+      "Dataset": "images",
+      "Files": 20,
+      "Bytes": 10485760,
+      "BeforePlanMs": 31.9405,
+      "AfterPlanMs": 29.6301,
+      "BeforeCopyMs": 300.4047,
+      "AfterCopyMs": 252.8956,
+      "BeforeMiBs": 33.28842724497986,
+      "AfterMiBs": 39.54200863913805
+    },
+    {
+      "Dataset": "design",
+      "Files": 8,
+      "Bytes": 67108864,
+      "BeforePlanMs": 10.8627,
+      "AfterPlanMs": 8.4946,
+      "BeforeCopyMs": 279.547,
+      "AfterCopyMs": 249.5233,
+      "BeforeMiBs": 228.94182373625898,
+      "AfterMiBs": 256.48907336509257
+    }
+  ],
+  "EarlierPairedDevelopmentRun": [
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 658.3208,
+      "TransferMs": 9434.2271,
+      "MiBPerSecond": 0.012939089891105125,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 718.2709,
+      "TransferMs": 6684.5824,
+      "MiBPerSecond": 0.0182614717263415,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 5.1839,
+        "Metadata stamps": 22.39150000000001,
+        "Conflict resolution": 29.040799999999976,
+        "Entry metadata and conflicts": 459.5204,
+        "Plan total": 714.6526
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 1332.5523999999998,
+        "Delay to first copy": 4.2947,
+        "Read": 73.11429999999997,
+        "Write": 5.596499999999998,
+        "Flush including durable flush": 2347.2987000000026,
+        "Temporary finalization and conflict recheck": 2798.8309999999988,
+        "Report construction": 0.0716
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 626.715,
+      "TransferMs": 6822.4193,
+      "MiBPerSecond": 0.01789252567633889,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 1.0052,
+        "Metadata stamps": 20.692200000000003,
+        "Conflict resolution": 28.851900000000004,
+        "Entry metadata and conflicts": 405.7952999999996,
+        "Plan total": 626.4655
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 1280.8865999999998,
+        "Delay to first copy": 1.6976,
+        "Read": 73.35449999999997,
+        "Write": 5.228500000000002,
+        "Flush including durable flush": 2476.0175000000017,
+        "Temporary finalization and conflict recheck": 2833.056,
+        "Report construction": 0.0023
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 640.9232,
+      "TransferMs": 7871.983,
+      "MiBPerSecond": 0.015506932941801322,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 630.4419,
+      "TransferMs": 7894.5697,
+      "MiBPerSecond": 0.015462566946492347,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 627.2574,
+      "TransferMs": 6669.9393,
+      "MiBPerSecond": 0.01830156272936397,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 1.0543,
+        "Metadata stamps": 21.515199999999982,
+        "Conflict resolution": 28.1832,
+        "Entry metadata and conflicts": 402.69450000000046,
+        "Plan total": 627.1055
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 1382.3889999999988,
+        "Delay to first copy": 1.7068,
+        "Read": 76.57740000000011,
+        "Write": 6.021099999999995,
+        "Flush including durable flush": 2289.8806000000004,
+        "Temporary finalization and conflict recheck": 2775.3863999999994,
+        "Report construction": 0.002
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 500,
+      "Milliseconds": 376.4547
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 3.6794,
+      "TransferMs": 298.2478,
+      "MiBPerSecond": 429.1733250002179,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 5.6582,
+      "TransferMs": 337.4414,
+      "MiBPerSecond": 379.32512133958664,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0207,
+        "Metadata stamps": 0.0883,
+        "Conflict resolution": 0.1066,
+        "Entry metadata and conflicts": 1.8391000000000002,
+        "Plan total": 5.5933
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 4.7006000000000006,
+        "Delay to first copy": 2.6348,
+        "Read": 52.10299999999998,
+        "Write": 67.53329999999995,
+        "Flush including durable flush": 191.317,
+        "Temporary finalization and conflict recheck": 20.430799999999998,
+        "Report construction": 0.0013
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 4.0337,
+      "TransferMs": 289.3245,
+      "MiBPerSecond": 442.4098201154759,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.012,
+        "Metadata stamps": 0.0631,
+        "Conflict resolution": 0.112,
+        "Entry metadata and conflicts": 1.7159,
+        "Plan total": 3.9864
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 6.011900000000001,
+        "Delay to first copy": 1.1922,
+        "Read": 50.26600000000002,
+        "Write": 64.86700000000012,
+        "Flush including durable flush": 157.3716,
+        "Temporary finalization and conflict recheck": 11.2197,
+        "Report construction": 0.0043
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 4.5217,
+      "TransferMs": 319.939,
+      "MiBPerSecond": 400.0762645379275,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 4.5537,
+      "TransferMs": 393.8355,
+      "MiBPerSecond": 325.00879174172974,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.7699,
+      "TransferMs": 316.3201,
+      "MiBPerSecond": 404.65338750209037,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0097,
+        "Metadata stamps": 0.0553,
+        "Conflict resolution": 0.0712,
+        "Entry metadata and conflicts": 1.3426,
+        "Plan total": 2.7148
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 3.0136999999999996,
+        "Delay to first copy": 1.3142,
+        "Read": 43.65419999999994,
+        "Write": 56.42280000000015,
+        "Flush including durable flush": 202.13830000000002,
+        "Temporary finalization and conflict recheck": 8.5959,
+        "Report construction": 0.0021
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 2,
+      "Milliseconds": 43.2596
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 34.8868,
+      "TransferMs": 315.9979,
+      "MiBPerSecond": 31.645779924486842,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 29.7759,
+      "TransferMs": 272.3208,
+      "MiBPerSecond": 36.721396235616226,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0434,
+        "Metadata stamps": 0.8205999999999999,
+        "Conflict resolution": 0.9967000000000001,
+        "Entry metadata and conflicts": 20.357699999999998,
+        "Plan total": 29.7371
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 51.53659999999999,
+        "Delay to first copy": 1.7559,
+        "Read": 7.527300000000003,
+        "Write": 14.4781,
+        "Flush including durable flush": 72.32330000000002,
+        "Temporary finalization and conflict recheck": 118.88650000000001,
+        "Report construction": 0.0025
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 32.9999,
+      "TransferMs": 383.4901,
+      "MiBPerSecond": 26.076292451878157,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0743,
+        "Metadata stamps": 0.9281,
+        "Conflict resolution": 1.1596999999999997,
+        "Entry metadata and conflicts": 19.7722,
+        "Plan total": 32.9382
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 56.673899999999975,
+        "Delay to first copy": 1.0691,
+        "Read": 7.589800000000002,
+        "Write": 12.769599999999999,
+        "Flush including durable flush": 133.7174,
+        "Temporary finalization and conflict recheck": 166.99749999999997,
+        "Report construction": 0.0037
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 34.7815,
+      "TransferMs": 299.6297,
+      "MiBPerSecond": 33.37452862650131,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 29.9466,
+      "TransferMs": 298.0172,
+      "MiBPerSecond": 33.55511024195919,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 34.1983,
+      "TransferMs": 269.2946,
+      "MiBPerSecond": 37.13405318933243,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0513,
+        "Metadata stamps": 1.1023,
+        "Conflict resolution": 1.8304,
+        "Entry metadata and conflicts": 21.339400000000005,
+        "Plan total": 34.0875
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 54.725300000000004,
+        "Delay to first copy": 1.2784,
+        "Read": 8.289699999999996,
+        "Write": 12.199899999999998,
+        "Flush including durable flush": 81.8994,
+        "Temporary finalization and conflict recheck": 100.8782,
+        "Report construction": 0.0027
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 20,
+      "Milliseconds": 17.98
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 14.0175,
+      "TransferMs": 269.7347,
+      "MiBPerSecond": 237.2701769553565,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 9.4479,
+      "TransferMs": 264.2889,
+      "MiBPerSecond": 242.15924316155542,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0508,
+        "Metadata stamps": 0.2197,
+        "Conflict resolution": 0.3023,
+        "Entry metadata and conflicts": 5.072900000000001,
+        "Plan total": 9.4122
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 20.3894,
+        "Delay to first copy": 1.2813,
+        "Read": 25.6825,
+        "Write": 36.65959999999997,
+        "Flush including durable flush": 134.2963,
+        "Temporary finalization and conflict recheck": 46.954699999999995,
+        "Report construction": 0.0017
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 12.7822,
+      "TransferMs": 362.9269,
+      "MiBPerSecond": 176.34405165337702,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0511,
+        "Metadata stamps": 0.4636,
+        "Conflict resolution": 0.5062000000000001,
+        "Entry metadata and conflicts": 6.781700000000001,
+        "Plan total": 12.7355
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 19.969199999999997,
+        "Delay to first copy": 1.6873,
+        "Read": 27.0471,
+        "Write": 38.074600000000025,
+        "Flush including durable flush": 223.02329999999998,
+        "Temporary finalization and conflict recheck": 52.0552,
+        "Report construction": 0.0012
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 18.3764,
+      "TransferMs": 267.295,
+      "MiBPerSecond": 239.4358293271479,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 14.9301,
+      "TransferMs": 271.1294,
+      "MiBPerSecond": 236.0496500932765,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 11.2282,
+      "TransferMs": 245.8089,
+      "MiBPerSecond": 260.36486067021985,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0232,
+        "Metadata stamps": 0.4055,
+        "Conflict resolution": 0.36379999999999996,
+        "Entry metadata and conflicts": 6.884500000000001,
+        "Plan total": 11.1779
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 18.2763,
+        "Delay to first copy": 1.5229,
+        "Read": 31.11799999999999,
+        "Write": 44.34939999999999,
+        "Flush including durable flush": 111.4192,
+        "Temporary finalization and conflict recheck": 38.5569,
+        "Report construction": 0.0012
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 8,
+      "Milliseconds": 26.277
+    }
+  ],
+  "EarlierPairedFinalDatasetRun": [
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 501.1701,
+      "TransferMs": 7784.5177,
+      "MiBPerSecond": 0.01568116577087364,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 673.3232,
+      "TransferMs": 6473.6737,
+      "MiBPerSecond": 0.018856420350627186,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 5.5517,
+        "Metadata stamps": 23.604300000000027,
+        "Conflict resolution": 41.530199999999994,
+        "Entry metadata and conflicts": 586.0103000000008,
+        "Plan total": 665.8909
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 641.2478999999996,
+        "Delay to first copy": 4.3063,
+        "Read": 71.3415,
+        "Write": 6.87939999999999,
+        "Flush including durable flush": 2457.860199999999,
+        "Temporary finalization and conflict recheck": 2788.8781,
+        "Report construction": 0.063
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 392.2454,
+      "TransferMs": 6064.238,
+      "MiBPerSecond": 0.020129538533942764,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 1.3078,
+        "Metadata stamps": 12.9705,
+        "Conflict resolution": 25.405400000000014,
+        "Entry metadata and conflicts": 352.9308,
+        "Plan total": 392.1168
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 576.6341000000001,
+        "Delay to first copy": 0.8593,
+        "Read": 67.13919999999997,
+        "Write": 5.913299999999997,
+        "Flush including durable flush": 2371.6351999999997,
+        "Temporary finalization and conflict recheck": 2599.635000000001,
+        "Report construction": 0.0018
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 584.9591,
+      "TransferMs": 5997.0137,
+      "MiBPerSecond": 0.020355183197263663,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 511.3243,
+      "TransferMs": 6128.1984,
+      "MiBPerSecond": 0.01991944524837838,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 500,
+      "Bytes": 128000,
+      "PlanningMs": 462.4934,
+      "TransferMs": 4364.1364,
+      "MiBPerSecond": 0.02797124134341905,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 2.6866,
+        "Metadata stamps": 15.82929999999999,
+        "Conflict resolution": 25.994899999999994,
+        "Entry metadata and conflicts": 414.6363999999999,
+        "Plan total": 462.4129
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 490.6103999999999,
+        "Delay to first copy": 0.9307,
+        "Read": 61.05740000000009,
+        "Write": 5.186700000000002,
+        "Flush including durable flush": 2295.4860999999974,
+        "Temporary finalization and conflict recheck": 1153.5657999999987,
+        "Report construction": 0.0017
+      }
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 500,
+      "Milliseconds": 304.3255
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 500,
+      "Milliseconds": 255.8722,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "small",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 500,
+      "Milliseconds": 175.6521,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 4.7482,
+      "TransferMs": 354.5604,
+      "MiBPerSecond": 361.01042304780793,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.3553,
+      "TransferMs": 283.7976,
+      "MiBPerSecond": 451.02566054117443,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0212,
+        "Metadata stamps": 0.0465,
+        "Conflict resolution": 0.0752,
+        "Entry metadata and conflicts": 1.3171,
+        "Plan total": 2.3087
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 1.7760000000000002,
+        "Delay to first copy": 0.5594,
+        "Read": 37.80679999999998,
+        "Write": 55.07929999999993,
+        "Flush including durable flush": 183.74380000000002,
+        "Temporary finalization and conflict recheck": 4.6411999999999995,
+        "Report construction": 0.0035
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.8142,
+      "TransferMs": 298.4772,
+      "MiBPerSecond": 428.84347615161226,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0187,
+        "Metadata stamps": 0.1572,
+        "Conflict resolution": 0.0943,
+        "Entry metadata and conflicts": 1.4177,
+        "Plan total": 2.7699
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 1.1242999999999999,
+        "Delay to first copy": 0.5814,
+        "Read": 37.73189999999999,
+        "Write": 53.838499999999996,
+        "Flush including durable flush": 201.72449999999998,
+        "Temporary finalization and conflict recheck": 2.6994,
+        "Report construction": 0.0016
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.8008,
+      "TransferMs": 290.7418,
+      "MiBPerSecond": 440.2531730903503,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 3.7981,
+      "TransferMs": 292.3478,
+      "MiBPerSecond": 437.8346613177866,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 2,
+      "Bytes": 134217728,
+      "PlanningMs": 2.4305,
+      "TransferMs": 254.3054,
+      "MiBPerSecond": 503.3318207163513,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0144,
+        "Metadata stamps": 0.0475,
+        "Conflict resolution": 0.08049999999999999,
+        "Entry metadata and conflicts": 1.2578,
+        "Plan total": 2.3794
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 2.1107,
+        "Delay to first copy": 1.0597,
+        "Read": 38.670399999999944,
+        "Write": 55.518100000000075,
+        "Flush including durable flush": 151.8623,
+        "Temporary finalization and conflict recheck": 5.281499999999999,
+        "Report construction": 0.0018
+      }
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 2,
+      "Milliseconds": 35.3678
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 2,
+      "Milliseconds": 42.3447,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "large",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 2,
+      "Milliseconds": 23.5773,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 25.4353,
+      "TransferMs": 300.1503,
+      "MiBPerSecond": 33.316641695843714,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 24.1907,
+      "TransferMs": 189.5983,
+      "MiBPerSecond": 52.743088941198316,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0971,
+        "Metadata stamps": 0.5514,
+        "Conflict resolution": 0.9178999999999998,
+        "Entry metadata and conflicts": 20.0953,
+        "Plan total": 24.1258
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 25.456999999999997,
+        "Delay to first copy": 1.3233,
+        "Read": 5.6380000000000035,
+        "Write": 11.603399999999999,
+        "Flush including durable flush": 83.2988,
+        "Temporary finalization and conflict recheck": 48.28540000000001,
+        "Report construction": 0.0018
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 21.6381,
+      "TransferMs": 188.2194,
+      "MiBPerSecond": 53.12948612098434,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0644,
+        "Metadata stamps": 0.5428000000000001,
+        "Conflict resolution": 1.1223999999999998,
+        "Entry metadata and conflicts": 18.5388,
+        "Plan total": 21.4994
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 21.1191,
+        "Delay to first copy": 1.3109,
+        "Read": 5.9959999999999996,
+        "Write": 11.8413,
+        "Flush including durable flush": 90.82000000000001,
+        "Temporary finalization and conflict recheck": 41.86709999999999,
+        "Report construction": 0.0016
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 29.4375,
+      "TransferMs": 337.663,
+      "MiBPerSecond": 29.61532652378259,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 42.1544,
+      "TransferMs": 259.8195,
+      "MiBPerSecond": 38.48825819463128,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 20,
+      "Bytes": 10485760,
+      "PlanningMs": 21.5456,
+      "TransferMs": 158.958,
+      "MiBPerSecond": 62.90969941745619,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0811,
+        "Metadata stamps": 0.5710999999999999,
+        "Conflict resolution": 1.0561000000000003,
+        "Entry metadata and conflicts": 19.067200000000003,
+        "Plan total": 21.5003
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 18.1541,
+        "Delay to first copy": 0.6158,
+        "Read": 4.2824,
+        "Write": 10.073800000000002,
+        "Flush including durable flush": 74.9773,
+        "Temporary finalization and conflict recheck": 36.1647,
+        "Report construction": 0.0016
+      }
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 20,
+      "Milliseconds": 20.3422
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 20,
+      "Milliseconds": 15.0894,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "images",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 20,
+      "Milliseconds": 8.7929,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 23.5683,
+      "TransferMs": 249.6952,
+      "MiBPerSecond": 256.3124961953614,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 0,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 6.2088,
+      "TransferMs": 221.251,
+      "MiBPerSecond": 289.2642293142178,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0243,
+        "Metadata stamps": 0.189,
+        "Conflict resolution": 0.3709,
+        "Entry metadata and conflicts": 5.041600000000001,
+        "Plan total": 6.1653
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 12.168199999999997,
+        "Delay to first copy": 0.5548,
+        "Read": 24.24499999999999,
+        "Write": 38.51169999999999,
+        "Flush including durable flush": 121.68339999999999,
+        "Temporary finalization and conflict recheck": 17.410600000000002,
+        "Report construction": 0.0013
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 7.4202,
+      "TransferMs": 220.7533,
+      "MiBPerSecond": 289.91639083085056,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0303,
+        "Metadata stamps": 0.1887,
+        "Conflict resolution": 0.2915,
+        "Entry metadata and conflicts": 5.9891000000000005,
+        "Plan total": 7.359
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 9.4387,
+        "Delay to first copy": 1.478,
+        "Read": 23.527200000000015,
+        "Write": 38.24999999999999,
+        "Flush including durable flush": 121.68769999999999,
+        "Temporary finalization and conflict recheck": 23.730000000000004,
+        "Report construction": 0.0025
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 1,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 13.5004,
+      "TransferMs": 221.6648,
+      "MiBPerSecond": 288.7242358732645,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "previous preview",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 10.526,
+      "TransferMs": 229.885,
+      "MiBPerSecond": 278.40006960001745,
+      "IntegrityPassed": true,
+      "PlanningStages": null,
+      "ExecutionStages": null
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "corrected",
+      "Iteration": 2,
+      "Cache": "warm; generation/readback, no cache eviction",
+      "Files": 8,
+      "Bytes": 67108864,
+      "PlanningMs": 11.7239,
+      "TransferMs": 191.9091,
+      "MiBPerSecond": 333.49122058307813,
+      "IntegrityPassed": true,
+      "PlanningStages": {
+        "Selection normalization": 0.0276,
+        "Metadata stamps": 0.30060000000000003,
+        "Conflict resolution": 0.5906,
+        "Entry metadata and conflicts": 9.5523,
+        "Plan total": 11.6834
+      },
+      "ExecutionStages": {
+        "Target validation metadata": 7.5403,
+        "Delay to first copy": 0.5804,
+        "Read": 21.590700000000002,
+        "Write": 33.917100000000005,
+        "Flush including durable flush": 104.49180000000001,
+        "Temporary finalization and conflict recheck": 17.5156,
+        "Report construction": 0.001
+      }
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "File.Copy sequential; no planner, durable flush, progress or mid-file cancellation",
+      "Files": 8,
+      "Milliseconds": 22.7171
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "Windows CopyFileEx sequential control; no planner/durable flush/transactional publication",
+      "Files": 8,
+      "Milliseconds": 21.8323,
+      "IntegrityPassed": true
+    },
+    {
+      "Dataset": "design",
+      "Strategy": "File.Copy parallel=2 control; no planner/durable flush/transactional publication",
+      "Files": 8,
+      "Milliseconds": 16.1888,
+      "IntegrityPassed": true
+    }
+  ],
+  "BaselineInfrastructureSha256": "1A92D8AAEDD9D6DE4DE73D677B23FC6ADB5B0FA56F9E4E09C2A7F706488EBC06"
+}

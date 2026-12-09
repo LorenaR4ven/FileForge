@@ -45,9 +45,13 @@ public static class TermInput
         if (options.RegexTimeout <= TimeSpan.Zero || options.RegexTimeout > TimeSpan.FromSeconds(10))
             return "Regex timeout must be greater than zero and at most 10 seconds.";
         if (options.ProgressInterval < TimeSpan.Zero) return "Progress interval cannot be negative.";
+        if (options.ExcludePatternMode is not (MatchMode.Contains or MatchMode.Wildcard or MatchMode.Regex)) return "Invalid negative pattern mode.";
+        if (options.NameExcludes is null || options.ExcludePatterns is null || options.NameContains is null) return "Name filters cannot be null.";
+        if (options.ExcludedExtensions is null || options.ExcludedExtensions.Any(x => string.IsNullOrWhiteSpace(x) || x.Trim().TrimStart('.').IndexOfAny(['*', '?', '/', '\\', ':']) >= 0 || x.Trim().TrimStart('.').Length == 0)) return "Invalid excluded extensions.";
         if (options.Extensions is null || options.Extensions.Any(x => string.IsNullOrWhiteSpace(x) ||
             x.Trim().TrimStart('.').IndexOfAny(['*', '?', '/', '\\', ':']) >= 0 || x.Trim().TrimStart('.').Length == 0))
             return "Extensions must be nonempty suffixes, for example .png or ai; wildcards and paths are not accepted.";
+        try { _ = new NameFilter(options); } catch (ArgumentException ex) { return "Invalid negative pattern: " + ex.Message; }
         return null;
     }
 }

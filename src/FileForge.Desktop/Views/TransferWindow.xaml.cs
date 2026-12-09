@@ -9,7 +9,24 @@ namespace FileForge.Desktop.Views;
 public partial class TransferWindow : Window
 {
     private TransferViewModel Model => (TransferViewModel)DataContext;
-    public TransferWindow() { InitializeComponent(); FileForge.Desktop.Services.WindowsWindowStyle.UseDarkCaption(this); }
+    private bool? compact;
+    public TransferWindow()
+    {
+        InitializeComponent();FileForge.Desktop.Services.WindowsWindowStyle.UseDarkCaption(this);
+        DataContextChanged+=(_,args)=>
+        {
+            if(args.OldValue is TransferViewModel previous)previous.PropertyChanged-=ModeChanged;
+            if(args.NewValue is TransferViewModel next){next.PropertyChanged+=ModeChanged;compact=null;ApplyMode();}
+        };
+        Closed+=(_,_)=>{if(DataContext is TransferViewModel model)model.PropertyChanged-=ModeChanged;};
+    }
+    private void ModeChanged(object? sender,PropertyChangedEventArgs args){if(args.PropertyName==nameof(TransferViewModel.ShowDetails))ApplyMode();}
+    private void ApplyMode()
+    {
+        var desired=!Model.ShowDetails;if(compact==desired)return;compact=desired;
+        // Update native minimum first; simultaneous bindings can coerce the height against the previous minimum.
+        MinHeight=Model.PreferredMinimumHeight;Height=Model.PreferredWindowHeight;
+    }
     private void Browse(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFolderDialog { Title = "Choose copy destination", Multiselect = false };

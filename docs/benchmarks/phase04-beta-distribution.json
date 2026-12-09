@@ -1,0 +1,101 @@
+{
+  "Release": "0.4.0-preview.2",
+  "UpdateVersion": "0.4.0.2",
+  "Date": "2026-11-30",
+  "Build": {
+    "Configuration": "Release",
+    "Projects": 8,
+    "Warnings": 0,
+    "Errors": 0
+  },
+  "Tests": {
+    "Passed": 290,
+    "Failed": 0,
+    "Skipped": 1,
+    "UnitPassed": 64,
+    "IntegrationPassed": 122,
+    "DesktopPassed": 104,
+    "SkipReason": "Directory symlink creation unavailable without privilege/developer mode",
+    "FullSuite": "artifacts/beta/release-tests",
+    "FinalDesktop": "artifacts/beta/distribution-desktop",
+    "AffectedIntegrationRerun": "artifacts/beta/distribution-integration",
+    "AffectedIntegrationPassed": 43,
+    "CountsNotAddedAgain": true
+  },
+  "Publication": {
+    "Version": "0.4.0.2",
+    "Runtime": "win-x64",
+    "SelfContained": true,
+    "Trimmed": false,
+    "SingleFile": false,
+    "PortableDirectory": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.2\\win-x64\\portable",
+    "Files": 410,
+    "UncompressedBytes": 147194573.0,
+    "Zip": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.2\\win-x64\\FileForge-0.4.0-preview.2-win-x64-portable.zip",
+    "ZipBytes": 65502520,
+    "ZipSha256": "11F62C279ECA5987DC13BD6140FB59F3AB217773C351DB68271DAA47B59AD866"
+  },
+  "Installer": {
+    "Version": "0.4.0.2",
+    "Installer": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.2\\win-x64\\FileForge-0.4.0-preview.2-win-x64-setup.exe",
+    "InstallerBytes": 127414864,
+    "InstallerSha256": "D7EB51B92E4A1B8528B12DE7267452A681C733E9F945534438432E11E5AE9995",
+    "Compiler": "NSIS 3.13",
+    "Compression": "zlib",
+    "RequestExecutionLevel": "user",
+    "Signed": false
+  },
+  "Verification": {
+    "Version": "0.4.0.2",
+    "PayloadHashesVerified": 409,
+    "InstallerLevel": "asInvoker (RequestExecutionLevel user)",
+    "InstallerSigned": false,
+    "PortableWindowCreated": true,
+    "LocalCoreClr": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.2\\win-x64\\portable\\coreclr.dll",
+    "DotnetRootSetToMissingFolder": true,
+    "SourceUnicodeAndSpaces": true,
+    "SourcePreserved": true,
+    "ExitCode": 0,
+    "RealInstallationExecuted": false,
+    "RealRegistryWrites": false
+  },
+  "Ui": [
+    {
+      "Results": 100,
+      "GroupedRows": 200,
+      "GroupedContainers": 16,
+      "ListContainers": 16,
+      "GroupedLoadMilliseconds": 185.2338,
+      "ListSwitchMilliseconds": 64.5999,
+      "DpiScale": 1.25
+    },
+    {
+      "Results": 1000,
+      "GroupedRows": 1100,
+      "GroupedContainers": 15,
+      "ListContainers": 15,
+      "GroupedLoadMilliseconds": 326.6486,
+      "ListSwitchMilliseconds": 31.5744,
+      "DpiScale": 1.25
+    },
+    {
+      "Results": 10000,
+      "GroupedRows": 10100,
+      "GroupedContainers": 15,
+      "ListContainers": 15,
+      "GroupedLoadMilliseconds": 628.2064,
+      "ListSwitchMilliseconds": 95.0695,
+      "DpiScale": 1.25
+    }
+  ],
+  "TransferUi": {
+    "RealFilesCopied": 100,
+    "DispatcherHeartbeats": 82,
+    "PreviewRows": 10000,
+    "RealizedPreviewRows": 6,
+    "DetailedPreviewMs": 184.2192,
+    "CompactPreparationMs": 44.8047,
+    "DpiScale": 1.25
+  },
+  "OriginalSvgSha256": "F8BF404F78755357DA951FB876FADAA928D8AE0A6F4BA1F549C747EC54CE0841"
+}

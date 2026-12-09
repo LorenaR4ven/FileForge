@@ -1,0 +1,53 @@
+{
+  "Release": "0.4.0-preview.3",
+  "Date": "2026-12-01",
+  "Build": {
+    "Projects": 8,
+    "Warnings": 0,
+    "Errors": 0
+  },
+  "Tests": {
+    "DesktopPassed": 109,
+    "CoreUnitPassed": 64,
+    "Failed": 0,
+    "Skipped": 0,
+    "FullIntegrationRerun": false
+  },
+  "Publication": {
+    "Version": "0.4.0.3",
+    "Runtime": "win-x64",
+    "SelfContained": true,
+    "Trimmed": false,
+    "SingleFile": false,
+    "PortableDirectory": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.3\\win-x64\\portable",
+    "Files": 410,
+    "UncompressedBytes": 147199181.0,
+    "Zip": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.3\\win-x64\\FileForge-0.4.0-preview.3-win-x64-portable.zip",
+    "ZipBytes": 65504232,
+    "ZipSha256": "C51FBE2BBE3ACCF27E77C79BBAB3EF10F5B26D14C2A7704C3F7028163241D7AF"
+  },
+  "Installer": {
+    "Version": "0.4.0.3",
+    "Installer": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.3\\win-x64\\FileForge-0.4.0-preview.3-win-x64-setup.exe",
+    "InstallerBytes": 127416460,
+    "InstallerSha256": "A22BAE3F193E6563AC2B3F9A4B4720747CDB4730976C1D8DC95BCB8DD809F1DD",
+    "Compiler": "NSIS 3.13",
+    "Compression": "zlib",
+    "RequestExecutionLevel": "user",
+    "Signed": false
+  },
+  "Verification": {
+    "Version": "0.4.0.3",
+    "PayloadHashesVerified": 409,
+    "InstallerLevel": "asInvoker (RequestExecutionLevel user)",
+    "InstallerSigned": false,
+    "PortableWindowCreated": true,
+    "LocalCoreClr": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v0.4.0-preview.3\\win-x64\\portable\\coreclr.dll",
+    "DotnetRootSetToMissingFolder": true,
+    "SourceUnicodeAndSpaces": true,
+    "SourcePreserved": true,
+    "ExitCode": 0,
+    "RealInstallationExecuted": false,
+    "RealRegistryWrites": false
+  }
+}

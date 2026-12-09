@@ -5,6 +5,8 @@ using System.Text.Json;
 using FileForge.Core.Models;
 using FileForge.Infrastructure.Search;
 
+if (args.Length > 0 && args[0] == "transfer-beta") return await TransferBetaBenchmark.Run(args);
+
 var scenarios = new Dictionary<string, (int Files, int Terms)>(StringComparer.OrdinalIgnoreCase)
 {
     ["small"] = (1_000, 10), ["daily"] = (10_000, 100),

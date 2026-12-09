@@ -1,14 +1,16 @@
 # Roadmap
 
+Current release: **v1.0.0 stable**, authorized on 2026-12-09. The user accepted the existing application and Phase 06, and removed Phase 05 from scope. Earlier dated sections below are historical evidence; their no-publication restrictions were superseded by this explicit release authorization. Unexecuted technical checks remain documented limitations, not claimed passes.
+
 | Phase | Version | Scope | Status |
 |---|---|---|---|
 | 00 | foundation | Environment, solution, development rules and documentation | Complete |
 | 01 | v0.1.0 | Independent, read-only search engine | Complete; disclosed platform validation remains |
 | 02 | v0.2.0 | WPF desktop interface and MVVM | Complete; interface/branding approved; technical/environmental validation tracked below |
 | 03 | v0.3.0 | Copy operations | Complete; user practical/visual approval received; provider validation pending |
-| 04 | v0.4.0 | Explorer integration | Not started |
-| 05 | v0.5.0 | Productivity | Not started |
-| 06 | v1.0.0 | Stable release, packaging and release validation | Not started |
+| 04 | included in v1.0.0 | Classic Explorer integration, distribution and beta corrections | Accepted within stable scope on 2026-12-09; known environmental limitations retained |
+| 05 | removed | Optional productivity features | Removed from scope by user decision on 2026-12-09; not implemented |
+| 06 | v1.0.0 | Stable release, packaging and release validation | Complete by user acceptance on 2026-12-09; release checks recorded separately |
 
 Phase 00 requires environment inspection, a buildable solution and consistent foundational documents. Phase 01 requires single/bulk search, one traversal per operation, all matching modes documented, separated reports, progress/cancellation/incremental results, passing available tests, benchmark tooling and explicit limitations. The final measured evidence is kept in docs/VALIDATION.md and docs/BENCHMARKS.md.
 
@@ -99,3 +101,62 @@ Authorized by the supplied Phase 03 specification after the approved v0.2.0 base
 Source data and last-write time checks are not a filesystem snapshot. Destination ACL/owner, attributes, alternate streams, directory timestamps and other backup metadata are not explicitly cloned. Blocked native calls can delay cancellation; unknown crash leftovers are not automatically removed. Existing destination files remain until a completed temporary is ready; no provider-wide atomicity claim is made. Created directories and completed copies/replacements remain after cancellation. All inherited environmental/performance limitations above remain open unless specific passing evidence supersedes them.
 
 See docs/TRANSFERS.md and docs/PHASE03_VALIDATION.md. Subsequent administrative closure records the user approval, commit and local tag v0.3.0. No push was authorized. Phase 04 proceeds only under the separately supplied specification.
+
+## Phase 04 — v0.4.0 preview, pending practical acceptance
+
+- [x] Phase 03 user approval recorded; local commit 0a1cbd7 and annotated tag v0.3.0 created without push. Inherited validation limitations are unchanged.
+- [x] Strict --source startup, existing location prefill/input focus, worker validation, editable source and no automatic search; unknown arguments are messages, not executable commands.
+- [x] Two optional classic Explorer verbs (selected directory/background), per-user exclusive HKCU keys, correct quoted %1/%V handling, official icon and independent processes. No modern menu/COM DLL, wildcard file association, HKLM change or Explorer restart.
+- [x] Per-user NSIS wizard, local/existing installation detection, retained options, Start Menu/desktop shortcuts, installed-app metadata, update/reinstall and ownership-aware uninstall through a real self-contained setup helper.
+- [x] SHA-256 payload/ownership validation, safe dedicated roots, modified/unowned resource preservation, backup/rollback attempts and explicit failure reporting. No recursive custom-directory removal or forced process termination.
+- [x] Windows x64 self-contained portable ZIP and NSIS installer generated with reproducible scripts. Official branding/source fidelity retained. Installer is unsigned and requests user/asInvoker.
+- [x] Final Release build: eight projects, zero warnings/errors. Complete suite: 245 passed, zero failed, one unchanged symlink skip; all 203 baseline cases retained plus 42 added.
+- [x] All 409 payload hashes verified; real portable startup with a missing DOTNET_ROOT loaded portable/coreclr.dll, preserved the synthetic Unicode source and exited 0. Actual Windows command splitting and native WPF focus passed. A temporary-only NSIS shortcut fixture passed without touching profile shortcuts or app Registry.
+- [ ] Actual per-user installation/upgrade/reinstall/uninstall, Start Menu/desktop launching, both real Explorer menu contexts, explicit search/copy from Explorer and installed-app metadata removal. These require explicit real-environment authorization or an isolated Windows environment; no such product install/uninstall was performed.
+- [ ] User practical/visual approval of v0.4.0; definitive tag withheld. Signed distribution/SmartScreen and clean-machine/organizational policy behavior remain unvalidated.
+- [ ] Live UNC/removable/cloud/redirection/long-path/ACL/quota/disk-full/power-loss and wider accessibility/DPI matrices. Google Drive Desktop/OneDrive/virtualized search/copy validation remains a separate mandatory production prerequisite.
+
+Final artifact sizes: installer 127,385,084 bytes (121.48 MiB); portable ZIP 65,484,919 bytes (62.45 MiB); portable tree 147,153,593 bytes (140.34 MiB). Details, hashes and provenance: docs/INSTALLATION.md, docs/PHASE04_VALIDATION.md and docs/benchmarks/phase04-distribution.json. No remote publication or Phase 05 implementation is included.
+
+## Phase 04 beta corrections — 0.4.0-preview.2, practical acceptance pending
+
+- [x] Actual repository confirmed outside OneDrive; original uncommitted Phase 04 work preserved. No commit/tag/push or Phase 05 initiated.
+- [x] Existing HKCU selected/background commands and installed executable inspected read-only; both are present. Background-specific selection metadata and obsolete-value migration corrected; native quote/Unicode tests retained. Actual installed Explorer behavior is not certified.
+- [x] Reference-format/parenthesis cases, strict vs opt-in description-code extraction, independent negative filters, explicit exclusion diagnostics and visible-only copy defaults implemented.
+- [x] Metadata-only classification distinguishes recognized cloud tags from redirects. Plain offline/recall sources may be read by explicit transfer; links/unknown redirects remain blocked. Historical v0.3.0 blanket restriction above is superseded for these recognized cases.
+- [x] Optional visible-row thumbnails with bounded cache/concurrency and cancellation; virtualized/unknown storage remains cache-only. Actual Google Drive reports Fixed/FAT32, without reparse on sampled directories; that is not evidence of local file content availability.
+- [x] Controlled alternating previous-binary/current measurements on the same local synthetic datasets; integrity checks, detailed timings, progress throttling, pooled buffer, fewer repeated path checks and compact preview implemented. Durable flush retained.
+- [ ] Practical search completeness against the user's expected file list; current reference fixtures do not prove every real product variation is recovered.
+- [ ] **Mandatory before production: Google Drive Desktop/OneDrive/virtualized directories** — recursive metadata completeness, provider tags, offline/unavailable transitions, local vs on-demand state, authorized hydration/read/copy, destination publication/replacement behavior and cached-thumbnail availability. No real corporate content read/copy or corporate write was performed.
+- [ ] Small-file throughput remains materially slower than basic File.Copy/CopyFileEx controls. Cold-cache, Explorer/IFileOperation, network/cloud and controlled equivalent-safety parallel measurements remain pending; no broad speed-up claim is authorized.
+- [ ] Actual preview.2 installation/upgrade/reinstall/uninstall, preservation of real options/shortcuts/unknown files and background-menu behavior in both Windows classic contexts. Setup was generated, not installed; practical update requires separate authorization.
+- [ ] All inherited ACL, quota/disk-full, disconnected UNC/SMB/removable media, long paths, case-sensitive NTFS, provider/power-loss, clean-machine unsigned/SmartScreen policy, wider DPI/accessibility and full interactive-state matrix remain open.
+- [ ] User approval of preview.2; definitive v0.4.0 tag and Phase 05 withheld. Read docs/PHASE04_BETA_VALIDATION.md for current build/tests/artifact evidence and reproducible validation steps.
+
+Final beta evidence: Release eight projects / zero warnings/errors; 290 passed, zero failed, one symlink-privilege skip. Final Desktop/affected-integration reruns passed without duplicate counting. Portable and NSIS preview.2 packages generated; 409 payload hashes, native self-contained startup, source preservation and asInvoker verified. No installer execution or real Registry writes occurred. See docs/PHASE04_BETA_VALIDATION.md and docs/benchmarks/phase04-beta-distribution.json. Practical acceptance remains open.
+
+## Extension filter clarification — preview.3 (2026-12-01)
+
+- [x] Fixed search/ignore sections, visible chips, accordion category editing and explicit conflict warning/resolution implemented in both search and result filters.
+- [x] Reported PNG/JPG overlap covered; resolving it preserves unrelated PSD exclusion, original results and shared selection without rescanning.
+- [x] Release build: eight projects, zero warnings/errors. Complete Desktop suite: 109 passed, zero failed/skipped; Core unit suite: 64 passed, zero failed/skipped. Five new Desktop cases; native WPF conflict action, fixed labels, accordion, bindings and existing virtualization/copy smoke passed.
+- [x] User practical approval of the preview.3 extension-filter interface received on 2026-12-09. The user confirmed testing and approving the latest filter version.
+- [ ] All inherited Drive/provider, installed Explorer/update/uninstall, performance, signing, accessibility/DPI and production validations remain pending; this approval does not certify those environments.
+
+Review renders: artifacts/extension-ux/extension-conflict.png and extension-resolved.png. Current-run scope is documented in docs/EXTENSION_FILTER_UX.md; no new transfer benchmark or full Integration suite rerun was needed for this Desktop-only logic change.
+
+Preview.3 portable/NSIS artifacts are available locally. All 409 payload hashes and self-contained native startup passed; synthetic source preserved, exit 0. No installer execution, real Registry writes, remote publication or definitive tag. Evidence: docs/benchmarks/phase04-extension-ux.json.
+
+Approval scope (2026-12-09): preview.3 extension-filter UX is accepted. Phase 04 remains open for its documented general validations; no new build/test run, code change, release/tag, commit, push or Phase 05 was authorized or performed for this administrative record.
+
+## Stable closure — 2026-12-09
+
+The user removed Phase 05 as unnecessary and accepted Phase 06, explicitly authorizing the current application as v1.0.0 stable on GitHub. This administrative scope decision supersedes historical no-publication restrictions; it does not claim pending environmental tests passed. No productivity extras were implemented. The approved preview.3 search/copy behavior and branding are preserved.
+
+- [x] Product/About/package version 1.0.0 and numeric Windows PE version 1.0.0.0 prepared; synthetic preview.3 → stable upgrade/uninstall regression preserves personal files.
+- [x] Release solution build: eight projects, zero warnings/errors. Complete suite: 296 passed, zero failed, one unchanged symlink-privilege skip.
+- [x] Self-contained portable ZIP and NSIS installer generated. All 409 payload hashes, local-runtime startup with missing DOTNET_ROOT, synthetic source preservation, normal exit and user/asInvoker metadata passed. No actual installer execution or real Registry writes.
+- [x] Source candidates reviewed for ignored caches/build/private files and credential patterns. Binary downloads are release assets; source Git remains free of generated packages.
+- [x] README/download instructions, changelog, project scope and release notes updated; Phase 05 removed and Phase 06 accepted complete.
+
+Known provider/search completeness, remote/cold-cache throughput, installed Explorer/lifecycle, ACL/quota/UNC/long-path/power-loss, signing and wider accessibility/DPI limitations remain open as documented limitations of the accepted release scope. They are not silently converted to passing checks. Current evidence: docs/RELEASE_1.0.0.md and docs/benchmarks/release-1.0.0.json.

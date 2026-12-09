@@ -24,6 +24,15 @@ public sealed class TransferViewModel : ObservableObject, IDisposable
     private readonly ConflictResolver resolve;
     private CancellationTokenSource? cancellation;
     private string destination = "", message = "Choose a destination, then preview. Preview never creates files or folders.", progressText = "", rowFilter = "All";
+    private bool quickCopy;
+    public bool QuickCopy {get=>quickCopy;set {if(!SetProperty(ref quickCopy,value))return;if(value){Organization=FolderOrganization.SingleFolder;Policy=ConflictPolicy.Skip;}OnPropertyChanged(nameof(AdvancedCopy));OnPropertyChanged(nameof(PreviewLabel));Invalidate();}}
+    public bool AdvancedCopy=>!QuickCopy;
+    public bool ShowDetails=>!QuickCopy||HasReport||allRows.Count>0;
+    public string DetailsRowHeight=>ShowDetails?"*":"0";
+    public double PreferredMinimumHeight=>ShowDetails?600:420;
+    public double PreferredWindowHeight=>ShowDetails?740:500;
+    private void NotifyDetails(){OnPropertyChanged(nameof(PreferredMinimumHeight));OnPropertyChanged(nameof(PreferredWindowHeight));OnPropertyChanged(nameof(DetailsRowHeight));OnPropertyChanged(nameof(ShowDetails));}
+    public string PreviewLabel=>QuickCopy?"Prepare quick copy":"Preview operation";
     private bool visibleOnly, isBusy, cancelling;
     private FolderOrganization organization;
     private ConflictPolicy policy;
@@ -35,6 +44,7 @@ public sealed class TransferViewModel : ObservableObject, IDisposable
     public TransferViewModel(ITransferPlanner planner, ITransferExecutor executor, ResultsViewModel selection, string executedSource,
         IEnumerable<string> terms, IResultActions actions, Func<int, bool> confirmReplacement, ConflictResolver resolve)
     {
+        visibleOnly=selection.HasFilters;
         this.planner = planner; this.executor = executor; this.selection = selection; sourceRoot = executedSource;
         orderedTerms = terms.ToArray(); this.actions = actions; this.confirmReplacement = confirmReplacement; this.resolve = resolve;
         PreviewCommand = new(PreviewAsync, () => !IsBusy && !HasReport && selection.HasSelection && Destination.Length > 0);
@@ -78,7 +88,7 @@ public sealed class TransferViewModel : ObservableObject, IDisposable
     public bool CanConfigure => !IsBusy && !HasReport;
     public bool HasReport => Report is not null;
     public TransferPlan? Plan { get => plan; private set { SetProperty(ref plan, value); OnPropertyChanged(nameof(PlanSummary)); OnPropertyChanged(nameof(CopyLabel)); NotifyCommands(); } }
-    public TransferReport? Report { get => report; private set { SetProperty(ref report, value); OnPropertyChanged(nameof(HasReport)); OnPropertyChanged(nameof(PlanSummary)); OnPropertyChanged(nameof(CanConfigure)); OnPropertyChanged(nameof(BusyState)); NotifyCommands(); } }
+    public TransferReport? Report { get => report; private set { SetProperty(ref report, value); OnPropertyChanged(nameof(HasReport)); OnPropertyChanged(nameof(PlanSummary)); OnPropertyChanged(nameof(CanConfigure)); OnPropertyChanged(nameof(BusyState));NotifyDetails(); NotifyCommands(); } }
     public string Message { get => message; private set => SetProperty(ref message, value); }
     public string ProgressText { get => progressText; private set => SetProperty(ref progressText, value); }
     public double ProgressPercent { get => progressPercent; private set => SetProperty(ref progressPercent, value); }
@@ -102,8 +112,8 @@ public sealed class TransferViewModel : ObservableObject, IDisposable
             var snapshot = new TransferRequest(sourceRoot, selection.SelectedResults(VisibleOnly), orderedTerms, Destination, Organization, Policy);
             var result = await planner.PlanAsync(snapshot, cancellation.Token);
             if (version != revision) { Message = "Selection or settings changed during preview. Generate a new preview."; return; }
-            Plan = result; allRows = result.Items.Select(TransferDisplayRow.From).ToArray(); FilterRows();
-            Message = string.Join("\n", result.Warnings) + "\nReview every conflict and warning before Copy files. Completed copies/replacements are retained if cancelled; no rollback.";
+            Plan = result; allRows = QuickCopy?result.Items.Where(x=>x.Action is PlannedAction.Unavailable or PlannedAction.InvalidDestination).Select(TransferDisplayRow.From).ToArray():result.Items.Select(TransferDisplayRow.From).ToArray(); FilterRows();
+            Message = string.Join("\n", result.Warnings) + (QuickCopy?"\nReview counts and warnings. Uncheck Quick Copy to prepare a detailed preview. Original names and Skip are used; Copy files confirms execution.":"\nReview every conflict and warning before Copy files. Completed copies/replacements are retained if cancelled; no rollback.");
         }
         catch (OperationCanceledException) { Message = "Preview cancelled. No destination changes were made."; }
         catch (Exception ex) { Message = "Could not preview: " + ex.Message; }
@@ -155,13 +165,13 @@ public sealed class TransferViewModel : ObservableObject, IDisposable
         if (!HasReport) { allRows = Array.Empty<TransferDisplayRow>(); FilterRows(); Message = "Settings/selection changed. Generate a fresh preview before copying."; }
         NotifyCommands();
     }
-    private void FilterRows() => Rows.ReplaceWith(allRows.Where(x => RowFilter switch
+    private void FilterRows() { Rows.ReplaceWith(allRows.Where(x => RowFilter switch
     {
         "Conflicts" => x.Status is "Conflict" or "Unavailable" or "Invalid destination",
         "Skipped" => x.Status is "Skip" or "Skipped",
         "Failures" => x.Status == "Failed", "Not processed" => x.Status == "NotProcessed",
         "Copied" => x.Status is "Copied" or "Renamed" or "Replaced", _ => true
-    }));
+    }));NotifyDetails(); }
     private void NotifyCommands() { PreviewCommand.NotifyCanExecuteChanged(); ExecuteCommand.NotifyCanExecuteChanged(); CancelCommand.NotifyCanExecuteChanged(); CopyReportCommand.NotifyCanExecuteChanged(); OpenDestinationCommand.NotifyCanExecuteChanged(); }
     private void Shell(Action action) { try { action(); } catch (Exception ex) { Message = "Windows action failed: " + ex.Message; } }
     private static string StatusText(TransferStatus status) => status == TransferStatus.CompletedWithWarnings ? "Completed with warnings" : status.ToString();

@@ -21,7 +21,9 @@ public sealed class MainViewModel : ObservableObject
     private TimeSpan elapsed;
     public SearchConfigurationViewModel Configuration { get; } = new();
     public WorkspaceViewModel Workspace { get; } = new();
-    public string VersionText => "FileForge " + typeof(App).Assembly.GetName().Version?.ToString(3);
+    public string VersionText => "FileForge " + System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(App).Assembly)?.InformationalVersion.Split('+')[0];
+    private bool messageSuccess;
+    public bool MessageSuccess {get=>messageSuccess;private set=>SetProperty(ref messageSuccess,value);}
     public bool HasSearch => ExecutedRequest is not null;
     public string ExecutedDetails { get; private set; } = "No search has been executed.";
     public ResultsViewModel Results { get; }
@@ -48,7 +50,7 @@ public sealed class MainViewModel : ObservableObject
     {
         OperationState.CompletedWithWarnings => "Completed with warnings", OperationState.NoResults => "No results", _ => State.ToString()
     };
-    public string Message { get => message; private set { SetProperty(ref message, value); OnPropertyChanged(nameof(HasMessage)); } }
+    public string Message { get => message; private set { MessageSuccess=false; SetProperty(ref message, value); OnPropertyChanged(nameof(HasMessage)); } }
     public bool HasMessage => Message.Length > 0;
     public string ExecutedDescription { get => executedDescription; private set => SetProperty(ref executedDescription, value); }
     public long Inspected { get => inspected; private set => SetProperty(ref inspected, value); }
@@ -61,7 +63,7 @@ public sealed class MainViewModel : ObservableObject
     public int UniqueFiles => Report?.Summary.UniqueFiles ?? Results.AllResults.Count(x => x.Type == EntryType.File);
     public int UniqueFolders => Report?.Summary.UniqueDirectories ?? Results.AllResults.Count(x => x.Type == EntryType.Directory);
     public int ErrorCount => Report?.Summary.Errors ?? Math.Max(progressErrors, Errors.Count);
-    public bool HasErrors => ErrorCount > 0;
+    public bool HasErrors => ErrorCount > 0 || Report?.FilteredOutCount>0;
     public bool HasUnresolved => UnresolvedTerms > 0;
     public bool HasFolders => UniqueFolders > 0;
     public string CountContext => IsBusy ? "Partial counts · search in progress" : "Search totals · independent of display filters";
@@ -76,7 +78,7 @@ public sealed class MainViewModel : ObservableObject
         runner = new(engine, dispatcher); this.validator = validator;
         Results = new(actions);
         Results.ActionFailed += error => Message = error;
-        Results.ActionSucceeded += info => Message = info;
+        Results.ActionSucceeded += info => { Message=info;MessageSuccess=true; };
         Configuration.Changed += () =>
         {
             if (ExecutedRequest is not null && !IsBusy) ConfigurationChanged = true;
@@ -91,6 +93,20 @@ public sealed class MainViewModel : ObservableObject
         });
     }
 
+    public async Task ApplyStartupAsync(StartupRequest request)
+    {
+        if (request.Error is not null) { Message = request.Error; return; }
+        if (request.Source is null) return;
+        Configuration.SourcePath = request.Source;
+        try
+        {
+            // Provider calls remain off-dispatcher. Startup never scans or changes the folder.
+            var error = await validator.ValidateAsync(request.Source, CancellationToken.None);
+            if (error is not null && Configuration.SourcePath == request.Source && ExecutedRequest is null && !IsBusy) Message = error + " No search was started; choose another location if needed.";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        { if (ExecutedRequest is null && !IsBusy && Configuration.SourcePath == request.Source) Message = "Cannot validate launch source: " + ex.Message + " Choose another location."; }
+    }
     public async Task SearchAsync()
     {
         if (IsBusy) return;
@@ -129,7 +145,7 @@ public sealed class MainViewModel : ObservableObject
             }, cancellation.Token);
             Report = completed;
             Results.Complete(completed);
-            Errors.ReplaceWith(completed.Errors.Select(ErrorItem.From));
+            Errors.ReplaceWith(completed.Errors.Select(ErrorItem.From).Concat(completed.Exclusions.Select(x=>new ErrorItem(x.Path,"Filtered out",x.Reason,"Excluded by search options; source unchanged. Terms: "+string.Join(", ",x.Terms)))));
             Inspected = completed.Summary.InspectedElements; Elapsed = completed.Summary.Duration;
             State = completed.Summary.Status switch
             {

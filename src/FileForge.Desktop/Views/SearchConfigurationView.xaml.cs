@@ -13,6 +13,11 @@ public partial class SearchConfigurationView : UserControl
             if (e.OriginalSource is TextBox textBox) textBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
         };
     }
+    public void FocusSearchInput()
+    {
+        var input = DataContext is ViewModels.SearchConfigurationViewModel { IsBulk: true } ? BulkTermsBox : SingleTermBox;
+        input.Focus(); Keyboard.Focus(input);
+    }
     private void ResizeBulkEditor(object sender, System.Windows.Controls.Primitives.DragDeltaEventArgs e)
     {
         if (Window.GetWindow(this)?.DataContext is ViewModels.MainViewModel main)

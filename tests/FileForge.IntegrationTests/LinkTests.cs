@@ -32,7 +32,8 @@ public sealed class LinkTests
             var engine = new FileSearchEngine(source);
             var report = await engine.SearchAsync(SearchRequest.Single(tree.Root, "*", new()
             { Mode = MatchMode.Wildcard, ResultTypes = ResultTypes.Both }), cancellationToken: cancellation.Token);
-            Assert.Equal(SearchStatus.Completed, report.Summary.Status);
+            Assert.Equal(SearchStatus.CompletedWithErrors, report.Summary.Status);
+            Assert.Contains(report.Errors,x=>x.Code=="Skipped");
             Assert.Equal(1, source.Enumerations);
             Assert.Equal(2, report.Summary.InspectedElements);
             Assert.Equal(1, report.Summary.UniqueDirectories);
@@ -66,7 +67,8 @@ public sealed class LinkTests
             var engine = new FileSearchEngine(source);
             var report = await engine.SearchAsync(SearchRequest.Single(tree.Root, "*", new()
             { Mode = MatchMode.Wildcard, ResultTypes = ResultTypes.Both }), cancellationToken: cancellation.Token);
-            Assert.Equal(SearchStatus.Completed, report.Summary.Status);
+            Assert.Equal(SearchStatus.CompletedWithErrors, report.Summary.Status);
+            Assert.Contains(report.Errors,x=>x.Code=="Skipped");
             Assert.Equal(1, report.Summary.UniqueFiles);
             Assert.Equal(1, report.Summary.UniqueDirectories);
             Assert.Equal(1, source.Enumerations);

@@ -39,7 +39,8 @@ public sealed class TransferViewModelTests
     [Fact] public async Task HiddenSelectionScopeCountsTermsAndPreservesGlobalSelectionAcrossViews()
     {
         var results=Selected(Data.File("a.png","001","002"),Data.File("b.png","002")); results.FilterName="a.png";
-        using var model=Model(results,new()); Assert.Contains("1 selected item",model.HiddenSelectionWarning); Assert.Contains("2 files",model.SelectionSummary);
+        using var model=Model(results,new()); Assert.Contains("1 selected item",model.HiddenSelectionWarning); Assert.Contains("1 files",model.SelectionSummary);
+        model.VisibleOnly=false;Assert.Contains("2 files",model.SelectionSummary);
         model.VisibleOnly=true; Assert.Contains("1 files",model.SelectionSummary); Assert.Contains("2 associated terms",model.SelectionSummary);
         results.IsGrouped=false; Assert.Equal(2,results.SelectedResults().Count); Assert.Single(results.SelectedResults(true));
         model.Destination=@"C:\Destination"; await model.PreviewAsync(); Assert.Single(model.Plan!.Items);

@@ -1,8 +1,26 @@
 # Changelog
 
+## 1.0.0 — stable release (2026-12-09)
+
+- User accepted the existing application as stable, removed Phase 05 productivity extras and considered Phase 06 complete.
+- Consolidates the approved desktop/branding, file-copy engine, Explorer/setup support, beta corrections and fixed-role extension filters from preview.3. No new search/copy behavior.
+- Versions About/packages as 1.0.0; preserves numeric Windows installer metadata and upgrade from preview.3.
+- Publishes source and self-contained Windows x64 installer/portable packages on GitHub. Known unexecuted environmental checks remain documented; acceptance is not a claim of universal provider or production validation.
+
+The dated entries below document development history and their original authorization/validation scope.
+
+## 0.4.0 preview — Explorer integration and distribution — 2026-11-30
+
+- Added strict --source startup with existing location/input focus, nonblocking validation and no automatic search; preserved main UI, search/transfer semantics and official branding.
+- Added optional classic selected-folder/background Shell verbs with quoted arguments and current-user Registry ownership checks; no HKLM, COM shell extension, file associations or Explorer restart.
+- Added self-contained Windows x64 portable publishing and a per-user NSIS installer/uninstaller with official identity, option persistence, shortcuts and installed-app metadata. No publisher/certificate information is invented.
+- Added ownership/hash-based deployment, version/location detection, rollback attempts, modified-resource preservation and nonrecursive cleanup of owned empty directories; no forced app closure or automatic internet updater.
+- Release build: eight projects, zero warnings/errors. Complete suite: 245 passed, zero failed, one unchanged symlink skip; all 203 earlier cases retained. Portable/hash/asInvoker/unsigned checks passed; exact evidence and corrected intermediate failures are in docs/PHASE04_VALIDATION.md.
+- The installer has not been installed/uninstalled in the real user profile; actual Explorer/menu/shortcut/upgrade/uninstall acceptance remains pending. No definitive v0.4.0 tag, remote push or Phase 05 work.
+
 ## 0.3.0 — Phase 03 approved — 2026-11-30
 
-- Recorded the user''s explicit practical/visual approval and local v0.3.0 closure. Pending environmental validations remain open; no remote push is included.
+- Recorded the user's explicit practical/visual approval and local v0.3.0 closure. Pending environmental validations remain open; no remote push is included.
 
 - Added interface-independent transfer planning/execution in existing Core/Infrastructure projects; existing search source/behavior and approved branding remain unchanged.
 - Added real Windows file clipboard references, result-scoped Ctrl+C and on-demand Copy to folder, preserving Copy path and text editing.
@@ -62,3 +80,26 @@
 - Deferred desktop UI, file operations, installer, persistence and Explorer integration according to scope.
 - Completed administrative source review, strengthened ignore rules, corrected benchmark provenance wording and consolidated pending environmental validation/known limits in the roadmap. Google Drive Desktop and virtualized directory compatibility require validation before production use in those environments.
 - Established the initial local Git baseline and v0.1.0 tag without remote publication; no search-engine behavior changed during administrative closure.
+
+## 0.4.0-preview.2 — beta corrections (2026-11-30)
+
+- Shared negative extension/name/parentheses/text/wildcard/Regex filters before search and in existing result projections. Exclusion wins; folders ignore extension/parentheses filters; invalid filters disable copy.
+- Search exclusions retain identifiable paths/reasons/terms and distinguish Filtered out from Not found/Unresolved. Original visual-filter reports and selection identities are retained; hidden selection requires explicit copy opt-in.
+- Optional product-description prefix extraction preserves zeros and tolerates code-letter spacing without changing strict ProductCode.
+- Metadata-only provider classification permits known non-surrogate cloud tags and explicit on-demand reads; unsafe/unknown redirects remain blocked. No real file hydration/copy was performed during investigation.
+- Global progress throttling, pooled transfer buffer, fewer redundant ancestry checks, stage timing and compact Quick Copy using the existing planner/executor; durable flush, exclusive temporary publication, source revalidation, cancellation and conflicts retained.
+- Visible-row asynchronous thumbnails, two decoders, 512-entry reduced-image LRU, recycled-row cancellation and cloud/unknown-volume Shell-cache-only fallback. No proprietary decoder/package added.
+- Separate success styling; contextual include/exclude editors; background verb has no selection model. Upgrade now removes the recognized obsolete background value rather than silently merging it forever.
+- New preview label and numeric update version 0.4.0.2; no definitive tag, installation, push or Phase 05.
+
+## 0.4.0-preview.3 — extension filter clarity (2026-12-01)
+
+- Replaced checkbox-driven include/exclude editing with two fixed, named sections, persistent visible chips and one expanded category editor.
+- Added overlap warning, effective-format summary and explicit removal of conflicting exclusions while preserving unrelated ignored formats.
+- Applied the same presentation before search and to existing results; removed the redundant legacy result checklist. Matching/exclusion precedence and selection/report semantics are unchanged.
+- Added five focused regressions and native interaction/render checks for the reported PNG/JPG conflict. No new dependencies, installed-profile changes, tag, commit, remote publication or Phase 05.
+
+## User acceptance — 2026-12-09
+
+- User confirmed testing and approving the latest preview.3 extension-filter interface. Approval recorded in PROJECT.md, ROADMAP.md and docs/EXTENSION_FILTER_UX.md.
+- Documentation only; no application/package/version change, repeated technical validation, definitive tag, commit, publication or Phase 05. General environmental validation remains pending.

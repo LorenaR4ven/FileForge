@@ -58,7 +58,7 @@ public sealed class FailureTests
         Assert.Equal(0, report.Summary.NotFoundTerms);
         Assert.Equal(1, report.Summary.Errors);
         Assert.Equal(denied, Assert.Single(report.Errors).Path);
-        Assert.Equal("EnumerationFailed", report.Errors[0].Code);
+        Assert.Equal(duringEnumeration ? "EnumerationFailed" : "AccessDenied", report.Errors[0].Code);
     }
 
     [Fact]

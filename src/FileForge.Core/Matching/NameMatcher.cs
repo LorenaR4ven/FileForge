@@ -19,6 +19,18 @@ public sealed class NameMatcher
         this.options = options;
         Term = term;
         pattern = TextNormalizer.Normalize(term, options.NormalizeAccents);
+        if(options.Mode==MatchMode.ProductCode && options.ExtractProductCodePrefix)
+        {
+            // Explicit opt-in: preserve zeroes and optional letter suffix; do not infer codes elsewhere in a description.
+            var prefix=Regex.Match(pattern,@"\A(?<code>[0-9]+(?:\s*[A-Za-z])?)(?=\s*(?:[-–—]|$))",RegexOptions.CultureInvariant,options.RegexTimeout);
+            if(!prefix.Success) throw new ArgumentException("Code prefix requires digits, optional letter, then a dash or end of input.");
+            pattern=Regex.Replace(prefix.Groups["code"].Value,@"\s+","",RegexOptions.CultureInvariant,options.RegexTimeout);
+            var parts=Regex.Match(pattern,@"\A(?<digits>[0-9]+)(?<letter>[A-Za-z]?)\z",RegexOptions.CultureInvariant,options.RegexTimeout);
+            var letter=parts.Groups["letter"].Value;
+            var code=Regex.Escape(parts.Groups["digits"].Value)+(letter.Length>0?@"\s*"+Regex.Escape(letter):@"(?:\s*[A-Za-z])?");
+            var boundary=@"[\s\-_.()\[\]{}+,;]";
+            regex=new Regex(@"(?:\A|"+boundary+")"+code+@"(?=\z|"+boundary+")",RegexOptions.CultureInvariant|(options.CaseSensitive?RegexOptions.None:RegexOptions.IgnoreCase),options.RegexTimeout);
+        }
         comparison = options.CaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
         if (options.Mode is MatchMode.Regex or MatchMode.Wildcard)
         {
@@ -52,6 +64,7 @@ public sealed class NameMatcher
 
     private bool ProductCodeMatches(string name)
     {
+        if(options.ExtractProductCodePrefix)return regex!.IsMatch(name);
         var start = 0;
         while (start <= name.Length - pattern.Length)
         {

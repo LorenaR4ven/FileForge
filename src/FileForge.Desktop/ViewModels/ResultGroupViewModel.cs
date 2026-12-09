@@ -24,6 +24,7 @@ public sealed class ResultGroupViewModel : ObservableObject
     }
     public string Description => Status switch
     {
+        TermStatus.FilteredOut => "Filtered out by search options",
         TermStatus.NotFound => "Not found",
         TermStatus.Unresolved when TotalCount == 0 => "Unresolved",
         _ => $"{TotalCount:N0} {(Items.All(x => x.Type == EntryType.File) ? (TotalCount == 1 ? "file" : "files") : Items.All(x => x.Type == EntryType.Directory) ? (TotalCount == 1 ? "folder" : "folders") : "items")}" +

@@ -24,6 +24,7 @@ public partial class MainWindow : Window
             if (e.NewValue is MainViewModel next) { next.Finished += OnFinished; next.Workspace.PropertyChanged += WorkspaceChanged; next.Results.CopyToFolderRequested += OpenTransfer; ApplySidebarLayout(next); }
         };
     }
+    public void FocusSearchInput() => SearchInputs.FocusSearchInput();
     private void OpenTransfer()
     {
         if (DataContext is not MainViewModel { IsBusy: false, ExecutedRequest: not null } main) return;
@@ -31,6 +32,7 @@ public partial class MainWindow : Window
         var terms = main.Report?.Terms.Select(x => x.Term) ?? FileForge.Core.Validation.TermInput.Prepare(main.ExecutedRequest.Terms, main.ExecutedRequest.Options).Where(x => x.Status == FileForge.Core.Models.InputStatus.Valid).Select(x => x.Value);
         using var model = new TransferViewModel(transfers, transfers, main.Results, main.ExecutedRequest.SourcePath, terms,
             new Services.WindowsResultActions(), dialog.ConfirmReplace, dialog.ResolveAsync);
+        model.QuickCopy=true;
         dialog.DataContext = model; dialog.ShowDialog();
     }
     private void WorkspaceChanged(object? sender, PropertyChangedEventArgs e)

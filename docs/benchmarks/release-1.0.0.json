@@ -1,0 +1,67 @@
+{
+  "Release": "1.0.0",
+  "Date": "2026-12-09",
+  "Scope": {
+    "Phase05": "Removed by user",
+    "Phase06": "Accepted complete by user",
+    "Publication": "Explicitly authorized",
+    "Behavior": "Approved preview.3 preserved"
+  },
+  "Build": {
+    "Configuration": "Release",
+    "Projects": 8,
+    "Warnings": 0,
+    "Errors": 0
+  },
+  "Tests": {
+    "Passed": 296,
+    "Failed": 0,
+    "Skipped": 1,
+    "UnitPassed": 64,
+    "IntegrationPassed": 123,
+    "DesktopPassed": 109,
+    "SkipReason": "Directory symlink creation requires unavailable privilege/developer mode",
+    "FullSuite": true,
+    "Log": "artifacts/stable-1.0.0/tests.log"
+  },
+  "Publication": {
+    "Version": "1.0.0",
+    "Runtime": "win-x64",
+    "SelfContained": true,
+    "Trimmed": false,
+    "SingleFile": false,
+    "PortableDirectory": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v1.0.0\\win-x64\\portable",
+    "Files": 410,
+    "UncompressedBytes": 147197625.0,
+    "Zip": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v1.0.0\\win-x64\\FileForge-1.0.0-win-x64-portable.zip",
+    "ZipBytes": 65503707,
+    "ZipSha256": "B06989482EDD57A6B9BEEE157C28C37EC4F7B32CD9454FA79ABA3210AE6AA459"
+  },
+  "Installer": {
+    "Version": "1.0.0",
+    "Installer": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v1.0.0\\win-x64\\FileForge-1.0.0-win-x64-setup.exe",
+    "InstallerBytes": 127414882,
+    "InstallerSha256": "6C52D8B1C1817553A37CEB09945494CDB8ED26ABE1A5DA35B416606CB5F881F5",
+    "Compiler": "NSIS 3.13",
+    "Compression": "zlib",
+    "RequestExecutionLevel": "user",
+    "Signed": false
+  },
+  "Verification": {
+    "Version": "1.0.0",
+    "PayloadHashesVerified": 409,
+    "InstallerLevel": "asInvoker (RequestExecutionLevel user)",
+    "InstallerSigned": false,
+    "PortableWindowCreated": true,
+    "LocalCoreClr": "C:\\Users\\loreh\\Documents\\Projetos Lorena\\FileForge\\artifacts\\distribution\\v1.0.0\\win-x64\\portable\\coreclr.dll",
+    "DotnetRootSetToMissingFolder": true,
+    "SourceUnicodeAndSpaces": true,
+    "SourcePreserved": true,
+    "ExitCode": 0,
+    "RealInstallationExecuted": false,
+    "RealRegistryWrites": false
+  },
+  "OriginalSvgSha256": "F8BF404F78755357DA951FB876FADAA928D8AE0A6F4BA1F549C747EC54CE0841",
+  "ReleaseUrl": "https://github.com/LorenaR4ven/FileForge/releases/tag/v1.0.0",
+  "Caveat": "User scope approval does not certify the unexecuted environmental matrix; see RELEASE_1.0.0.md"
+}

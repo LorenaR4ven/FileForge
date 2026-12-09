@@ -6,7 +6,7 @@ using FileForge.Core.Models;
 namespace FileForge.Desktop.Models;
 
 public enum OperationState { Ready, Searching, Cancelling, Completed, CompletedWithWarnings, Cancelled, Failed, NoResults }
-public enum OutcomeFilter { All, Found, Missing, MultipleMatches, Unresolved }
+public enum OutcomeFilter { All, Found, Missing, MultipleMatches, Unresolved, FilteredOut }
 public enum EntryFilter { All, Files, Folders }
 public sealed record Choice<T>(T Value, string Label, string Description = "")
 {

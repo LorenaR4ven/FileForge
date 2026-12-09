@@ -58,3 +58,9 @@ The user separately authorized publishing the development source to GitHub after
 ## Phase 03 review
 
 Version 0.3.0 preview adds copying; see [transfer behavior](TRANSFERS.md) and [Phase 03 validation](PHASE03_VALIDATION.md). The complete suite includes synthetic disk scales of 100/1,000/10,000 files and native transfer-window tests. Set FILEFORGE_TRANSFER_METRICS to an ignored local JSON prefix and FILEFORGE_TRANSFER_UI_METRICS to a local JSON path to record a new run. The user must approve practical/visual review before a definitive v0.3.0 tag; no remote push or Phase 04 is authorized.
+
+## Phase 04 packages
+
+Use scripts/Publish-FileForge.ps1, scripts/Build-Installer.ps1 and scripts/Verify-Distribution.ps1 for self-contained Windows x64 artifacts. Tested: SDK 10.0.404, pinned runtime 10.0.15, pinned NSIS 3.13; see INSTALLATION.md for inputs, options, license notices, exact output files and safe regeneration. Packaging intermediates and lockfiles are separate from normal builds. The verification probe opens/closes only a temporary synthetic portable instance and performs no real install/Registry write.
+
+Complete Release tests now include startup/Windows argument parsing, native focus and deployment against synthetic files plus an in-memory Registry backend. Real installation, Explorer menus and uninstall must be explicitly authorized before running against the user profile. Never use an actual personal dataset for deployment tests. No definitive v0.4.0 tag, remote publication or Phase 05 work is authorized.

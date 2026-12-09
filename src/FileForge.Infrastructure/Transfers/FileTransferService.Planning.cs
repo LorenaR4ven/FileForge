@@ -6,6 +6,8 @@ namespace FileForge.Infrastructure.Transfers;
 
 public sealed partial class FileTransferService : ITransferPlanner, ITransferExecutor
 {
+    public IReadOnlyDictionary<string,double> LastPlanningTimings {get;private set;}=new Dictionary<string,double>();
+    public IReadOnlyDictionary<string,double> LastExecutionTimings {get;private set;}=new Dictionary<string,double>();
     private sealed class PlanState { internal int Consumed; }
     private readonly ConditionalWeakTable<TransferPlan, PlanState> issuedPlans = new();
     private static readonly SemaphoreSlim ExecutionGate = new(1, 1);
@@ -17,6 +19,7 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
     }
     private TransferPlan Plan(TransferRequest request, CancellationToken token)
     {
+        var timings=new TransferTimings();var totalStart=timings.Start();
         var rows = new List<TransferItem>(); var warnings = new List<string>();
         var reserved = new Dictionary<string, EntryType>(TransferPaths.Comparer);
         var visited = new HashSet<string>(TransferPaths.Comparer);
@@ -33,6 +36,7 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
                 if (TransferPaths.Inside(destination, TransferPaths.Full(selected.AbsolutePath))) throw new IOException("Destination is inside a selected directory (or the directory itself).");
         }
         catch (Exception ex) when (Recoverable(ex)) { validDestination = false; warnings.Add(ex.Message); }
+        var selectionStart=timings.Start();
         var normalizedSelection = new List<SearchResult>();
         foreach (var selected in request.Selection)
         {
@@ -40,6 +44,7 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
             try { normalizedSelection.Add(selected with { AbsolutePath = TransferPaths.Full(selected.AbsolutePath) }); }
             catch (Exception ex) when (Recoverable(ex)) { Add(selected.AbsolutePath, destination, selected.Type, null, null, PlannedAction.Unavailable, ex.Message, null); }
         }
+        timings.End("Selection normalization",selectionStart);
         var roots = normalizedSelection.DistinctBy(x => x.AbsolutePath, TransferPaths.Comparer).OrderBy(x => x.AbsolutePath.Length).ToArray();
         if (roots.Length != normalizedSelection.Count) warnings.Add($"{normalizedSelection.Count - roots.Length} duplicate selection(s) removed by canonical path identity.");
         var retained = new List<string>(); var termFolders = new Dictionary<string, string>(TransferPaths.Comparer);
@@ -54,8 +59,8 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
                 if (!TransferPaths.Inside(source, sourceRoot)) throw new IOException("Selection is outside the executed search source.");
                 var owner = retained.FirstOrDefault(x => TransferPaths.Inside(source, x));
                 if (owner is not null) { Add(source, destination, selected.Type, selected.Size, null, PlannedAction.Skip, $"Selection overlap: covered by selected directory {owner}. No second transfer is planned.", null); continue; }
-                TransferPaths.CheckAncestors(source, false);
-                var attributes = File.GetAttributes(source); TransferPaths.SafeAttributes(attributes);
+                // AddEntry validates the complete ancestry; do not repeat it for each selected file here.
+                var attributes = File.GetAttributes(source); FileForge.Infrastructure.IO.ProviderEntries.RequireSafe(source,attributes,true);
                 var directory = attributes.HasFlag(FileAttributes.Directory);
                 if (directory != (selected.Type == EntryType.Directory)) throw new IOException("Source type changed since search.");
                 if (!directory)
@@ -96,18 +101,21 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
         warnings.Add("Preview uses metadata only; permissions and provider availability are finally checked during execution. No files or directories were created by preview.");
         var plan = new TransferPlan(sourceRoot, destination, request.Organization, request.ConflictPolicy, rows, warnings,
             validDestination && rows.Any(x => x.Action is PlannedAction.ReadyToCopy or PlannedAction.Rename or PlannedAction.Replace || x.Action == PlannedAction.Conflict && request.ConflictPolicy == ConflictPolicy.Ask));
-        issuedPlans.Add(plan, new()); return plan;
+        issuedPlans.Add(plan, new());timings.End("Plan total",totalStart);LastPlanningTimings=timings.Snapshot(); return plan;
 
         void Add(string source, string target, EntryType type, long? size, DateTime? modified, PlannedAction action, string message, string? term, FileStamp? existing = null)
             => rows.Add(new(rows.Count, source, target, type, size, modified, action, message, term, existing));
         void AddEntry(string source, string target, EntryType type, string? term, string note)
         {
+            using var stage=timings.Measure("Entry metadata and conflicts");
             token.ThrowIfCancellationRequested();
             try
             {
                 TransferPaths.CheckAncestors(source, false); TransferPaths.CheckAncestors(target, true);
-                var attr = File.GetAttributes(source); TransferPaths.SafeAttributes(attr);
+                var attr = File.GetAttributes(source); FileForge.Infrastructure.IO.ProviderEntries.RequireSafe(source,attr,true);
+                var metadataStart=timings.Start();
                 var stamp = type == EntryType.File ? TransferPaths.Stamp(source) : null;
+                timings.End("Metadata stamps",metadataStart);using var conflictStage=timings.Measure("Conflict resolution");
                 if (TransferPaths.Same(source, target) || type == EntryType.File && File.Exists(target) && TransferPaths.SamePhysicalFile(source, target))
                     throw new IOException("Source and destination identify the same file or directory.");
                 var existingAttr = TransferPaths.Attributes(target);
@@ -131,6 +139,7 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
         }
         void WalkDirectory(string source, string target, string? term, string note)
         {
+            using var stage=timings.Measure("Directory expansion inclusive");
             var pending = new Stack<(string Source, string Target)>(); pending.Push((source, target));
             while (pending.Count > 0)
             {
@@ -140,8 +149,12 @@ public sealed partial class FileTransferService : ITransferPlanner, ITransferExe
                 if (rows[before].Action is PlannedAction.Unavailable or PlannedAction.Conflict) continue;
                 try
                 {
-                    foreach (var entry in Directory.EnumerateFileSystemEntries(next.Source))
+                    using var entries=Directory.EnumerateFileSystemEntries(next.Source).GetEnumerator();
+                    while(true)
                     {
+                        var enumerationStart=timings.Start();bool moved;
+                        try{moved=entries.MoveNext();}finally{timings.End("Directory enumeration",enumerationStart);}
+                        if(!moved)break;var entry=entries.Current;
                         token.ThrowIfCancellationRequested(); var attr = File.GetAttributes(entry);
                         var path = TransferPaths.Contained(next.Target, Path.GetFileName(entry));
                         if (attr.HasFlag(FileAttributes.Directory)) pending.Push((entry, path));

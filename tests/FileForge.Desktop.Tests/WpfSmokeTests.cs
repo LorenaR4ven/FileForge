@@ -37,7 +37,16 @@ public sealed class WpfSmokeTests
                     window = new MainWindow { DataContext = main, Width = 1240, Height = 820 };
                     window.Show();
                     await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-                    var extensionControl = Descendants<Views.ExtensionSelectorView>(window).Single();
+                    await main.ApplyStartupAsync(Services.StartupArguments.Parse(["--source",@"C:\Synthetic folder\Árvore 日本語"]));
+                    window.FocusSearchInput();
+                    await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    var searchInputs=Descendants<Views.SearchConfigurationView>(window).Single();
+                    Assert.True(((TextBox)searchInputs.FindName("SingleTermBox")).IsKeyboardFocused);
+                    Assert.Equal(@"C:\Synthetic folder\Árvore 日本語",main.Configuration.SourcePath);
+                    Assert.Null(main.ExecutedRequest);
+                    main.Configuration.SourcePath=Data.Root;
+                    var extensionFilters=Descendants<Views.ExtensionFiltersView>(searchInputs).Single();
+                    var extensionControl=(Views.ExtensionSelectorView)extensionFilters.FindName("IncludeSelector");
                     main.Configuration.Target = ResultTypes.Directories;
                     await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
                     Assert.False(extensionControl.IsEnabled);
@@ -84,6 +93,14 @@ public sealed class WpfSmokeTests
                             ListContainers = listContainers, GroupedLoadMilliseconds = groupedMs, ListSwitchMilliseconds = listMs,
                             DpiScale = VisualTreeHelper.GetDpi(window).DpiScaleX });
                     }
+                    main.Results.ShowThumbnails=true;main.Results.IsGrouped=true;window.UpdateLayout();await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Assert.InRange(Descendants<ThumbnailGlyph>(grouped).Count(),1,99);
+                    Assert.All(Descendants<ThumbnailGlyph>(grouped).Where(x=>x.IsVisible),x=>Assert.True(x.Width==64,$"Thumbnail context={x.DataContext?.GetType().Name} value={x.DataContext} loaded={x.IsLoaded} mode={x.UseThumbnail}" ));
+                    Assert.Equal(10000,main.Results.SelectedFiles);
+                    main.Results.IsGrouped=false;window.UpdateLayout();await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                    Assert.InRange(Descendants<DataGridRow>(table).Count(),1,99);
+                    Assert.All(Descendants<ThumbnailGlyph>(table).Where(x=>x.IsVisible),x=>Assert.True(x.UseThumbnail));
+                    main.Results.ShowThumbnails=false;
                     await VerifyTransferWindow();
                     window.Width = 900; window.Height = 620; window.UpdateLayout();
                     await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -133,6 +150,24 @@ public sealed class WpfSmokeTests
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
         Assert.True(category.IsExpanded); Assert.Empty(main.Configuration.Extensions.Selected);
         fileTypes.IsExpanded = false;
+        var filters=main.Configuration.ExtensionFilters;
+        filters.Include.CustomText="png jpg";filters.Include.AddCustomCommand.Execute(null);
+        filters.Exclude.CustomText="png jpg psd";filters.Exclude.AddCustomCommand.Execute(null);
+        var filterView=Descendants<Views.ExtensionFiltersView>(window).First(x=>ReferenceEquals(x.DataContext,filters));
+        var ignoredView=(Views.ExtensionSelectorView)filterView.FindName("ExcludeSelector");
+        var ignoredEditor=(DisclosureExpander)ignoredView.FindName("FileTypesExpander");
+        Assert.Equal("Search these formats",fileTypes.Header);Assert.Equal("Ignore these formats",ignoredEditor.Header);
+        fileTypes.IsExpanded=true;await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        ignoredEditor.IsExpanded=true;await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.False(fileTypes.IsExpanded);
+        ignoredEditor.IsExpanded=false;window.UpdateLayout();await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var notice=(Border)filterView.FindName("ConflictNotice");Assert.True(notice.IsVisible);
+        var imageDirectory=Environment.GetEnvironmentVariable("FILEFORGE_EXTENSION_UI_PREVIEW");
+        if(!string.IsNullOrWhiteSpace(imageDirectory))CaptureFilterPreview(filterView,Path.Combine(imageDirectory,"extension-conflict.png"));
+        var resolve=(Button)filterView.FindName("ResolveConflictButton");var peer=new ButtonAutomationPeer(resolve);
+        ((IInvokeProvider)peer.GetPattern(PatternInterface.Invoke)).Invoke();await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        Assert.False(filters.HasConflicts);Assert.False(notice.IsVisible);Assert.Equal(new[]{"psd"},filters.Exclude.GetExtensions());
+        if(!string.IsNullOrWhiteSpace(imageDirectory))CaptureFilterPreview(filterView,Path.Combine(imageDirectory,"extension-resolved.png"));
+        filters.Include.ClearCommand.Execute(null);filters.Exclude.ClearCommand.Execute(null);
 
         main.Configuration.ModeIndex = 1; main.Configuration.BulkText = "044\n1294";
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
@@ -152,7 +187,7 @@ public sealed class WpfSmokeTests
 
         main.Workspace.IsAboutOpen = true;
         await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
-        Assert.StartsWith("FileForge 0.3.0", main.VersionText, StringComparison.Ordinal);
+        Assert.StartsWith("FileForge 1.0.0", main.VersionText, StringComparison.Ordinal);
         main.Workspace.IsAboutOpen = false;
 
         var request = new SearchRequest(Data.Root, ["044", "Product", "missing"], new());
@@ -208,12 +243,14 @@ public sealed class WpfSmokeTests
             // Structural preview scale: synthetic rows only, with no extra disk operations.
             window=new Views.TransferWindow(); var preview=new SmokeTransferPreview();
             using var scaled=new TransferViewModel(preview,service,selection,source,["001"],new TestActions(),_=>true,(c,t)=>Task.FromResult(new FileForge.Core.Transfers.ConflictDecision(FileForge.Core.Transfers.ConflictChoice.Skip)));
-            window.DataContext=scaled; scaled.Destination=Path.Combine(root,"preview-only"); window.Show(); await scaled.PreviewAsync(); window.UpdateLayout(); await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            window.DataContext=scaled; scaled.Destination=Path.Combine(root,"preview-only"); window.Show(); var previewClock=Stopwatch.StartNew();await scaled.PreviewAsync(); window.UpdateLayout(); await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            var detailedPreviewMs=previewClock.Elapsed.TotalMilliseconds;
             var grid=Descendants<DataGrid>(window).Single(); Assert.Equal(10000,grid.Items.Count); var containers=Descendants<DataGridRow>(grid).Count(); Assert.InRange(containers,1,99);
             grid.ScrollIntoView(grid.Items[^1]); window.UpdateLayout(); await Dispatcher.Yield(DispatcherPriority.ApplicationIdle); Assert.NotNull(grid.ItemContainerGenerator.ContainerFromIndex(9999));
             Assert.False(Directory.Exists(scaled.Destination));
+            scaled.QuickCopy=true;previewClock.Restart();await scaled.PreviewAsync();window.UpdateLayout();await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);var compactPreviewMs=previewClock.Elapsed.TotalMilliseconds;Assert.Empty(scaled.Rows);Assert.Equal(10000,scaled.Plan!.Items.Count);Assert.False(scaled.ShowDetails);Assert.InRange(window.ActualHeight,420,520);
             var output=Environment.GetEnvironmentVariable("FILEFORGE_TRANSFER_UI_METRICS");
-            if(!string.IsNullOrWhiteSpace(output)) File.WriteAllText(output,JsonSerializer.Serialize(new { RealFilesCopied=100, DispatcherHeartbeats=heartbeats, PreviewRows=10000, RealizedPreviewRows=containers,DpiScale=VisualTreeHelper.GetDpi(window).DpiScaleX },new JsonSerializerOptions { WriteIndented=true }));
+            if(!string.IsNullOrWhiteSpace(output)) File.WriteAllText(output,JsonSerializer.Serialize(new { RealFilesCopied=100, DispatcherHeartbeats=heartbeats, PreviewRows=10000, RealizedPreviewRows=containers,DetailedPreviewMs=detailedPreviewMs,CompactPreparationMs=compactPreviewMs,DpiScale=VisualTreeHelper.GetDpi(window).DpiScaleX },new JsonSerializerOptions { WriteIndented=true }));
         }
         finally
         {
@@ -228,6 +265,15 @@ public sealed class WpfSmokeTests
             var rows=Enumerable.Range(0,10000).Select(i=>new FileForge.Core.Transfers.TransferItem(i,Path.Combine(request.SourceRoot,$"synthetic-{i}.txt"),Path.Combine(request.Destination,$"synthetic-{i}.txt"),EntryType.File,10,DateTime.UnixEpoch,FileForge.Core.Transfers.PlannedAction.ReadyToCopy,"Structural virtualization fixture only","001"));
             return Task.FromResult(new FileForge.Core.Transfers.TransferPlan(request.SourceRoot,request.Destination,request.Organization,request.ConflictPolicy,rows,[],true));
         }
+    }
+    private static void CaptureFilterPreview(FrameworkElement view,string path)
+    {
+        // Detached layout avoids the main sidebar ScrollViewer clipping a review image.
+        var preview=new Views.ExtensionFiltersView{DataContext=view.DataContext,Width=300,Background=(Brush)Application.Current.FindResource("BackgroundBrush")};
+        preview.Measure(new Size(300,double.PositiveInfinity));preview.Arrange(new Rect(new Point(0,0),preview.DesiredSize));preview.UpdateLayout();
+        view=preview;var dpi=VisualTreeHelper.GetDpi(view);
+        var bitmap=new System.Windows.Media.Imaging.RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth*dpi.DpiScaleX),(int)Math.Ceiling(view.ActualHeight*dpi.DpiScaleY),96*dpi.DpiScaleX,96*dpi.DpiScaleY,PixelFormats.Pbgra32);
+        bitmap.Render(view);var encoder=new System.Windows.Media.Imaging.PngBitmapEncoder();encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));using var output=File.Create(path);encoder.Save(output);
     }
     private static void ToggleExpansion(DisclosureHeader header)
     {

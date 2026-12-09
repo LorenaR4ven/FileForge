@@ -8,7 +8,7 @@
       "fileforge.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "FileForge.Core": "[0.1.0, )"
+          "FileForge.Core": "[1.0.0, )"
         }
       }
     }

@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="clr-namespace:FileForge.Desktop.ViewModels" xmlns:models="clr-namespace:FileForge.Core.Models;assembly=FileForge.Core" xmlns:c="clr-namespace:FileForge.Desktop.Controls" xmlns:conv="clr-namespace:FileForge.Desktop.Converters">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="clr-namespace:FileForge.Desktop.ViewModels" xmlns:models="clr-namespace:FileForge.Core.Models;assembly=FileForge.Core" xmlns:c="clr-namespace:FileForge.Desktop.Controls" xmlns:views="clr-namespace:FileForge.Desktop.Views" xmlns:thumb="clr-namespace:FileForge.Desktop.Controls" xmlns:conv="clr-namespace:FileForge.Desktop.Converters">
   <conv:FileIconConverter x:Key="FileIconConverter" />
   <ContextMenu x:Key="ResultContextMenu" x:Shared="False">
     <MenuItem Header="_Open" Command="{Binding PlacementTarget.Tag.OpenCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
@@ -9,7 +9,7 @@
     <MenuItem Header="Copy to _folder" Command="{Binding PlacementTarget.Tag.CopyToFolderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
     <Separator /><MenuItem Header="P_roperties" Command="{Binding PlacementTarget.Tag.PropertiesCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
   </ContextMenu>
-  <DataTemplate x:Key="EntryGlyph"><Image Width="19" Height="19" Margin="0,0,7,0" Source="{Binding IconKind, Converter={StaticResource FileIconConverter}}" ToolTip="{Binding TypeText}" /></DataTemplate>
+  <DataTemplate x:Key="EntryGlyph"><thumb:ThumbnailGlyph ToolTip="{Binding TypeText}" /></DataTemplate>
   <DataTemplate DataType="{x:Type vm:ResultGroupViewModel}">
     <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
       <c:DisclosureHeader Title="{Binding Term}" Detail="{Binding Description}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}" IsChecked="{Binding IsChecked, Mode=TwoWay}" ShowSelection="True" SelectionEnabled="{Binding CanSelect}" ToolTip="Expand or collapse this term. The checkbox selects all associated results, including filtered-out items.">
@@ -20,7 +20,7 @@
   <DataTemplate DataType="{x:Type vm:ResultItemViewModel}">
     <Border Padding="30,1,9,1" MinHeight="36" ContextMenu="{StaticResource ResultContextMenu}" Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ListBox}}" ToolTip="{Binding AbsolutePath}">
       <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="Transparent" /><Style.Triggers><DataTrigger Binding="{Binding IsSelected}" Value="True"><Setter Property="Background" Value="{DynamicResource SelectedBrush}" /></DataTrigger></Style.Triggers></Style></Border.Style>
-      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="27" /><ColumnDefinition Width="3*" MinWidth="150" /><ColumnDefinition Width="80" /><ColumnDefinition Width="*" MinWidth="75" /></Grid.ColumnDefinitions>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="3*" MinWidth="150" /><ColumnDefinition Width="80" /><ColumnDefinition Width="*" MinWidth="75" /></Grid.ColumnDefinitions>
         <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" AutomationProperties.Name="{Binding Name, StringFormat='Select {0}'}" />
         <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource EntryGlyph}" />
         <TextBlock Grid.Column="2" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />

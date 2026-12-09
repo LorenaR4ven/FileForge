@@ -1,0 +1,63 @@
+# Phase 04 beta corrections — 0.4.0-preview.2
+
+Date: 2026-11-30. Repository: `C:\Users\loreh\Documents\Projetos Lorena\FileForge`, outside OneDrive. Numeric file/update version: 0.4.0.2; About/package label: 0.4.0-preview.2. The baseline Phase 03 commit/tag is unchanged. No commit, definitive v0.4.0 tag, remote publication, real update installation or Phase 05 was performed.
+
+## Findings and implementation
+
+- Strict ProductCode does accept the supplied full literal names and their bounded suffixes: the reference fixture finds all seven files for `1271`, `1271 A` and `1271 A - Toalha Junina`. It does not infer a code when descriptions differ, nor normalize code-letter spacing. The explicit **Use code prefix from product descriptions** option extracts initial digits and an optional ASCII letter before dash/end, preserves zeros and tolerates suffix whitespace/case according to options. With digits alone, the option accepts an optional letter. Strict behavior is unchanged. Excel newline/tab input and string identities are preserved; zeros already lost by Excel cannot be inferred.
+- The old transfer policy rejected every reparse/offline/recall entry. Recognized cloud tags and non-reparse on-demand sources can now be read by explicit transfer. Search stays metadata-only, may traverse recognized non-surrogate cloud directories, and records skipped/unknown redirects. Junctions/symlinks remain blocked. Unknown providers fail with diagnostics rather than being assumed safe.
+- Search and visual include/exclude extensions are independent; exclusion wins, empty include means all. Name contains, removable negative chips (semicolon/newline or Add separately), complete parentheses and Text/Wildcard/Regex patterns combine. File extension/parenthesis rules do not apply to directories; name filtering does not prune a directory's children. Case/accent options apply. A pair requires `(` followed by `)`, with or without spaces; nested pairs count and incomplete pairs remain. Invalid patterns are rejected; negative Regex timeout retains an incomplete/Unresolved report.
+- SearchExclusion records retain identifiable paths/reasons/term associations separately from errors. Filtered out is not Not found. Visual filters retain original reports, counts and identities. Visible/hidden counts, remove-hidden-selection and explicit include-hidden choices prevent silent copying of excluded selections.
+- Quick Copy retains original names/Skip, compact preparation and the same safety planner/executor; Copy & Organize retains detailed rows/policies. Problem rows remain inspectable; reports show all outcomes. Pooled buffering, global 100ms progress and fewer redundant path checks reduce overhead. Full boundary revalidation, durable flush, exclusive temporaries, non-overwriting publication, conflict/cancellation handling and source preservation remain. A regression creating an empty destination before rejecting a changed source was found and corrected; conflict-prompt source changes now fail before any content read.
+- Optional Grouped/List thumbnails decode realized rows asynchronously, with two workers, cancellation/generation protection and a 512-entry frozen 64px/32bpp LRU (8 MiB pixels plus object overhead). Aspect ratio is preserved. Local physical-volume/attribute/ancestor checks gate reduced WIC decoding. Virtualized, network, removable or unrecognized storage uses Shell cached thumbnails only, otherwise format icons; no proprietary reader added. Native/provider calls already blocked may delay cancellation. Success messages use the existing Success brush.
+- Real HKCU selected-folder/background entries and the installed executable were present, with correct `%1`/`%V` quoted commands. Background registration no longer specifies selection-only MultiSelectModel. The old native Registry writer merged values, so simply removing this value from a new template would not migrate it; it now removes only the recognized obsolete Single value, preserving unexpected resources by failing closed. Native argv/Unicode and synthetic update/uninstall checks cover both contexts. This has not yet proved the user's installed background menu fixed.
+
+## Controlled local measurements
+
+Three interleaved warm-cache repetitions per implementation, alternating order, same source and destination within a dataset. Previous implementation is the original published preview DLL. Every engine output was compared by SHA-256. Generation, hash verification and destination cleanup are outside timed copy intervals. No OS cache eviction/cold-cache claim. In the final run, images are valid synthetic BMPs; PSD/design files contain synthetic representative-size bytes, not actual proprietary documents.
+
+| Dataset | Files / total bytes | Plan before → after (ms) | Copy before → after (ms) | MiB/s before → after |
+|---|---:|---:|---:|---:|
+| Small | 500 / 128,000 | 624.01 → 493.55 | 7,696.36 → 5,759.49 | 0.0159 → 0.0212 |
+| Large | 2 / 134,217,728 | 4.16 → 2.58 | 297.51 → 291.03 | 430.24 → 439.82 |
+| BMP | 20 / 10,485,760 | 31.94 → 29.63 | 300.40 → 252.90 | 33.29 → 39.54 |
+| Design-sized | 8 / 67,108,864 | 10.86 → 8.49 | 279.55 → 249.52 | 228.94 → 256.49 |
+
+These are sample medians, not general guarantees. Earlier development runs used arbitrary bytes with .png labels; the final image dataset uses valid BMP headers/pixels. Earlier paired runs are retained in `docs/benchmarks/phase04-beta-transfer.json`: the small-file delta ranged from about 1% to 25%, showing environmental variance. Small-file throughput remains substantially slower than basic copy controls and is an open practical acceptance issue.
+
+Corrected stage counters separately record selection normalization, metadata stamps/source/target validation, conflicts, directory enumeration/expansion, first-copy delay, reads, writes, durable flush, temporary finalization, progress observer and report construction. Inclusive scopes overlap and must not be summed. Previous-binary individual stages were not instrumented; only its aggregate planning/copy times were measured. The directory-only fixture planned 501 entries with no execution. UI timings are separate synthetic structural measurements; they do not include real filesystem planning. Raw metrics and provenance are archived alongside this report.
+
+File.Copy sequential, Windows CopyFileEx sequential and File.Copy parallel=2 controls were measured on the same files. They omit safety planning, durable flush and transactional publication; they are not equivalent replacements. Native/parallel control hashes passed; the simple File.Copy control did not separately record integrity. IFileOperation and actual Explorer/cold-cache/cloud copying were not benchmarked. Parallel controls alone do not justify changing production conflict/cancellation ordering or remote/provider concurrency; the engine remains sequential.
+
+## Google Drive and pending production validation
+
+Only root/bounded directory metadata was read at `G:\Meu Drive\Tudo de Produto\1 - Produtos`; no corporate writes, content reads, file copies or hydration tests were performed. The actual drive reports Fixed/FAT32; sampled directories had ordinary Directory attributes. Therefore blanket reparse rejection cannot explain every real omission, and DriveType alone cannot authorize thumbnail content reads. Physical-device identity is checked instead. Direct-root reference-name probes returned no matches; recursive completeness was not asserted.
+
+The complete real missing-file cause is still delimited, not proven. Fake tag/offline tests do not certify Google Drive Desktop. Mandatory before production: expected-vs-found real list, recursive completeness, provider tags/state transitions, authorized on-demand copies, unavailable/error diagnostics, cached thumbnails, destination publication/replacement, both actual Explorer contexts, real update/reinstall/uninstall and retained options/shortcuts. Inherited ACL/quota/disk-full, UNC/SMB/removable/long paths, case-sensitive NTFS, power loss, wider DPI/accessibility, full interaction matrix, unsigned/SmartScreen and clean-machine/organizational policy remain open.
+
+## Short user validation
+
+1. Close the installed FileForge. Run the new setup over its detected existing location, retaining integration/options. Manual uninstall is not required. No update was installed automatically; modified/unowned files cause safe failure and must be reviewed rather than deleted blindly. Installer remains unsigned; no Windows protection was bypassed.
+2. Check About shows 0.4.0-preview.2. In classic Explorer context menus, test both a selected folder and the empty background of a real filesystem folder; check location, search focus and no automatic query. Windows 11 may require Show more options. Provider/Home/virtual namespace backgrounds still need practical validation.
+3. Paste a short known product list; compare every expected variant/format and inspect Not found / Filtered out / Unresolved and diagnostics. Test strict mode, then opt-in code-prefix extraction when descriptions differ.
+4. Exclude PSD, then parentheses/negative variations. Toggle thumbnails in both views; fallback icons on uncached cloud files are expected. Verify original totals and hidden-selection counts.
+5. Select visible results; Quick Copy to a new local temporary destination, then compare counts/content and time with Explorer using the same files/destination conditions. Copying real Drive content can hydrate it and must be explicitly authorized. Never use corporate folders as test destinations. Review the full report; test Copy & Organize/conflicts separately.
+
+Technical references: [Microsoft reparse tag semantics](https://learn.microsoft.com/en-us/windows/win32/fileio/reparse-point-tags), [Shell image-cache flags](https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishellitemimagefactory-getimage), [verb selection model](https://learn.microsoft.com/en-us/windows/win32/shell/how-to-employ-the-verb-selection-model).
+
+## Final build, tests and artifacts
+
+Release: eight projects, zero warnings/errors. The complete suite passed **290 tests, zero failed, one symlink-privilege skip** (64 Unit, 122 Integration, 104 Desktop). All 245 baseline tests remain, with intentional assertions updated for explicit AccessDenied/skipped-directory diagnostics and the safer initial selection scope. After final compact-window/metadata-path adjustments, the complete Desktop suite (104) and affected integration/provider/link/deployment tests (43 passed, one same skip) passed again; these overlapping reruns are not additional test counts. Earlier failed development runs were superseded, not counted as passing evidence. Build/TRX paths and final package metadata are in `docs/benchmarks/phase04-beta-distribution.json`.
+
+Native WPF validated 100/1,000/10,000 results, shared selection, recycled thumbnails in both views and bounded containers at 125% DPI. The 10,000-row structural preview measured 184.22 ms versus 44.80 ms compact preparation in the final run (synthetic planner; not real IO timing). Six detailed preview rows were realized. A real 100-file synthetic copy completed with 82 Dispatcher heartbeats and zero failures; compact height and detailed-report expansion use the same window. Raw metrics are archived; these are responsiveness observations, not broad accessibility/DPI certification.
+
+Generated local directory: `C:\Users\loreh\Documents\Projetos Lorena\FileForge\artifacts\distribution\v0.4.0-preview.2\win-x64`.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| FileForge-0.4.0-preview.2-win-x64-setup.exe | 127,414,864 | D7EB51B92E4A1B8528B12DE7267452A681C733E9F945534438432E11E5AE9995 |
+| FileForge-0.4.0-preview.2-win-x64-portable.zip | 65,502,520 | 11F62C279ECA5987DC13BD6140FB59F3AB217773C351DB68271DAA47B59AD866 |
+
+Portable tree: 410 files / 147,194,573 bytes. All 409 payload manifest hashes passed. The corrected portable app created a native window with nonexistent DOTNET_ROOT, loaded its own coreclr.dll, preserved a synthetic Unicode/spaced source and exited 0. Installer manifest is asInvoker/user; the package is unsigned. The installer was inspected as data, not installed. No real Registry writes occurred during package verification. Original SVG SHA-256 remains F8BF404F78755357DA951FB876FADAA928D8AE0A6F4BA1F549C747EC54CE0841.
+
+No new application dependency: existing CommunityToolkit.Mvvm 8.4.0 is MIT; self-contained .NET redistribution notices and NSIS zlib/libpng licenses remain included. Actual profile upgrade/uninstall and the installed background menu still require practical review. No definitive tag, push or Phase 05 is included.
